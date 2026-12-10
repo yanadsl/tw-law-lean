@@ -14,11 +14,13 @@ def review_category(report: dict, reference: dict) -> str:
         return "law_scope_or_title"
     if report["abandon_note"]:
         return "repealed_source_version"
+    if reason in {"attachment_reference", "notice_reference"}:
+        return "external_document"
     if reason == "deleted_article":
         return "target_marked_deleted"
     if reason in {"missing_relative_context", "unsupported_range"}:
         return "relative_or_range"
-    if reason in {"subitem", "missing_subitem", "missing_item", "missing_paragraph"}:
+    if reason in {"subitem", "missing_subitem", "missing_subitem_part", "missing_item", "missing_paragraph"}:
         return "subdivision_or_scope"
     if reason == "missing_article" and re.search(r"第[^條]{1,23}條", reference["text"]):
         return "explicit_article_candidate"

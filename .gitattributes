@@ -1,3 +1,4 @@
 # Preserve downloaded snapshots and the generated CSV byte for byte.
 examples/historical/*.html -text -diff
 results/review.csv -text whitespace=cr-at-eol
+examples/structure/*.html -text -diff

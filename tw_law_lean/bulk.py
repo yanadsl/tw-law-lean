@@ -10,7 +10,7 @@ from urllib.parse import parse_qs, urlsplit
 from urllib.request import Request, urlopen
 from zipfile import BadZipFile, ZipFile
 
-from .source import ARTICLE_ID, CODE, DELETED, ITEM, SUBITEM, Law, Paragraph, number
+from .source import ARTICLE_ID, CODE, DELETED, ITEM, SUBITEM, SUBITEM_PART, Law, Paragraph, number
 
 FEEDS = {
     "law": ("ChLaw", "https://law.moj.gov.tw/api/Ch/Law/JSON"),
@@ -19,6 +19,7 @@ FEEDS = {
 ARTICLE_LABEL = re.compile(r"第\s*([1-9][0-9]*(?:-[1-9][0-9]*)?)\s*條")
 NOTE = re.compile(r"^\s*[（(](?:編註|註)[：:]")
 FORMER_TITLE = re.compile(r"原名稱[：:]\s*([^；;）)]+)[；;]\s*新名稱")
+CHAPTER_HEADING = re.compile(r"^\s*第\s*[零〇一二三四五六七八九十百0-9]+\s*章(?:之[零〇一二三四五六七八九十百0-9]+)?\s+(?P<title>.+?)\s*$")
 NESTED = re.compile(r"^\s*(?:[（(][^）)]{1,8}[）)]|[0-9０-９]+\s*[、.．])")
 
 
@@ -49,17 +50,20 @@ def _wrapped(previous: str, line: str) -> bool:
     return width in {64, 76, 77, 78, 79, 80}
 
 
-def _paragraphs(text: str, numbered_entry: bool = False) -> list[Paragraph]:
+def _paragraphs(text: str, numbered_entry: bool = False, *, fixed_width: bool = True) -> list[Paragraph]:
     paragraphs: list[Paragraph] = []
     item = None
     previous = ""
     for raw in text.splitlines():
         line = raw.strip()
-        wrapped = _wrapped(previous, raw)
+        wrapped = fixed_width and _wrapped(previous, raw)
         previous = raw
         if not line:
             continue
-        marker = None if item is not None and raw[0].isspace() and NESTED.match(raw) else ITEM.match(line)
+        marker = ITEM.match(line)
+        if item is not None and ((raw[0].isspace() and NESTED.match(raw))
+                                 or (paragraphs[-1].subitems.get(item) and SUBITEM_PART.match(raw))):
+            marker = None
         if marker and not (numbered_entry and not paragraphs):
             candidate = number(marker[1])
             if not paragraphs:
@@ -97,8 +101,11 @@ def read_corpus(path: Path) -> dict[str, Law]:
             raise ValueError(f"{path} 有重複的法規代碼：{code}")
         articles = {}
         deleted = set()
+        chapters = []
         for article in entry["LawArticles"]:
             if article["ArticleType"] != "A":
+                if article["ArticleType"] == "C" and (chapter := CHAPTER_HEADING.fullmatch(article["ArticleContent"])):
+                    chapters.append(chapter["title"])
                 continue
             label = article["ArticleNo"].strip()
             if standard := ARTICLE_LABEL.fullmatch(label):
@@ -120,7 +127,8 @@ def read_corpus(path: Path) -> dict[str, Law]:
                                     for match in FORMER_TITLE.finditer(entry.get("LawHistories", ""))))
         corpus[code] = Law(code, entry["LawName"], entry["LawModifiedDate"],
                            entry["LawEffectiveNote"], articles, deleted, digest, url,
-                           payload.get("UpdateDate", ""), entry.get("LawAbandonNote", ""), former)
+                           payload.get("UpdateDate", ""), entry.get("LawAbandonNote", ""), former,
+                           tuple(dict.fromkeys(chapters)))
     return corpus
 
 

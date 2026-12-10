@@ -14,6 +14,7 @@ ARTICLE_ID = re.compile(r"[1-9][0-9]*(?:-[1-9][0-9]*)?")
 NUMBER = "0-9０-９零〇一二三四五六七八九十百千萬壹貳參肆伍陸柒捌玖拾佰仟兩"
 ITEM = re.compile(rf"^\s*([{NUMBER}]+)(?:\s*[、．.]|\s+)")
 SUBITEM = re.compile(rf"^\s*[（(]([{NUMBER}]+)[）)]")
+SUBITEM_PART = re.compile(r"^\s*([0-9０-９]+)[.．、](?![0-9０-９])")
 DELETED = re.compile(r"\s*[（(]\s*(?:刪除|删除)\s*[）)]\s*")
 DIGITS = dict(zip("零〇一二三四五六七八九兩", (0, 0, *range(1, 10), 2)))
 FORMAL = str.maketrans("壹貳參肆伍陸柒捌玖拾佰仟", "一二三四五六七八九十百千")
@@ -40,6 +41,17 @@ def number(raw: str) -> int:
     return total + (digit or 0)
 
 
+def subitem_parts(text: str) -> dict[int, set[int]]:
+    parts: dict[int, set[int]] = {}
+    current = None
+    for line in text.splitlines():
+        if marker := SUBITEM.match(line):
+            current = number(marker[1])
+        elif current is not None and (marker := SUBITEM_PART.match(line)):
+            parts.setdefault(current, set()).add(number(marker[1]))
+    return parts
+
+
 @dataclass
 class Paragraph:
     text: str
@@ -60,6 +72,8 @@ class Law:
     dataset_date: str = ""
     abandon_note: str = ""
     former_titles: tuple[str, ...] = ()
+    chapters: tuple[str, ...] = ()
+    structure_sources: dict[str, dict[str, str]] = field(default_factory=dict)
 
 
 def law_url(code: str) -> str:
@@ -169,6 +183,8 @@ class LawPage(HTMLParser):
                 item = None
                 continue
             mark = ITEM.match(line)
+            if item is not None and paragraphs[-1].subitems.get(item) and SUBITEM_PART.match(line):
+                mark = None
             if not paragraphs:
                 paragraphs.append(Paragraph("" if mark else line, {}))
                 if not mark:

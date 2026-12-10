@@ -8,7 +8,8 @@ from tw_law_lean.bulk import _paragraphs, read_corpus
 from tw_law_lean.history import History
 from tw_law_lean.lint import check_amendments
 from tw_law_lean.references import Checker, Target
-from tw_law_lean.source import Law, Paragraph, LawPage, number
+from tw_law_lean.source import Law, Paragraph, LawPage, number, read_law
+from tw_law_lean.structure import apply_structure
 
 
 def law(code, title, articles):
@@ -48,6 +49,26 @@ class SourceTests(unittest.TestCase):
     def test_old_fixed_width_continues_a_split_citation(self):
         paragraphs = _paragraphs("甲" * 31 + "第\n二十七條。\n新的一項。")
         self.assertEqual([p.text[-10:] for p in paragraphs], ["甲甲甲甲第二十七條。", "新的一項。"])
+
+    def test_official_structure_preserves_wording_and_revision(self):
+        directory = Path(__file__).resolve().parents[1] / "examples" / "structure"
+        code = "A0010021"
+        page = read_law(directory / f"{code}.html", code)
+        self.assertEqual(len(page.articles["2"]), 2)
+        article = Paragraph("".join(p.text for p in page.articles["2"]), {})
+        original = law(code, page.title, {"2": [article]})
+        original.revision = "20030625"
+        with TemporaryDirectory() as folder:
+            config = Path(folder) / "sources.json"
+            config.write_text(json.dumps([{
+                "law": code, "snapshot": str(directory / f"{code}.html"), "articles": ["2"],
+            }]))
+            apply_structure({code: original}, config)
+            self.assertEqual(original.articles["2"], page.articles["2"])
+            self.assertEqual(original.structure_sources["2"]["snapshot_sha256"], page.digest)
+            original.articles["2"] = [Paragraph("不同文字。", {})]
+            with self.assertRaisesRegex(ValueError, "文字不同"):
+                apply_structure({code: original}, config)
 
     def test_html_variable_item_indent(self):
         parser = LawPage("A0000001")
@@ -181,6 +202,74 @@ class ReferenceTests(unittest.TestCase):
     def test_citation_homographs_are_ignored(self):
         self.assertEqual(self.scan("共同項目、連同目錄、不同款資格或不同條件。"), [])
 
+    def test_chapter_scope_and_incorporated_statute(self):
+        criminal = law("C0000001", "中華民國刑法", {"2": [Paragraph("甲", {})]})
+        criminal.chapters = ("公共危險罪",)
+        checker = Checker({x.code: x for x in (self.local, criminal)})
+        refs = checker.scan_text("刑法公共危險罪章第二條準用第一條；本辦法第二條。",
+                                 Target(self.local.code, "2", 1))
+        self.assertEqual([r.target for r in refs], [
+            Target(criminal.code, "2"), Target(criminal.code, "1"), Target(self.local.code, "2")
+        ])
+
+    def test_inline_declaration_and_named_antecedent_keep_scope(self):
+        rules = law("A0033333", "甲委員會組織法", {"2": [Paragraph("丁", {})]})
+        checker = Checker({x.code: x for x in (self.local, self.external, rules)})
+        text = "依甲委員會（以下簡稱本會）組織法第二條。"
+        ref = checker.scan_text(text, Target(self.local.code, "2", 1))[0]
+        self.assertEqual(ref.target, Target(rules.code, "2"))
+        self.assertEqual(ref.text, text[1:-1])
+        refs = checker.scan_text("依本辦法第一條及範例條例有關該條例第二條辦理。",
+                                 Target(self.local.code, "2", 1))
+        self.assertEqual(refs[-1].target, Target(self.external.code, "2"))
+
+    def test_descriptors_keep_an_explicit_paragraph_parent(self):
+        refs = self.scan("第1條之1第一項但書第三款及第四款。")
+        self.assertEqual([ref.target for ref in refs],
+                         [Target(self.local.code, "1-1", 1, item) for item in (3, 4)])
+        refs = self.scan("第四十四條之參加人得閱卷。")
+        self.assertEqual(refs[0].target.article, "44")
+
+    def test_external_enumerations_keep_their_context(self):
+        refs = self.scan("依附件之第一項至第八項及第十項申請。")
+        self.assertEqual([r.reason for r in refs], ["attachment_reference"] * 2)
+        self.assertTrue(all(r.target is None for r in refs))
+        refs = self.scan("公告不宜設立工廠者之第一項至第二十七項地區。")
+        self.assertEqual([r.reason for r in refs], ["notice_reference"])
+
+    def test_parts_of_subitems_are_verified_within_the_correct_subitem(self):
+        self.local.articles["3"] = _paragraphs(
+            "得申請扣除：\n一、各項支出。\n（一）例外。\n（二）一般：\n1.項目一。\n"
+            "2.項目二。\n（三）特殊：\n1.項目一。"
+        )
+        refs = self.scan("第三條第一款第二目之1至之2及之3。")
+        self.assertEqual([r.target.part for r in refs], [1, 2, 3])
+        self.assertEqual([r.status for r in refs], ["exists", "exists", "missing"])
+        self.assertEqual(refs[-1].reason, "missing_subitem_part")
+
+    def test_preenactment_condition_keeps_relative_in_the_operative_rule(self):
+        refs = self.scan("本辦法施行前已經許可者，得依前項申請。")
+        self.assertEqual(refs[0].target, Target(self.local.code, "2", 1))
+        refs = self.scan("本辦法施行前已經許可者，得依原第一條申請。")
+        self.assertEqual(refs[0].reason, "version_dependent")
+        refs = self.scan("施行前已經許可者，仍依修正前前項規定。")
+        self.assertEqual(refs[0].reason, "version_dependent")
+
+    def test_demonstratives_require_legislative_context(self):
+        refs = self.scan("該項勞務收入與該款項應各別入帳，並附該條資料。")
+        self.assertEqual(refs, [])
+        refs = self.scan("前條第一項第一款及該款所列文件。")
+        self.assertEqual(refs[1].target, refs[0].target)
+
+    def test_item_series_retain_explicit_earlier_paragraph_and_article(self):
+        self.local.articles["2"][0].items = {1: "一、甲", 2: "二、乙"}
+        refs = self.scan("第一項第一款，應由會計師查核簽證；第二款，應由律師查核簽證。")
+        self.assertEqual([r.target for r in refs],
+                         [Target(self.local.code, "2", 1, item) for item in (1, 2)])
+        refs = self.scan("第一條之一第一款之名稱，第三款之擔保及第四款之資料。")
+        self.assertEqual([r.target for r in refs],
+                         [Target(self.local.code, "1-1", None, item) for item in (1, 3, 4)])
+
     def test_numerals(self):
         self.assertEqual(number("一百零八"), 108)
         self.assertEqual(number("參佰伍拾"), 350)
@@ -194,6 +283,25 @@ class HistoricalTests(unittest.TestCase):
         self.assertTrue(old.articles["4"][2].text.startswith("前二項規定"))
         self.assertTrue(old.articles["6"][2].text.startswith("第一項規定"))
         self.assertTrue(old.articles["9"][1].text.startswith("前項規定"))
+
+
+    def test_legislative_snapshot_keeps_former_title_and_version_in_ranges(self):
+        path = Path(__file__).resolve().parents[1] / "examples" / "historical" / "links.json"
+        history = History(path)
+        archive = history.snapshots["I0050021@19950811"]
+        self.assertEqual(len(archive.articles), 45)
+        self.assertEqual(len(archive.articles["42"]), 3)
+        old_title = "電腦處理個人資料保護法"
+        current = law("I0050021", "個人資料保護法", {"1": [Paragraph("甲", {})]})
+        current.former_titles = (old_title,)
+        source = law("I0050023", "範例辦法", {
+            "1": [Paragraph(f"本辦法依{old_title}（以下簡稱本法）第四十二條第一項訂定。", {})],
+            "2": [Paragraph("依本法第四十二條至第四十四條辦理。", {})],
+        })
+        checker = Checker({x.code: x for x in (current, source)}, former_versions=history.named_versions)
+        refs = checker.scan(source)
+        self.assertEqual([r.target.article for r in refs], ["42", "42", "43", "44"])
+        self.assertTrue(all(r.target.version == "19950811" and r.reason == "historical_verified" for r in refs))
 
 
 class AmendmentTests(unittest.TestCase):

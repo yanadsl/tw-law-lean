@@ -3,7 +3,7 @@ from collections.abc import Sequence
 import json
 
 from .references import Reference, Target
-from .source import Law
+from .source import Law, subitem_parts
 
 HEADER = """import Std
 
@@ -52,6 +52,8 @@ def _row(target: Target, exists: bool) -> str:
     item = "-" if target.item is None else str(target.item)
     if target.subitem is not None:
         item += f"/{target.subitem}"
+    if target.part is not None:
+        item += f"/{target.part}"
     return f"{target.snapshot_key}/{target.article}\t{paragraph}\t{item}\t{str(exists).lower()}"
 
 
@@ -69,12 +71,17 @@ def render_batch(corpus: dict[str, Law], results: Sequence[tuple[Law, Sequence[R
     lines = [HEADER]
     checks = []
     used = set()
+    uses_parts = set()
     for law, references in results:
         lines.extend([f"-- {law.code} {law.title} {law.revision}", f"-- {law.source_url}",
                       f"-- Source SHA-256: {law.digest}"])
+        for article, source in law.structure_sources.items():
+            lines.append(f"-- Article {article} structure SHA-256: {source['snapshot_sha256']}")
         for reference in references:
             if reference.target is not None:
                 used.add(reference.target.snapshot_key)
+                if reference.target.part is not None:
+                    uses_parts.add(reference.target.snapshot_key)
                 checks.append(_row(reference.target, reference.status == "exists"))
     lines.append("")
     if not checks:
@@ -87,10 +94,17 @@ def render_batch(corpus: dict[str, Law], results: Sequence[tuple[Law, Sequence[R
             lines.extend([f"-- Historical target {code}: {law.source_url}",
                           f"-- Historical source SHA-256: {law.digest}"])
         for article, paragraphs in law.articles.items():
-            items = ("\t" + ",".join(
-                [*map(str, paragraph.items), *(f"{item}/{subitem}" for item in sorted(paragraph.subitems)
-                                              for subitem in sorted(paragraph.subitems[item]))]
-            ) for paragraph in paragraphs)
+            items = []
+            for paragraph in paragraphs:
+                keys = [*map(str, paragraph.items)]
+                keys.extend(f"{item}/{subitem}" for item in sorted(paragraph.subitems)
+                            for subitem in sorted(paragraph.subitems[item]))
+                if code in uses_parts:
+                    for item in sorted(paragraph.subitems):
+                        parts = subitem_parts(paragraph.items[item])
+                        keys.extend(f"{item}/{subitem}/{part}" for subitem in sorted(parts)
+                                    for part in sorted(parts[subitem]))
+                items.append("\t" + ",".join(keys))
             table.append(f"{code}/{article}" + "".join(items))
     lines.extend(_strings("articleTable", table))
     lines.extend(_strings("referenceChecks", checks))

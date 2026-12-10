@@ -15,6 +15,8 @@
 
 ## 引用確認案例
 
+- 《執行電腦處理個人資料保護事項協調連繫辦法》的 10 筆引用，均可在立法院收錄的 1995 年《電腦處理個人資料保護法》中找到目標。該辦法第 1 條明定「本法」為這部法律。[來源條文](https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=I0050023&flno=1) · [立法院法規沿革與版本](https://www.ly.gov.tw/Pages/ashx/LawRedirect.ashx?CODE=01829)
+- 《國家安全會議組織法》第 2 條第 2 項的「前項」指第 1 項。項次依同版、同文字的官方條文頁核對。[來源條文](https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0010021&flno=2)
 - 《刑事訴訟法》第 481 條的 18 筆條文引用均指向《刑法》且已核對存在，包括第 91 條之 1 第 1 項及第 2 項的強制治療規定。[來源條文](https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0010001&flno=481) · [刑法第 91 條之 1](https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0000001&flno=91-1)
 - 《電子簽章法》第 20 條的原第 4 條第 3 項、第 6 條第 3 項及第 9 條第 2 項，均已依民國 90 年 11 月 14 日的官方歷史版本核對並納入 Lean 檢查。[來源條文](https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=J0080037&flno=20) · [歷史版本](https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=J0080037&ldate=20011031)
 - 《民法》第 625 條的「前條第二項所列第一款至第四款」均對應第 624 條第 2 項。[來源條文](https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=B0000001&flno=625) · [目標條文](https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=B0000001&flno=624)
@@ -22,4 +24,6 @@
 
 ## 待查清單
 
-[逐筆複核清單](results/review.csv)涵蓋 8,807 筆待查結果，含引用片段、上下文、來源版本、條文網址與分類。其中 10 筆附有個案複核紀錄。
+[逐筆複核清單](results/review.csv)涵蓋 7,479 筆待查結果，含引用片段、上下文、來源版本、條文網址與分類。其中 10 筆附有個案複核紀錄。
+
+清單中 2,255 筆涉及歷史版本，49 筆引用公告或附件。這些項目各自保留來源條文與上下文。

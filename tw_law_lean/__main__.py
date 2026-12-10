@@ -15,6 +15,8 @@ from .lint import check_amendments
 from .references import Checker, target_url
 from .review import audit
 from .source import CODE, download_law, read_law
+from .structure import apply_structure
+
 
 PILOT = ("J0080037", "A0000001", "A0000002", "B0000001", "C0000001",
          "B0010001", "C0010001", "A0030055", "I0050021", "J0080001")
@@ -46,6 +48,7 @@ def _report(law, references, proof_corpus):
         "abandon_note": law.abandon_note,
         "source_url": law.source_url,
         "source_sha256": law.digest,
+        **({"structure_sources": law.structure_sources} if law.structure_sources else {}),
         "articles": len(law.articles),
         "deleted_articles": len(law.deleted),
         "counts": {status: counts[status] for status in ("exists", "missing", "unresolved")},
@@ -101,6 +104,7 @@ def main(argv=None):
     generate.add_argument("--out", type=Path, default=Path("build"), help="輸出目錄")
     generate.add_argument("--aliases", type=Path, help="法規別名到 pcode 的 JSON 對應表")
     generate.add_argument("--history", type=Path, help="已核對的歷史引用與快照對應表")
+    generate.add_argument("--structure", type=Path, help="同版本同文字的官方條項切分來源")
     generate.add_argument("--batch-size", type=int, default=1, metavar="N",
                           help="每一份 Lean 檔包含的法規數")
     generate.add_argument("--allow-missing", action="store_true", help="有缺漏時仍回傳成功")
@@ -186,8 +190,10 @@ def main(argv=None):
                 raise ValueError("別名 JSON 應將非空白法規名稱對應到有效格式的 pcode")
         if args.batch_size < 1:
             raise ValueError("--batch-size 需為正整數")
-        checker = Checker(corpus, aliases)
+        if args.structure:
+            apply_structure(corpus, args.structure)
         history = History(args.history)
+        checker = Checker(corpus, aliases, history.named_versions)
         proof_corpus = corpus | history.snapshots
         manifest = []
         for index in range(0, len(codes), args.batch_size):

@@ -5,11 +5,11 @@ from html.parser import HTMLParser
 import json
 from pathlib import Path
 import re
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import parse_qs, unquote, urlsplit
 
 from .bulk import ARTICLE_LABEL, _paragraphs
 from .references import Reference, Target, target_status
-from .source import CODE, DELETED, Law
+from .source import CODE, DELETED, NUMBER, Law, number
 
 
 class HistoricalPage(HTMLParser):
@@ -87,6 +87,101 @@ class HistoricalPage(HTMLParser):
             self.article = ""
 
 
+class LegislativePage(HTMLParser):
+    """Read the article cells on a Legislative Yuan full-version page."""
+
+    def __init__(self):
+        super().__init__()
+        self.cell_depth = 0
+        self.article_depth = 0
+        self.article = []
+        self.heading = []
+        self.heading_open = False
+        self.spacing = False
+        self.articles = {}
+        self.deleted = set()
+
+    def handle_starttag(self, tag, attributes):
+        attrs = dict(attributes)
+        if tag == "td":
+            self.cell_depth += 1
+            if re.fullmatch(r"part[0-9]+", attrs.get("id", "")):
+                self.article_depth = self.cell_depth
+                self.article = []
+                self.heading = []
+        if not self.article_depth:
+            return
+        if tag == "font" and attrs.get("color", "").lower() == "c000ff":
+            self.heading_open = True
+        elif tag == "nobr":
+            self.spacing = True
+        elif tag == "br" and self.cell_depth > self.article_depth:
+            self.article.append("\n")
+
+    def handle_data(self, data):
+        if not self.article_depth:
+            return
+        if self.heading_open:
+            self.heading.append(data)
+        elif not self.spacing and self.cell_depth > self.article_depth:
+            self.article.append(data)
+
+    def handle_endtag(self, tag):
+        if tag == "font":
+            self.heading_open = False
+        elif tag == "nobr":
+            self.spacing = False
+        elif tag == "td":
+            if self.cell_depth == self.article_depth and self.article_depth:
+                self.finish_article()
+                self.article_depth = 0
+            self.cell_depth -= 1
+
+    def finish_article(self):
+        label = "".join(self.heading).strip()
+        article = re.fullmatch(rf"第\s*([{NUMBER}]+)\s*條(?:之\s*([{NUMBER}]+))?", label)
+        if not article:
+            raise ValueError(f"立法院歷史版本含無法識別的條號：{label}")
+        key = str(number(article[1]))
+        if article[2]:
+            key += f"-{number(article[2])}"
+        if key in self.articles or key in self.deleted:
+            raise ValueError(f"立法院歷史版本重複列出第 {key} 條")
+        text = "\n".join(line.strip() for line in "".join(self.article).splitlines()).strip()
+        if DELETED.fullmatch(text):
+            self.deleted.add(key)
+        elif paragraphs := _paragraphs(text, fixed_width=False):
+            self.articles[key] = paragraphs
+
+
+def _read_legislative_snapshot(path: Path, code: str, revision: str, url: str,
+                               legislative_id: str, former_title: str) -> Law:
+    parsed = urlsplit(url)
+    selector = re.fullmatch(r"[0-9A-F]+\^([0-9]{5})([0-9]{7})00\^[0-9]+", unquote(parsed.query))
+    if (parsed.scheme != "https" or parsed.netloc != "lis.ly.gov.tw"
+            or parsed.path != "/lglawc/lawsingle" or not selector
+            or selector[1] != legislative_id or not CODE.fullmatch(code)):
+        raise ValueError(f"立法院歷史版本網址不符：{url}")
+    data = path.read_bytes()
+    html = data.decode("utf-8-sig")
+    title = re.search(r'<td\s+class=["\']?law_NA["\']?>\s*([^<]+)<span[^>]*>\(([0-9]+)\)</span>', html)
+    selected = re.search(r'class=vs_stay\s*>.*?class=version_1>中華民國(\d+)年(\d+)月(\d+)日公布',
+                         html, re.DOTALL)
+    displayed = f"版本條文 ({selector[2]})"
+    if not title or title[1].strip() != former_title or title[2] != legislative_id or not selected:
+        raise ValueError(f"{path} 的立法院法規名稱或代碼不符")
+    year, month, day = map(int, selected.groups())
+    if displayed not in html or f"{year + 1911:04}{month:02}{day:02}" != revision:
+        raise ValueError(f"{path} 的立法院歷史版本日期不符")
+    page = LegislativePage()
+    page.feed(html)
+    page.close()
+    if not page.articles:
+        raise ValueError(f"{path} 缺少立法院歷史版本條文")
+    return Law(code, former_title, revision, "", page.articles, page.deleted,
+               sha256(data).hexdigest(), url)
+
+
 def _read_snapshot(path: Path, code: str, revision: str, url: str) -> Law:
     parsed = urlsplit(url)
     if (parsed.scheme != "https" or parsed.netloc != "law.moj.gov.tw"
@@ -109,13 +204,25 @@ class History:
     def __init__(self, path: Path | None):
         self.snapshots = {}
         self.citations = {}
+        self.named_versions: dict[str, Law] = {}
         if path is None:
             return
         for entry in json.loads(path.read_text(encoding="utf-8")):
             code, revision = entry["historical_law"], entry["historical_revision"]
             key = f"{code}@{revision}"
-            self.snapshots[key] = _read_snapshot(path.parent / entry["snapshot"], code, revision, entry["url"])
-            for text, (article, paragraph) in entry["targets"].items():
+            if key in self.snapshots:
+                raise ValueError(f"重複的歷史快照：{key}")
+            if legislative_id := entry.get("legislative_id"):
+                title = entry["former_title"]
+                law = _read_legislative_snapshot(path.parent / entry["snapshot"], code, revision,
+                                                entry["url"], legislative_id, title)
+                if title in self.named_versions:
+                    raise ValueError(f"同名歷史版本須明確指定日期：{title}")
+                self.named_versions[title] = law
+            else:
+                law = _read_snapshot(path.parent / entry["snapshot"], code, revision, entry["url"])
+            self.snapshots[key] = law
+            for text, (article, paragraph) in entry.get("targets", {}).items():
                 target = Target(code, article, paragraph, version=revision)
                 citation = (entry["source_law"], entry["source_revision"], entry["source_article"],
                             entry["source_paragraph"], text)

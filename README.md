@@ -2,7 +2,7 @@
 
 用 Lean 4 檢查臺灣法規的條、項、款、目引用。工具讀取法務部全國法規資料庫的整批 JSON 或個別「所有條文」頁面，抽取本法與跨法引用，輸出可編譯的 Lean 證明和逐筆 JSON 報告。用法參考 [jp-law-lean](https://github.com/eightman999/jp-law-lean)。
 
-資料涵蓋 **11,809 部法規、218,519 條未標記刪除的條文**。99 份 Lean 檔全數通過，核對 **248,743 筆已解析引用**。[驗證結果](RESULTS.md) · [逐案複核與修法建議](REVIEW.md)
+資料涵蓋 **11,809 部法規、218,519 條未標記刪除的條文**。99 份 Lean 檔全數通過，核對 **249,191 筆已解析引用**。[驗證結果](RESULTS.md) · [逐案複核與修法建議](REVIEW.md)
 
 ## 重現結果
 
@@ -11,7 +11,7 @@
 ```sh
 python3 -m tw_law_lean fetch --bulk all
 python3 -m tw_law_lean generate --bulk data/ChLaw.zip --bulk data/ChOrder.zip \
-  --history examples/historical/links.json --batch-size 120 \
+  --history examples/historical/links.json --structure examples/structure/sources.json --batch-size 120 \
   --out build/latest --allow-missing
 python3 -m tw_law_lean verify --out build/latest
 python3 -m tw_law_lean audit --out build/latest \
@@ -43,9 +43,11 @@ python3 -m unittest discover -s tests -v
 - `exists` 表示目標存在，`missing` 表示模型中找不到指定的條、項或款，`unresolved` 包含舊版本、未載入法規或缺少明確先行詞等情況。一個範圍展開成多筆目標，統計包含每次出現的引用。
 - 支援中文與阿拉伯數字、枝條、有明確起訖的範圍、部分省略列舉、前條與前項等相對引用、已載入的法規名稱及常見的「以下簡稱」。前條與次條按照未標記刪除的條號排序，款引用省略項時，明示條號下的任一項有該款即視為存在。
 - `manifest.json` 彙整各部法規的版本與數量並指向對應 Lean 檔。Lean 使用 `native_decide` 重新計算已解析的引用是否存在，並核對 Python 報告的判定。引用抽取、先行詞推定與法律解釋仍須對照原文。
-- 整批檔案含已廢止或部分條文尚未施行的法規。生效備註與廢止註記保留在報告中。支援阿拉伯或中文數字所標示的目。更深的子目、附件、附表與未另外取得的歷史版本尚未全面納入。部分省略語或排版可能漏抓或誤判。
+- 整批檔案含已廢止或部分條文尚未施行的法規。生效備註與廢止註記保留在報告中。支援阿拉伯或中文數字所標示的目。支援法規中的「目之 1」等編號。附件、附表與未取得的歷史版本列為需查資料。部分省略語或排版可能漏抓或誤判。
 
-`--history` 接受經查證的歷史引用對應表。對應限定來源版本、條項與引用片段，目標的官方歷史頁須與指定法規和版本相符。例子使用《電子簽章法》第 20 條的三筆歷史引用。帶有新舊制定註記的同名法規依來源修正日期識別法規代碼，法條仍按載入的快照查核。使用 `audit` 產生附有條文位置與上下文的待查清單。
+`--history` 接受經查證的歷史引用對應表。對應限定來源版本、條項與引用片段，目標的官方歷史頁須與指定法規和版本相符。例如《電子簽章法》第 20 條的歷史引用，以及明指《電腦處理個人資料保護法》的引用。帶有新舊制定註記的同名法規依來源修正日期識別法規代碼，法條仍按載入的快照查核。使用 `audit` 產生附有條文位置與上下文的待查清單。
+
+`--structure` 接受官方網頁的條項切分。工具核對法規名稱、版本和每條原文，並記錄所採快照的 SHA-256。
 
 ## 法案修正指示
 

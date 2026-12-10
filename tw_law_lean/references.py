@@ -3,24 +3,31 @@ from bisect import bisect_left, bisect_right
 from dataclasses import dataclass, replace
 import re
 
-from .source import Law, NUMBER, article_url, number
+from .source import Law, NUMBER, article_url, number, subitem_parts
 
 N = rf"[{NUMBER}]+"
 ARTICLE = (rf"第\s*(?P<a>{N})(?:\s*[-－–]\s*(?P<dash>{N}))?\s*條"
-           rf"(?:\s*之\s*(?P<branch>{N}))?|(?P<ar>前(?:{N})?條|次條|同條|本條)(?!例|文|件)")
-PARAGRAPH = rf"第\s*(?P<p>{N})\s*項|(?P<pr>前(?:{N})?項|次項|(?<!不)同項(?!目)|本項)"
-SUBITEM = rf"第\s*(?P<s>{N})\s*目(?!\s*之\s*{N})|(?P<sr>前目|次目|(?<!不)同目(?!錄|的)|本目)"
-ITEM = rf"第\s*(?P<i>{N})\s*款|(?P<ir>前(?:{N})?款|次款|(?<!不)同款|本款)"
+           rf"(?:\s*之\s*(?!參[加與]|拾得)(?P<branch>{N}))?|(?P<ar>前(?:{N})?條|次條|同條|(?<!各)該條(?=規定|所[定稱列]|之規定|第|表列)|本條)(?!例|文|件)")
+PARAGRAPH = rf"第\s*(?P<p>{N})\s*項|(?P<pr>前(?:{N})?項|次項|(?<!不)同項(?!目)|(?<!各)該項(?=規定|所[定稱列]|之規定|第)|本項)"
+SUBITEM = rf"第\s*(?P<s>{N})\s*目(?:\s*之\s*(?P<part>{N}))?|(?P<sr>前目|次目|(?<!不)同目(?!錄|的)|本目)"
+ITEM = rf"第\s*(?P<i>{N})\s*款|(?P<ir>前(?:{N})?款|次款|(?<![不共])同款|(?<!各)該款(?=規定|所[定稱列]|之規定|第)|本款)"
+DESCRIPTOR = r"\s*(?:(?:但書|本文|前段|後段)\s*)?"
 CITATION = re.compile(
-    rf"(?:(?:(?:{ARTICLE})(?:\s*(?:{PARAGRAPH}))?(?:\s*(?:{ITEM}))?"
-    rf"|(?:{PARAGRAPH.replace('?P<', '?P<bare_')})(?:\s*(?:{ITEM.replace('?P<', '?P<bare_')}))?"
-    rf"|(?:{ITEM.replace('?P<', '?P<only_')}))(?:\s*(?:{SUBITEM}))?|(?:{SUBITEM.replace('?P<', '?P<bare_')}))"
+    rf"(?:(?:(?:{ARTICLE})(?:{DESCRIPTOR}(?:{PARAGRAPH}))?(?:{DESCRIPTOR}(?:{ITEM}))?"
+    rf"|(?:{PARAGRAPH.replace('?P<', '?P<bare_')})(?:{DESCRIPTOR}(?:{ITEM.replace('?P<', '?P<bare_')}))?"
+    rf"|(?:{ITEM.replace('?P<', '?P<only_')}))(?:{DESCRIPTOR}(?:{SUBITEM}))?|(?:{SUBITEM.replace('?P<', '?P<bare_')}))"
 )
+PART_TAIL = re.compile(rf"\s*(?:(?P<range>至|到)\s*(?:之\s*)?|[、及或]\s*之\s*)(?P<part>{N})")
+ATTACHMENT_SCOPE = re.compile(rf"(?P<attachment>附件|附表|附錄|附圖)(?:[一二三四五六七八九十0-9]+)?(?:所列|之)?\s*$")
+AREA_NOTICE = re.compile(r"公告不宜設立工廠(?:者)?(?:之)?\s*$")
 RANGE = re.compile(r"\s*(?:至|到)\s*")
 LIST_LINK = re.compile(r"\s*(?:但書\s*|本文\s*|前段\s*|後段\s*)?(?:、|及|與|或|暨|以及)\s*")
-SUBDIVISION_INTRO = re.compile(r"\s*(?:所列|所定|所稱)\s*")
+SUBDIVISION_INTRO = re.compile(r"\s*(?:所列|所定|所稱|[（(]\s*(?:不含|不包括|包括|除))\s*")
+APPLICATION_LINK = re.compile(r"\s*(?:準用|所稱)\s*")
 BARE_ITEM_LINK = re.compile(r"[^。；！？「」『』]{0,100}。\s*(?:依)?\s*")
 SUBDIVISION_LINK = re.compile(r"\s*(?:所定|之|規定|應|所列|事項|加計)[^。；！？「」『』]{0,45}[、，；或及]\s*$")
+LOCAL_ITEM_LIST = re.compile(r"\s*，?[^。；！？、，「」『』]{0,40}[、，；]\s*(?:但|惟)?\s*$")
+ENUMERATED_ITEM_LINK = re.compile(r"\s*[^。；？！、，應須得免依]{0,30}(?:、|，|及|或)\s*$")
 SCOPED_LIST_LINK = re.compile(r"[^。；！？「」『』]{0,45}(?:、|及|與|或|暨|以及)\s*$")
 # A disposition can separate two article references governed by the same named law.
 DISPOSITION_LINK = re.compile(
@@ -35,12 +42,15 @@ COMPACT = re.compile(
 )
 BOUNDARY = re.compile(r"[。；！？「」『』]")
 HISTORICAL = re.compile(r"(?:修正|公布|施行|增訂|修訂|修法)前|修正公布前", re.ASCII)
+TRANSITION_SUBJECT = re.compile(r"(?:修正|公布|施行|增訂|修訂|修法)前[^。；！？]{0,150}者[，,]\s*(?P<result>[^。；！？]{0,80})$")
 UNKNOWN_LAW = re.compile(
     r"(?:^|依據|依照|依|按|準用|適用|違反|所定|規定|及|與|並|、|，|。|；|[「『（(])"
     r"(?P<name>[\u3400-\u9fff]{2,30}?(?:施行細則|施行法|條例|辦法|規則|準則|通則|規程|法律|法))"
     r"\s*[」』]?\s*(?:之\s*)?$"
 )
 DECLARATION = re.compile(r"[（(]\s*(?:以下|下)(?:均)?(?:簡)?稱\s*[「『]?([^）)「」『』]{1,35})[」』]?\s*[）)]")
+INLINE_DECLARATION = re.compile(r"\s*" + DECLARATION.pattern + r"\s*")
+CHAPTER_LOCATION = re.compile(rf"(?:第\s*{N}\s*[編章節](?:\s*之\s*{N})?\s*)+$")
 SCOPE_END = re.compile(r"\s*(?:[」』]\s*)?(?:之\s*)?$")
 LAW_ANAPHORA = {"同法", "同條例", "同辦法", "該法", "該條例", "該規則", "該辦法"}
 SUBITEM_LINE = re.compile(rf"(?m)^[（(]([{NUMBER}]+)[）)]")
@@ -62,6 +72,7 @@ class Target:
     item: int | None = None
     subitem: int | None = None
     version: str = ""
+    part: int | None = None
 
     @property
     def snapshot_key(self) -> str:
@@ -98,7 +109,12 @@ def target_status(target: Target, corpus: dict[str, Law]) -> tuple[str, str]:
         target.subitem in paragraph.subitems.get(target.item, ()) for paragraph in paragraphs
     ):
         return "missing", "missing_subitem"
-    return "exists", ""
+    if target.part is not None and not any(
+        target.part in subitem_parts(paragraph.items.get(target.item, "")).get(target.subitem, ())
+        for paragraph in paragraphs
+    ):
+        return "missing", "missing_subitem_part"
+    return "exists", "historical_verified" if target.version else ""
 
 
 def _back_count(token: str) -> int:
@@ -106,7 +122,7 @@ def _back_count(token: str) -> int:
 
 
 def _step(token: str, current: int | None, last: int | None) -> int | None:
-    if token[0] == "同":
+    if token[0] in {"同", "該"}:
         return last
     if token[0] == "本":
         return current
@@ -118,17 +134,28 @@ def _step(token: str, current: int | None, last: int | None) -> int | None:
 
 
 class Checker:
-    def __init__(self, corpus: dict[str, Law], aliases: dict[str, str] | None = None):
-        self.corpus = corpus
+    def __init__(self, corpus: dict[str, Law], aliases: dict[str, str] | None = None,
+                 former_versions: dict[str, Law] | None = None):
+        former = {}
+        for title, law in (former_versions or {}).items():
+            if law.code not in corpus or title not in corpus[law.code].former_titles:
+                raise ValueError(f"全國法規資料庫沿革未認證舊法名稱：{title}")
+            former[title] = f"{law.code}@{law.revision}"
+        self.corpus = corpus | {former[title]: law for title, law in (former_versions or {}).items()}
         self.article_keys = {
-            code: sorted(law.articles, key=article_order) for code, law in corpus.items()
+            code: sorted(law.articles, key=article_order) for code, law in self.corpus.items()
         }
         self.article_orders = {
             code: list(map(article_order, keys)) for code, keys in self.article_keys.items()
         }
-        self.names = ALIASES | {law.title: law.code for law in corpus.values()} | (aliases or {})
+        self.names = ALIASES | former | {law.title: law.code for law in corpus.values()} | (aliases or {})
+        self.qualified_names = {
+            title + chapter + "章": code
+            for title, code in self.names.items() if code in corpus
+            for chapter in corpus[code].chapters if chapter.endswith("罪")
+        }
         self.editions: dict[str, list[tuple[str, str]]] = {}
-        self.canonical_title = {}
+        self.canonical_title = {key: title for title, key in former.items()}
         for code, law in corpus.items():
             title = law.title
             if edition := TITLE_EDITION.fullmatch(title):
@@ -141,26 +168,46 @@ class Checker:
             editions.sort()
         self.former_names = {name for law in corpus.values() for name in law.former_titles} - self.names.keys()
         self.name_lengths = sorted({
-            len(name) for name in self.names.keys() | self.former_names | LAW_ANAPHORA
+            len(name) for name in self.names.keys() | self.qualified_names.keys() | self.former_names | LAW_ANAPHORA
         }, reverse=True)
         self.aliases = {}
 
-    def _named(self, prefix: str, local: dict[str, str]) -> tuple[str, int] | None:
-        end = SCOPE_END.search(prefix).start()
-        text = prefix[:end]
-        if text.endswith(("）", ")")):
-            declarations = list(DECLARATION.finditer(text))
-            if declarations and declarations[-1].end() == len(text):
-                text = text[:declarations[-1].start()].rstrip()
+    def _name_suffix(self, text: str, local: dict[str, str]) -> tuple[str, int] | None:
         candidate = max((name for name in local if text.endswith(name)), key=len, default="")
         for size in self.name_lengths:
             if size <= len(candidate):
                 break
             if size <= len(text):
                 suffix = text[-size:]
-                if suffix in self.names or suffix in self.former_names or suffix in LAW_ANAPHORA:
+                if (suffix in self.names or suffix in self.qualified_names
+                        or suffix in self.former_names or suffix in LAW_ANAPHORA):
                     return suffix, len(text) - size
         return (candidate, len(text) - len(candidate)) if candidate else None
+
+    def _named(self, prefix: str, local: dict[str, str]) -> tuple[str, int] | None:
+        end = SCOPE_END.search(prefix).start()
+        text = prefix[:end]
+        if text.endswith(("）", ")")):
+            trailing = list(DECLARATION.finditer(text))
+            if trailing and trailing[-1].end() == len(text):
+                text = text[:trailing[-1].start()].rstrip()
+        if named := self._name_suffix(text, local):
+            return named
+        if chapter := CHAPTER_LOCATION.search(text):
+            return self._name_suffix(text[:chapter.start()].rstrip(), local)
+        if "以下" not in text and "下稱" not in text:
+            return None
+        # Some citations insert an agency abbreviation inside the official law title.
+        removed = list(INLINE_DECLARATION.finditer(text))
+        if removed:
+            plain = INLINE_DECLARATION.sub("", text)
+            if named := self._name_suffix(plain, local):
+                name, position = named
+                for definition in removed:
+                    if position >= definition.start():
+                        position += definition.end() - definition.start()
+                return name, position
+        return None
 
     def _aliases(self, law: Law) -> dict[str, str]:
         local = {}
@@ -178,10 +225,11 @@ class Checker:
         for paragraphs in law.articles.values():
             for paragraph in paragraphs:
                 for text in (paragraph.text, *paragraph.items.values()):
-                    if "以下" not in text:
+                    if "以下" not in text and "下稱" not in text:
                         continue
                     for definition in DECLARATION.finditer(text):
-                        named = self._named(text[:definition.start()], local)
+                        preceding = re.sub(r"(?:之)?規定\s*$", "", text[:definition.start()])
+                        named = self._named(preceding, local)
                         if named:
                             code = local.get(named[0], self.names.get(named[0]))
                             if code:
@@ -224,8 +272,8 @@ class Checker:
                 parent = source.law
         else:
             parent = self._nearby_law(prefix[:shorthand.start()], local)
-            if not parent and last and last.law != source.law:
-                parent = last.law
+            if not parent and last and last.snapshot_key != source.law:
+                parent = last.snapshot_key
         if parent in self.corpus:
             title = self.canonical_title[parent] + "施行細則"
             if code := self.names.get(title):
@@ -238,13 +286,13 @@ class Checker:
         if named := self._named(prefix, local):
             name, position = named
             if name in LAW_ANAPHORA:
-                if last is not None:
-                    return last.law, "", position
                 nearby = self._nearby_law(prefix[:position], local, name[1:])
                 if nearby is not None:
                     return nearby, "", position
+                if last is not None:
+                    return last.snapshot_key, "", position
                 return None, "missing_law_antecedent", position
-            code = local.get(name, self.names.get(name))
+            code = local.get(name, self.names.get(name, self.qualified_names.get(name)))
             if code is None and name in self.former_names:
                 return None, f"former_law_title:{name}", position
             if code == "":
@@ -270,16 +318,16 @@ class Checker:
         paragraph = None
         item = None
         if fields["a"] is not None:
-            law = scoped or (last.law if inherited and last else source.law)
+            law = scoped or (last.snapshot_key if inherited and last else source.law)
             article = str(number(fields["a"]))
             branch = fields["branch"] or fields["dash"]
             if branch is not None:
                 article += f"-{number(branch)}"
         elif token := fields["ar"]:
-            if token == "同條":
-                if last is None or (scoped and scoped != last.law):
+            if token in {"同條", "該條"}:
+                if last is None or (scoped and scoped != last.snapshot_key):
                     return []
-                law, article = last.law, last.article
+                law, article = last.snapshot_key, last.article
             elif scoped and scoped != source.law:
                 return []
             else:
@@ -299,10 +347,10 @@ class Checker:
                         return []
                     article = keys[start]
         else:
-            uses_same = fields["bare_pr"] == "同項" or (fields["only_ir"] == "同款")
+            uses_same = fields["bare_pr"] in {"同項", "該項"} or fields["only_ir"] in {"同款", "該款"}
             local_relative = LOCAL_PARA.search(fields["bare_pr"] or fields["only_ir"] or "")
             if last and (uses_same or (inherited and not local_relative)):
-                law, article = last.law, last.article
+                law, article = last.snapshot_key, last.article
                 if fields["only_i"] or fields["only_ir"]:
                     paragraph = last.paragraph
             else:
@@ -316,13 +364,13 @@ class Checker:
         if fields["bare_s"] or fields["bare_sr"]:
             same_subitem = fields["bare_sr"] == "同目"
             parent = last if last and last.item and (same_subitem or (inherited and fields["bare_s"])) else source
-            law, article, paragraph, item = parent.law, parent.article, parent.paragraph, parent.item
+            law, article, paragraph, item = parent.snapshot_key, parent.article, parent.paragraph, parent.item
         p = fields["p"] or fields["bare_p"]
         pr = fields["pr"] or fields["bare_pr"]
         i = fields["i"] or fields["bare_i"] or fields["only_i"]
         ir = fields["ir"] or fields["bare_ir"] or fields["only_ir"]
         same_article = (law, article) == (source.law, source.article)
-        last_article = last is not None and (law, article) == (last.law, last.article)
+        last_article = last is not None and (law, article) == (last.snapshot_key, last.article)
         if p is not None:
             paragraph = number(p)
         elif pr:
@@ -353,7 +401,7 @@ class Checker:
             if subitem_text:
                 subitem = number(subitem_text)
             elif (subitem_relative == "同目" and last
-                  and (law, article, paragraph, item) == (last.law, last.article, last.paragraph, last.item)):
+                  and (law, article, paragraph, item) == (last.snapshot_key, last.article, last.paragraph, last.item)):
                 subitem = last.subitem
             elif ((law, article, paragraph, item) == (source.law, source.article, source.paragraph, source.item)
                   and source.subitem is not None and subitem_relative != "同目"):
@@ -362,10 +410,18 @@ class Checker:
                     return []
             if subitem is None:
                 return []
-        return [Target(law, article, paragraph, item, subitem)]
+        part = fields["part"] or fields["bare_part"]
+        code, _, version = law.partition("@")
+        return [Target(code, article, paragraph, item, subitem, version, number(part) if part else None)]
 
     def _expand(self, start: Target, end: Target) -> list[Target] | None:
-        if start.law != end.law:
+        if start.snapshot_key != end.snapshot_key:
+            return None
+        if start.part is not None or end.part is not None:
+            if (start.part is not None and end.part is not None
+                    and replace(start, part=None) == replace(end, part=None)
+                    and 0 <= end.part - start.part <= 5000):
+                return [replace(start, part=n) for n in range(start.part, end.part + 1)]
             return None
         if start.subitem is not None or end.subitem is not None:
             if (start.subitem is not None and end.subitem is not None
@@ -376,7 +432,7 @@ class Checker:
         if start.article != end.article and start.item is end.item is None:
             low, high = article_order(start.article), article_order(end.article)
             if low < high:
-                interior = (Target(start.law, key) for key in self.article_keys[start.law]
+                interior = (Target(start.law, key, version=start.version) for key in self.article_keys[start.snapshot_key]
                             if low < article_order(key) < high)
                 return [start, *interior, end]
         if start.item is not None and end.item is not None and start.paragraph == end.paragraph:
@@ -403,6 +459,16 @@ class Checker:
                 return []
             targets.extend(self._resolve(explicit, source, last, scoped, inherited))
         return targets
+
+    def _historical_scope(self, prefix: str, current_relative: bool) -> bool:
+        if VERSION_TEXT.search(prefix.rstrip()):
+            return True
+        if not HISTORICAL.search(prefix):
+            return False
+        # In a transitional clause, "before enactment" can qualify the subject
+        # while a standalone "preceding paragraph" belongs to the operative rule.
+        subject = TRANSITION_SUBJECT.search(prefix) if current_relative else None
+        return not subject or HISTORICAL.search(subject["result"]) is not None
 
     def scan_text(self, text: str, source: Target) -> list[Reference]:
         if source.law not in self.aliases:
@@ -437,15 +503,19 @@ class Checker:
             if not compact and last is not None:
                 if match["only_i"] and (last.paragraph is not None or last.article != source.article):
                     subdivision = SUBDIVISION_INTRO.fullmatch(prefix) is not None
-                if (match["only_i"] and last.item is not None and last.law == source.law
+                if (match["only_i"] and last.snapshot_key == source.law
                         and last.article == source.article and last.paragraph is not None
                         and source.paragraph is not None and last.paragraph < source.paragraph
                         and not self.corpus[source.law].articles[source.article][source.paragraph - 1].items):
-                    subdivision = subdivision or BARE_ITEM_LINK.fullmatch(prefix) is not None
+                    subdivision = (subdivision or LOCAL_ITEM_LIST.fullmatch(prefix) is not None
+                                   or (last.item is not None and BARE_ITEM_LINK.fullmatch(prefix) is not None))
+                if (match["only_i"] and last.item is not None
+                        and (last.snapshot_key, last.article) != (source.law, source.article)):
+                    subdivision = subdivision or ENUMERATED_ITEM_LINK.fullmatch(prefix) is not None
                 if (match["bare_p"] and last.paragraph is not None) or (match["only_i"] and last.item is not None):
                     subdivision = subdivision or SUBDIVISION_LINK.fullmatch(prefix) is not None
-            same = not compact and (match["ar"] == "同條" or match["bare_pr"] == "同項"
-                                    or match["only_ir"] == "同款" or match["bare_sr"] == "同目")
+            same = not compact and (match["ar"] in {"同條", "該條"} or match["bare_pr"] in {"同項", "該項"}
+                                    or match["only_ir"] in {"同款", "該款"} or match["bare_sr"] == "同目")
             if BOUNDARY.search(prefix) and not subdivision:
                 if not same or re.search(r"[「」『』]", prefix):
                     last = None
@@ -454,12 +524,23 @@ class Checker:
                                 and compact["unit"] in {"項", "款"}
                                 and last is not None and not prefix.strip())
             linked = subdivision or attached_compact or LIST_LINK.fullmatch(prefix) is not None
-            if not linked and ((last and last.law != source.law) or pending_reason):
+            if not linked and ((last and last.snapshot_key != source.law) or pending_reason):
                 linked = SCOPED_LIST_LINK.search(prefix) is not None
-                if last is not None and last.law != source.law:
-                    linked = linked or DISPOSITION_LINK.fullmatch(prefix) is not None
+                if last is not None and last.snapshot_key != source.law:
+                    linked = (linked or DISPOSITION_LINK.fullmatch(prefix) is not None
+                              or APPLICATION_LINK.fullmatch(prefix) is not None)
             scoped, reason, name_position = self._scope(prefix, source, last)
-            if HISTORICAL.search(prefix) or VERSION_TEXT.search(prefix.rstrip()):
+            if (not compact and not scoped and not match["a"] and not match["ar"]
+                    and (attachment := ATTACHMENT_SCOPE.search(prefix))):
+                reason = "attachment_reference"
+                name_position = attachment.start()
+            elif (not compact and not scoped and match["bare_p"] and AREA_NOTICE.search(prefix)
+                  and re.match(rf"\s*(?:至|到)\s*第\s*{N}\s*項地區", text[end:])):
+                reason = "notice_reference"
+            elif self._historical_scope(
+                prefix, not compact and not scoped and not match["a"]
+                and bool(LOCAL_PARA.search(match["bare_pr"] or match["ar"] or ""))
+            ):
                 reason = "version_dependent"
             elif linked and not reason and not scoped:
                 if compact or not LOCAL_PARA.search(match["bare_pr"] or match["only_ir"] or ""):
@@ -479,9 +560,21 @@ class Checker:
                     else:
                         targets = []
                     reason = reason or ("unsupported_range" if not targets else "")
+            if targets and targets[-1].part is not None:
+                while tail := PART_TAIL.match(text, end):
+                    next_part = replace(targets[-1], part=number(tail["part"]))
+                    end = tail.end()
+                    if tail["range"]:
+                        extension = self._expand(targets[-1], next_part)
+                        if not extension:
+                            targets, reason = [], "unsupported_range"
+                            break
+                        targets.extend(extension[1:])
+                    else:
+                        targets.append(next_part)
             if subitem := UNSUPPORTED_SUBITEM.match(text, end):
                 end = subitem.end()
-                targets, reason = [], "subitem"
+                targets, reason = [], reason or "subitem"
             if name_position is not None:
                 start = previous_end + name_position
             evidence = text[start:end]
@@ -496,7 +589,8 @@ class Checker:
                 references.append(Reference(source, evidence, start, end, None, "unresolved", detail))
                 last = None
                 pending_reason = detail if detail.startswith(("unknown_law:", "law_not_loaded:",
-                                                               "version_dependent", "unbound_alias:", "former_law_title:")) else ""
+                                                               "version_dependent", "unbound_alias:", "former_law_title:",
+                                                               "attachment_reference", "notice_reference")) else ""
             previous_end = cursor = end
         return references
 
