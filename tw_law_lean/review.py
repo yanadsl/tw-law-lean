@@ -1,0 +1,91 @@
+"""Build a version-aware review queue from generated per-law reports."""
+from collections import Counter
+import csv
+import json
+from pathlib import Path
+import re
+
+
+def review_category(report: dict, reference: dict) -> str:
+    reason = reference["reason"].partition(":")[0]
+    if reason in {"version_dependent", "former_law_title"}:
+        return "historical_version"
+    if reason in {"unknown_law", "law_not_loaded", "unbound_alias", "missing_law_antecedent"}:
+        return "law_scope_or_title"
+    if report["abandon_note"]:
+        return "repealed_source_version"
+    if reason == "deleted_article":
+        return "target_marked_deleted"
+    if reason in {"missing_relative_context", "unsupported_range"}:
+        return "relative_or_range"
+    if reason in {"subitem", "missing_subitem", "missing_item", "missing_paragraph"}:
+        return "subdivision_or_scope"
+    if reason == "missing_article" and re.search(r"第[^條]{1,23}條", reference["text"]):
+        return "explicit_article_candidate"
+    return "context_needed"
+
+
+def _totals(rows: list[dict]) -> dict[str, int]:
+    totals: Counter = Counter()
+    for row in rows:
+        totals.update(row["counts"])
+    return dict(sorted(totals.items()))
+
+
+def _cell(value):
+    if isinstance(value, str) and value.lstrip().startswith(("=", "+", "-", "@")):
+        return "'" + value
+    return value
+
+
+def audit(directory: Path, baseline: Path | None = None,
+          findings_path: Path | None = None) -> dict:
+    manifest = json.loads((directory / "manifest.json").read_text(encoding="utf-8"))
+    notes = {}
+    if findings_path:
+        for row in json.loads(findings_path.read_text(encoding="utf-8")):
+            key = (row["source_law"], row["source_article"], row["target_law"], row["target_article"])
+            notes[key] = row["note"]
+    matched_notes = set()
+    reviewed_rows = 0
+    categories: Counter = Counter()
+    reasons: Counter = Counter()
+    historical_verified = 0
+    with (directory / "review.csv").open("w", newline="", encoding="utf-8-sig") as stream:
+        writer = csv.writer(stream)
+        writer.writerow(["分類", "判定", "原因", "來源法規", "來源版本", "來源條",
+                         "來源項", "來源款", "來源目", "引用片段", "上下文", "來源網址", "目標網址", "個案複核"])
+        for row in manifest:
+            report = json.loads((directory / f"{row['code']}.json").read_text(encoding="utf-8"))
+            for reference in report["references"]:
+                if reference["status"] == "exists":
+                    historical_verified += reference["reason"] == "historical_verified"
+                    continue
+                category = review_category(report, reference)
+                source = reference["source"]
+                reasons[reference["reason"].partition(":")[0]] += 1
+                categories[category] += 1
+                target = reference["target"] or {}
+                key = (source["law"], source["article"], target.get("law"), target.get("article"))
+                note = notes.get(key, "")
+                if note:
+                    matched_notes.add(key)
+                    reviewed_rows += 1
+                fields = (category, reference["status"], reference["reason"], report["title"],
+                          report["revision"], source["article"], source["paragraph"], source["item"], source.get("subitem"),
+                          reference["text"], reference.get("context", ""), reference["source_url"],
+                          reference["target_url"], note)
+                writer.writerow(map(_cell, fields))
+    summary = {
+        "totals": _totals(manifest), "remaining": sum(categories.values()),
+        "historical_verified": historical_verified,
+        "manual_review_notes": len(matched_notes), "rows_with_manual_notes": reviewed_rows,
+        "review_categories": dict(categories.most_common()),
+        "reasons": dict(reasons.most_common()),
+    }
+    if baseline is not None:
+        before = _totals(json.loads(baseline.read_text(encoding="utf-8")))
+        summary["baseline"] = before
+        summary["changes"] = {key: summary["totals"].get(key, 0) - before.get(key, 0)
+                              for key in sorted(summary["totals"].keys() | before.keys())}
+    return summary

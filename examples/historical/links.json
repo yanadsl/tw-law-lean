@@ -1,0 +1,17 @@
+[
+  {
+    "source_law": "J0080037",
+    "source_revision": "20240515",
+    "source_article": "20",
+    "source_paragraph": 1,
+    "targets": {
+      "第四條第三項": ["4", 3],
+      "第六條第三項": ["6", 3],
+      "第九條第二項": ["9", 2]
+    },
+    "historical_law": "J0080037",
+    "historical_revision": "20011114",
+    "snapshot": "J0080037-20011114.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=J0080037&ldate=20011031"
+  }
+]

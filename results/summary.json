@@ -1,0 +1,46 @@
+{
+  "totals": {
+    "exists": 243843,
+    "missing": 4900,
+    "unresolved": 3911
+  },
+  "remaining": 8811,
+  "historical_verified": 3,
+  "manual_review_notes": 6,
+  "rows_with_manual_notes": 7,
+  "review_categories": {
+    "subdivision_or_scope": 2543,
+    "historical_version": 2408,
+    "repealed_source_version": 1834,
+    "law_scope_or_title": 667,
+    "explicit_article_candidate": 656,
+    "relative_or_range": 405,
+    "target_marked_deleted": 225,
+    "context_needed": 73
+  },
+  "reasons": {
+    "missing_item": 2391,
+    "version_dependent": 1912,
+    "missing_article": 1184,
+    "missing_paragraph": 730,
+    "missing_relative_context": 720,
+    "former_law_title": 496,
+    "unknown_law": 461,
+    "deleted_article": 439,
+    "unbound_alias": 177,
+    "missing_subitem": 156,
+    "subitem": 94,
+    "missing_law_antecedent": 29,
+    "unsupported_range": 22
+  },
+  "baseline": {
+    "exists": 242846,
+    "missing": 4877,
+    "unresolved": 5025
+  },
+  "changes": {
+    "exists": 997,
+    "missing": 23,
+    "unresolved": -1114
+  }
+}
