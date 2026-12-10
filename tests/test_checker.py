@@ -6,9 +6,10 @@ from zipfile import ZipFile
 
 from tw_law_lean.bulk import _paragraphs, read_corpus
 from tw_law_lean.history import History
+from tw_law_lean.lean import render_batch
 from tw_law_lean.lint import check_amendments
 from tw_law_lean.references import Checker, Target
-from tw_law_lean.source import Law, Paragraph, LawPage, number, read_law
+from tw_law_lean.source import ArticleTable, Law, Paragraph, LawPage, number, read_law
 from tw_law_lean.structure import apply_structure
 
 
@@ -270,6 +271,49 @@ class ReferenceTests(unittest.TestCase):
         self.assertEqual([r.target for r in refs],
                          [Target(self.local.code, "1-1", None, item) for item in (1, 3, 4)])
 
+    def test_combined_disposition_inherits_the_earlier_paragraph(self):
+        text = "第一項第七款得與第三款、第六款以外之其餘各款併為處分。"
+        refs = self.scan(text)
+        self.assertEqual([r.target for r in refs],
+                         [Target(self.local.code, "2", 1, item) for item in (7, 3, 6)])
+
+    def test_scopes_for_provision_lists_and_prior_paragraph_items(self):
+        external = law("B0010901", "外部範例法", {"1": [Paragraph("甲", {1: "一、甲"})]})
+        self.local.articles["2"] = [
+            Paragraph("準用外部範例法之下列規定：", {1: "一、第一條第一項第一款。"}),
+            Paragraph("前項各款資料依規定辦理，其中第一款應更新。", {}),
+        ]
+        checker = Checker({x.code: x for x in (self.local, external)})
+        found = [r for r in checker.scan(self.local) if r.source.article == "2"]
+        self.assertEqual([r.target for r in found], [Target(external.code, "1", 1, 1),
+                                                    Target(self.local.code, "2", 1),
+                                                    Target(self.local.code, "2", 1, 1)])
+
+    def test_article_table_scope_and_lean_rows(self):
+        text = "依第一條規定，該條表列第一款至第二款與同表第三款適用。"
+        self.assertEqual([r.reason for r in self.scan(text)][-2:], ["table_not_loaded", "table_not_loaded"])
+        self.local.tables["1"] = ArticleTable((1, 2, 3), "https://law.moj.gov.tw/test.pdf", "test")
+        refs = self.scan(text)
+        self.assertEqual([r.target.item for r in refs if r.target.table], [1, 2, 3])
+        self.assertTrue(all(r.status == "exists" for r in refs))
+        self.assertIn("/1#table\\t1,2,3", render_batch(self.checker.corpus, [(self.local, refs)]))
+
+    def test_named_chapter_changes_the_law_in_a_citation_list(self):
+        criminal = law("C0000001", "中華民國刑法", {"230": [Paragraph("甲", {})]})
+        criminal.chapters = ("妨害性自主罪",)
+        checker = Checker({x.code: x for x in (self.local, criminal)})
+        refs = checker.scan_text(f"依{self.local.title}第二條、刑法第十六章妨害性自主罪、第二百三十條。",
+                                 Target(self.local.code, "2", 1))
+        self.assertEqual([r.target.law for r in refs], [self.local.code, criminal.code])
+
+    def test_exception_keeps_the_external_law_scope(self):
+        external = law("B0010901", "外部範例法", {"1": [Paragraph("甲", {})], "2": [Paragraph("乙", {})]})
+        checker = Checker({x.code: x for x in (self.local, external)})
+        refs = checker.scan_text("準用外部範例法第一條至第二條規定。但第二條規定不予準用。",
+                                 Target(self.local.code, "2", 1))
+        self.assertEqual([r.target for r in refs], [Target(external.code, "1"), Target(external.code, "2"),
+                                                    Target(external.code, "2")])
+
     def test_numerals(self):
         self.assertEqual(number("一百零八"), 108)
         self.assertEqual(number("參佰伍拾"), 350)
@@ -298,10 +342,33 @@ class HistoricalTests(unittest.TestCase):
             "1": [Paragraph(f"本辦法依{old_title}（以下簡稱本法）第四十二條第一項訂定。", {})],
             "2": [Paragraph("依本法第四十二條至第四十四條辦理。", {})],
         })
-        checker = Checker({x.code: x for x in (current, source)}, former_versions=history.named_versions)
+        checker = Checker({x.code: x for x in (current, source)},
+                          former_versions={old_title: history.named_versions[old_title]})
         refs = checker.scan(source)
         self.assertEqual([r.target.article for r in refs], ["42", "42", "43", "44"])
         self.assertTrue(all(r.target.version == "19950811" and r.reason == "historical_verified" for r in refs))
+
+    def test_former_title_verifies_all_editions_and_flags_changed_addresses(self):
+        title = "舊法"
+        current = law("A0010001", "現行法", {})
+        current.former_titles = (title,)
+        old = law(current.code, title, {"1": [Paragraph("甲", {})], "3": [Paragraph("乙", {})]})
+        old.revision = "20000101"
+        newer = law(current.code, title, {**old.articles, "2": [Paragraph("丙", {})]})
+        newer.revision = "20100101"
+        source = law("A0010002", "範例規則", {
+            "1": [Paragraph("依舊法第一條、第二條、第三條辦理。", {})],
+            "2": [Paragraph("適用舊法第一條至第三條。", {})],
+        })
+        checker = Checker({x.code: x for x in (current, source)}, former_versions={title: [old, newer]})
+        refs = checker.scan(source)
+        self.assertEqual([r.status for r in refs], ["exists", "unresolved", "exists", "unresolved"])
+        self.assertEqual([r.reason for r in refs], ["historical_verified", "historical_address_varies",
+                                                   "historical_verified", "historical_range_varies"])
+        self.assertEqual([t.version for t in refs[0].versions], ["20100101", "20000101"])
+        lean = render_batch(checker.corpus, [(source, refs)])
+        self.assertIn("referenceChecks 4 = true", lean)
+        self.assertNotIn("@20100101/2\\t-\\t-\\ttrue", lean)
 
 
 class AmendmentTests(unittest.TestCase):

@@ -5,9 +5,18 @@
     "source_article": "20",
     "source_paragraph": 1,
     "targets": {
-      "第四條第三項": ["4", 3],
-      "第六條第三項": ["6", 3],
-      "第九條第二項": ["9", 2]
+      "第四條第三項": [
+        "4",
+        3
+      ],
+      "第六條第三項": [
+        "6",
+        3
+      ],
+      "第九條第二項": [
+        "9",
+        2
+      ]
     },
     "historical_law": "J0080037",
     "historical_revision": "20011114",
@@ -21,5 +30,301 @@
     "former_title": "電腦處理個人資料保護法",
     "snapshot": "I0050021-19950811.html",
     "url": "https://lis.ly.gov.tw/lglawc/lawsingle?0033687D9CCC000000000000000000A000000002000000%5E01829084071200%5E00000000000"
+  },
+  {
+    "historical_law": "L0040001",
+    "historical_revision": "19750128",
+    "legislative_id": "02513",
+    "former_title": "食品衛生管理法",
+    "snapshot": "L0040001-19750128.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?00420B4ECD10000000000000000000A000000002000000%5E02513064011700%5E00000000000"
+  },
+  {
+    "historical_law": "L0040001",
+    "historical_revision": "19831111",
+    "legislative_id": "02513",
+    "former_title": "食品衛生管理法",
+    "snapshot": "L0040001-19831111.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?00420B4ECD10000000000000000000A000000002000000%5E02513072110100%5E00000000000"
+  },
+  {
+    "historical_law": "L0040001",
+    "historical_revision": "19970507",
+    "legislative_id": "02513",
+    "former_title": "食品衛生管理法",
+    "snapshot": "L0040001-19970507.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?00420B4ECD10000000000000000000A000000002000000%5E02513086041500%5E00000000000"
+  },
+  {
+    "historical_law": "L0040001",
+    "historical_revision": "20000209",
+    "legislative_id": "02513",
+    "former_title": "食品衛生管理法",
+    "snapshot": "L0040001-20000209.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?00420B4ECD10000000000000000000A000000002000000%5E02513089011400%5E00000000000"
+  },
+  {
+    "historical_law": "L0040001",
+    "historical_revision": "20020130",
+    "legislative_id": "02513",
+    "former_title": "食品衛生管理法",
+    "snapshot": "L0040001-20020130.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?00420B4ECD10000000000000000000A000000002000000%5E02513091010800%5E00000000000"
+  },
+  {
+    "historical_law": "L0040001",
+    "historical_revision": "20080611",
+    "legislative_id": "02513",
+    "former_title": "食品衛生管理法",
+    "snapshot": "L0040001-20080611.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?00420B4ECD10000000000000000000A000000002000000%5E02513097052300%5E00000000000"
+  },
+  {
+    "historical_law": "L0040001",
+    "historical_revision": "20100127",
+    "legislative_id": "02513",
+    "former_title": "食品衛生管理法",
+    "snapshot": "L0040001-20100127.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?00420B4ECD10000000000000000000A000000002000000%5E02513099010500%5E00000000000"
+  },
+  {
+    "historical_law": "L0040001",
+    "historical_revision": "20110622",
+    "legislative_id": "02513",
+    "former_title": "食品衛生管理法",
+    "snapshot": "L0040001-20110622.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?00420B4ECD10000000000000000000A000000002000000%5E02513100061000%5E00000000000"
+  },
+  {
+    "historical_law": "L0040001",
+    "historical_revision": "20120808",
+    "legislative_id": "02513",
+    "former_title": "食品衛生管理法",
+    "snapshot": "L0040001-20120808.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?00420B4ECD10000000000000000000A000000002000000%5E02513101072500%5E00000000000"
+  },
+  {
+    "historical_law": "N0060001",
+    "historical_revision": "19740416",
+    "legislative_id": "01142",
+    "former_title": "勞工安全衛生法",
+    "snapshot": "N0060001-19740416.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?0043084FB796000000000000000000A000000002000000%5E01142063040200%5E00000000000"
+  },
+  {
+    "historical_law": "N0060001",
+    "historical_revision": "19910517",
+    "legislative_id": "01142",
+    "former_title": "勞工安全衛生法",
+    "snapshot": "N0060001-19910517.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?0043084FB796000000000000000000A000000002000000%5E01142080043000%5E00000000000"
+  },
+  {
+    "historical_law": "N0060001",
+    "historical_revision": "20020515",
+    "legislative_id": "01142",
+    "former_title": "勞工安全衛生法",
+    "snapshot": "N0060001-20020515.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?0043084FB796000000000000000000A000000002000000%5E01142091042500%5E00000000000"
+  },
+  {
+    "historical_law": "N0060001",
+    "historical_revision": "20020612",
+    "legislative_id": "01142",
+    "former_title": "勞工安全衛生法",
+    "snapshot": "N0060001-20020612.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?0043084FB796000000000000000000A000000002000000%5E01142091051400%5E00000000000"
+  },
+  {
+    "historical_law": "D0050023",
+    "historical_revision": "19950811",
+    "legislative_id": "01234",
+    "former_title": "兒童及少年性交易防制條例",
+    "snapshot": "D0050023-19950811.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?004B4387F815000000000000000000A000000002000000%5E01234084071300%5E00000000000"
+  },
+  {
+    "historical_law": "D0050023",
+    "historical_revision": "19990421",
+    "legislative_id": "01234",
+    "former_title": "兒童及少年性交易防制條例",
+    "snapshot": "D0050023-19990421.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?004B4387F815000000000000000000A000000002000000%5E01234088033000%5E00000000000"
+  },
+  {
+    "historical_law": "D0050023",
+    "historical_revision": "19990602",
+    "legislative_id": "01234",
+    "former_title": "兒童及少年性交易防制條例",
+    "snapshot": "D0050023-19990602.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?004B4387F815000000000000000000A000000002000000%5E01234088051100%5E00000000000"
+  },
+  {
+    "historical_law": "D0050023",
+    "historical_revision": "20001108",
+    "legislative_id": "01234",
+    "former_title": "兒童及少年性交易防制條例",
+    "snapshot": "D0050023-20001108.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?004B4387F815000000000000000000A000000002000000%5E01234089102400%5E00000000000"
+  },
+  {
+    "historical_law": "D0050023",
+    "historical_revision": "20050205",
+    "legislative_id": "01234",
+    "former_title": "兒童及少年性交易防制條例",
+    "snapshot": "D0050023-20050205.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?004B4387F815000000000000000000A000000002000000%5E01234094012100%5E00000000000"
+  },
+  {
+    "historical_law": "D0050023",
+    "historical_revision": "20060530",
+    "legislative_id": "01234",
+    "former_title": "兒童及少年性交易防制條例",
+    "snapshot": "D0050023-20060530.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?004B4387F815000000000000000000A000000002000000%5E01234095050500%5E00000000000"
+  },
+  {
+    "historical_law": "D0050023",
+    "historical_revision": "20070704-20070614",
+    "legislative_id": "01234",
+    "former_title": "兒童及少年性交易防制條例",
+    "snapshot": "D0050023-20070704-0960614.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?004B4387F815000000000000000000A000000002000000%5E01234096061400%5E00000000000"
+  },
+  {
+    "historical_law": "D0050023",
+    "historical_revision": "20070704-20070615",
+    "legislative_id": "01234",
+    "former_title": "兒童及少年性交易防制條例",
+    "snapshot": "D0050023-20070704-0960615.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?004B4387F815000000000000000000A000000002000000%5E01234096061500%5E00000000000"
+  },
+  {
+    "historical_law": "H0160004",
+    "historical_revision": "19790727",
+    "legislative_id": "02801",
+    "former_title": "科學工業園區設置管理條例",
+    "snapshot": "H0160004-19790727-19790717.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?000B227165A6000000000000000000A000000002000000%5E02801068071700%5E00000000000"
+  },
+  {
+    "historical_law": "H0160004",
+    "historical_revision": "19810520",
+    "legislative_id": "02801",
+    "former_title": "科學工業園區設置管理條例",
+    "snapshot": "H0160004-19810520-19810508.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?000B227165A6000000000000000000A000000002000000%5E02801070050800%5E00000000000"
+  },
+  {
+    "historical_law": "H0160004",
+    "historical_revision": "19890524",
+    "legislative_id": "02801",
+    "former_title": "科學工業園區設置管理條例",
+    "snapshot": "H0160004-19890524-19890509.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?000B227165A6000000000000000000A000000002000000%5E02801078050900%5E00000000000"
+  },
+  {
+    "historical_law": "H0160004",
+    "historical_revision": "20010120",
+    "legislative_id": "02801",
+    "former_title": "科學工業園區設置管理條例",
+    "snapshot": "H0160004-20010120-20010104.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?000B227165A6000000000000000000A000000002000000%5E02801090010400%5E00000000000"
+  },
+  {
+    "historical_law": "H0160004",
+    "historical_revision": "20020626",
+    "legislative_id": "02801",
+    "former_title": "科學工業園區設置管理條例",
+    "snapshot": "H0160004-20020626-20020604.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?000B227165A6000000000000000000A000000002000000%5E02801091060400%5E00000000000"
+  },
+  {
+    "historical_law": "H0160004",
+    "historical_revision": "20021218",
+    "legislative_id": "02801",
+    "former_title": "科學工業園區設置管理條例",
+    "snapshot": "H0160004-20021218-20021126.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?000B227165A6000000000000000000A000000002000000%5E02801091112600%5E00000000000"
+  },
+  {
+    "historical_law": "H0160004",
+    "historical_revision": "20040120",
+    "legislative_id": "02801",
+    "former_title": "科學工業園區設置管理條例",
+    "snapshot": "H0160004-20040120-20040102.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?000B227165A6000000000000000000A000000002000000%5E02801093010200%5E00000000000"
+  },
+  {
+    "historical_law": "H0160004",
+    "historical_revision": "20110112",
+    "legislative_id": "02801",
+    "former_title": "科學工業園區設置管理條例",
+    "snapshot": "H0160004-20110112-20101228.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?000B227165A6000000000000000000A000000002000000%5E02801099122800%5E00000000000"
+  },
+  {
+    "historical_law": "D0050046",
+    "historical_revision": "19800602",
+    "legislative_id": "01127",
+    "former_title": "殘障福利法",
+    "snapshot": "D0050046-19800602-19800520.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?00101D228C6C000000000000000000A000000002000000%5E01127069052000%5E00000000000"
+  },
+  {
+    "historical_law": "D0050046",
+    "historical_revision": "19900124",
+    "legislative_id": "01127",
+    "former_title": "殘障福利法",
+    "snapshot": "D0050046-19900124-19900112.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?00101D228C6C000000000000000000A000000002000000%5E01127079011200%5E00000000000"
+  },
+  {
+    "historical_law": "D0050046",
+    "historical_revision": "19950616",
+    "legislative_id": "01127",
+    "former_title": "殘障福利法",
+    "snapshot": "D0050046-19950616-19950523.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?00101D228C6C000000000000000000A000000002000000%5E01127084052300%5E00000000000"
+  },
+  {
+    "historical_law": "D0050046",
+    "historical_revision": "19970423",
+    "legislative_id": "01127",
+    "former_title": "身心障礙者保護法",
+    "snapshot": "D0050046-19970423-19970418.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?00101D228C6C000000000000000000A000000002000000%5E01127086041800%5E00000000000"
+  },
+  {
+    "historical_law": "D0050046",
+    "historical_revision": "19970426",
+    "legislative_id": "01127",
+    "former_title": "身心障礙者保護法",
+    "snapshot": "D0050046-19970426-19970425.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?00101D228C6C000000000000000000A000000002000000%5E01127086042500%5E00000000000"
+  },
+  {
+    "historical_law": "D0050046",
+    "historical_revision": "20011121",
+    "legislative_id": "01127",
+    "former_title": "身心障礙者保護法",
+    "snapshot": "D0050046-20011121-20011031.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?00101D228C6C000000000000000000A000000002000000%5E01127090103100%5E00000000000"
+  },
+  {
+    "historical_law": "D0050046",
+    "historical_revision": "20030625",
+    "legislative_id": "01127",
+    "former_title": "身心障礙者保護法",
+    "snapshot": "D0050046-20030625-20030606.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?00101D228C6C000000000000000000A000000002000000%5E01127092060600%5E00000000000"
+  },
+  {
+    "historical_law": "D0050046",
+    "historical_revision": "20040623",
+    "legislative_id": "01127",
+    "former_title": "身心障礙者保護法",
+    "snapshot": "D0050046-20040623-20040604.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?00101D228C6C000000000000000000A000000002000000%5E01127093060400%5E00000000000"
   }
 ]

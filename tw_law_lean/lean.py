@@ -54,7 +54,10 @@ def _row(target: Target, exists: bool) -> str:
         item += f"/{target.subitem}"
     if target.part is not None:
         item += f"/{target.part}"
-    return f"{target.snapshot_key}/{target.article}\t{paragraph}\t{item}\t{str(exists).lower()}"
+    key = f"{target.snapshot_key}/{target.article}"
+    if target.table:
+        key += "#table"
+    return f"{key}\t{paragraph}\t{item}\t{str(exists).lower()}"
 
 
 def _strings(name: str, rows: list[str]) -> list[str]:
@@ -72,17 +75,22 @@ def render_batch(corpus: dict[str, Law], results: Sequence[tuple[Law, Sequence[R
     checks = []
     used = set()
     uses_parts = set()
+    used_tables = set()
     for law, references in results:
         lines.extend([f"-- {law.code} {law.title} {law.revision}", f"-- {law.source_url}",
                       f"-- Source SHA-256: {law.digest}"])
         for article, source in law.structure_sources.items():
             lines.append(f"-- Article {article} structure SHA-256: {source['snapshot_sha256']}")
         for reference in references:
-            if reference.target is not None:
-                used.add(reference.target.snapshot_key)
-                if reference.target.part is not None:
-                    uses_parts.add(reference.target.snapshot_key)
-                checks.append(_row(reference.target, reference.status == "exists"))
+            if reference.target is None:
+                continue
+            for target in reference.versions or (reference.target,):
+                used.add(target.snapshot_key)
+                if target.part is not None:
+                    uses_parts.add(target.snapshot_key)
+                if target.table:
+                    used_tables.add((target.snapshot_key, target.article))
+                checks.append(_row(target, reference.status == "exists"))
     lines.append("")
     if not checks:
         lines.append("-- No resolved references in these snapshots.")
@@ -106,6 +114,11 @@ def render_batch(corpus: dict[str, Law], results: Sequence[tuple[Law, Sequence[R
                                     for part in sorted(parts[subitem]))
                 items.append("\t" + ",".join(keys))
             table.append(f"{code}/{article}" + "".join(items))
+            if (code, article) in used_tables:
+                evidence = law.tables[article]
+                lines.extend([f"-- Article {article} table: {evidence.url}",
+                              f"-- Table source SHA-256: {evidence.digest}"])
+                table.append(f"{code}/{article}#table\t" + ",".join(map(str, evidence.items)))
     lines.extend(_strings("articleTable", table))
     lines.extend(_strings("referenceChecks", checks))
     lines.extend([f"theorem references_verified : verified articleTable referenceChecks {len(checks)} = true := by",

@@ -12,7 +12,7 @@ from .bulk import FEEDS, download_bulk, read_corpus
 from .history import History
 from .lean import render_batch
 from .lint import check_amendments
-from .references import Checker, target_url
+from .references import Checker, target_status, target_url
 from .review import audit
 from .source import CODE, download_law, read_law
 from .structure import apply_structure
@@ -30,6 +30,10 @@ def json_file(path, payload):
 def _reference_row(law, ref, proof_corpus):
     row = asdict(ref) | {"source_url": target_url(ref.source),
                          "target_url": target_url(ref.target, proof_corpus) if ref.target else None}
+    row.pop("versions")
+    if ref.versions:
+        row["versions"] = [{"target": asdict(target), "url": target_url(target, proof_corpus),
+                            "status": target_status(target, proof_corpus)[0]} for target in ref.versions]
     if ref.status != "exists":
         p = law.articles[ref.source.article][ref.source.paragraph - 1]
         passage = p.text if ref.source.item is None else p.items[ref.source.item]

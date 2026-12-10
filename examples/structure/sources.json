@@ -85,5 +85,117 @@
       "2",
       "6"
     ]
+  },
+  {
+    "law": "L0060038",
+    "snapshot": "L0060038.html",
+    "articles": [
+      "9",
+      "17",
+      "24"
+    ]
+  },
+  {
+    "law": "A0030260",
+    "snapshot": "A0030260.html",
+    "articles": [
+      "11"
+    ]
+  },
+  {
+    "law": "G0340157",
+    "snapshot": "G0340157.html",
+    "articles": [
+      "6"
+    ]
+  },
+  {
+    "law": "K0090001",
+    "snapshot": "K0090001.html",
+    "articles": [
+      "99-4"
+    ]
+  },
+  {
+    "law": "G0300020",
+    "snapshot": "G0300020.html",
+    "articles": [
+      "8"
+    ]
+  },
+  {
+    "law": "K0060001",
+    "snapshot": "K0060001.html",
+    "articles": [
+      "38-1",
+      "44"
+    ]
+  },
+  {
+    "law": "G0320015",
+    "snapshot": "G0320015.html",
+    "articles": [
+      "37-1"
+    ]
+  },
+  {
+    "law": "O0020001",
+    "snapshot": "O0020001.html",
+    "articles": [
+      "6"
+    ]
+  },
+  {
+    "law": "D0010051",
+    "snapshot": "D0010051.html",
+    "articles": [
+      "4"
+    ]
+  },
+  {
+    "law": "D0060003",
+    "snapshot": "D0060003.html",
+    "articles": [
+      "119"
+    ]
+  },
+  {
+    "law": "J0030012",
+    "snapshot": "J0030012.html",
+    "articles": [
+      "18"
+    ]
+  },
+  {
+    "law": "N0060030",
+    "snapshot": "N0060030.html",
+    "articles": [],
+    "tables": {
+      "221": {
+        "snapshot": "N0060030-221.pdf",
+        "url": "https://law.moj.gov.tw/LawClass/LawGetFile.ashx?FileId=0000323960&lan=C",
+        "sha256": "875261aacc26d119279b2801cc00574be7129f6cebbde98a1b62af75ae2f7159",
+        "items": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18
+        ]
+      }
+    }
   }
 ]

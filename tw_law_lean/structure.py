@@ -1,10 +1,11 @@
 """Recover official article divisions without changing the bulk snapshot's wording."""
 
+from hashlib import sha256
 import json
 from pathlib import Path
 import re
 
-from .source import Law, Paragraph, article_url, read_law
+from .source import ArticleTable, Law, Paragraph, article_url, read_law
 from .references import article_order
 
 
@@ -39,3 +40,13 @@ def apply_structure(corpus: dict[str, Law], manifest: Path) -> None:
             bulk.structure_sources[article] = {
                 "url": article_url(code, article), "snapshot_sha256": page.digest,
             }
+        for article, table in entry.get("tables", {}).items():
+            raw, parsed = bulk.articles.get(article), page.articles.get(article)
+            pdf = (manifest.parent / table["snapshot"]).read_bytes()
+            rows = tuple(table["items"])
+            if (not raw or not parsed or _text(raw) != _text(parsed) or article in bulk.tables
+                    or page.complete_article_urls.get(article) != table["url"] or not pdf.startswith(b"%PDF-")
+                    or not rows or any(type(item) is not int or item < 1 for item in rows)
+                    or tuple(sorted(set(rows))) != rows or sha256(pdf).hexdigest() != table["sha256"]):
+                raise ValueError(f"{code} 第 {article} 條表格證據無法核對")
+            bulk.tables[article] = ArticleTable(rows, table["url"], table["sha256"])

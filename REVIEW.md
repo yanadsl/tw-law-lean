@@ -12,6 +12,7 @@
 | 《法律扶助法》第 34 條第 1 項 | 建議將「行政訴訟法第二百四十一條之一第三項」更新為「行政訴訟法第九十八條之八第二項」。修法時宜確認援引後的法律扶助費用範圍。 | 第 241 條之 1 已於 2023 年 8 月 15 日刪除施行。現行第 98 條之 8 第 2 項規定相關律師酬金為訴訟費用之一部。[來源條文](https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0030157&flno=34) · [第 98 條之 8](https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0030154&flno=98-8) · [沿革](https://law.moj.gov.tw/LawClass/LawHistory.aspx?pcode=A0030154) |
 | 《法官學院組織法》第 1 條 | 將「本法依司法院組織法第二十二條之一制定之。」改為「本法依司法院組織法第十九條制定之。」 | 2015 年《司法院組織法》全文修正後，設立法官學院及組織另以法律定之的規定在第 19 條。[來源條文](https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0010058&flno=1) · [第 19 條](https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0010051&flno=19) |
 | 《民法》第 1053 條 | 將「前條第一款、第二款」改為「第一千零五十二條第一項第一款、第二款」。 | 2009 年增訂第 1052 條之 1 後，按條序緊鄰的前條無款。依條文語意，所指應為第 1052 條第 1 項的重婚及與配偶以外之人合意性交。[來源條文](https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=B0000001&flno=1053) · [第 1052 條](https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=B0000001&flno=1052) · [第 1052 條之 1](https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=B0000001&flno=1052-1) |
+| 《原住民族教育法施行細則》第 13 條第 3 項 | 將「學校型態實驗教育條例」寫為完整法規名稱「學校型態實驗教育實施條例」。 | 全國法規資料庫的相關法條指向該條例第 5 條。第 3 項及第 5 項至第 7 項均存在。[來源條文](https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=H0020047&flno=13) · [相關法條](https://law.moj.gov.tw/LawClass/LawSingleRela.aspx?PCODE=H0020047&FLNO=13&ty=L) |
 
 ## 引用確認案例
 
@@ -21,9 +22,14 @@
 - 《電子簽章法》第 20 條的原第 4 條第 3 項、第 6 條第 3 項及第 9 條第 2 項，均已依民國 90 年 11 月 14 日的官方歷史版本核對並納入 Lean 檢查。[來源條文](https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=J0080037&flno=20) · [歷史版本](https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=J0080037&ldate=20011031)
 - 《民法》第 625 條的「前條第二項所列第一款至第四款」均對應第 624 條第 2 項。[來源條文](https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=B0000001&flno=625) · [目標條文](https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=B0000001&flno=624)
 - 《海難救護機構設立及管理辦法》第 19 條第 1 項第 2 款第 3 目的兩處「前目」均指同款第 2 目。[來源條文](https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=K0080013&flno=19)
+- 《原住民族教育法施行細則》第 11 條所列準用條文指向《學校型態實驗教育實施條例》。第 7 條第 2 項第 11 款至第 17 款均可在目標法規核對。[來源條文](https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=H0020047&flno=11) · [目標條文](https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=H0070060&flno=7)
+- 《人身保險業辦理資訊公開管理辦法》和《財產保險業辦理資訊公開管理辦法》第 6 條的財務資料更新規定，均引用同條第 1 項列舉的第 1 款至第 18 款。[人身保險業第 6 條](https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=G0390049&flno=6) · [財產保險業第 6 條](https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=G0390050&flno=6)
+- 《高壓氣體勞工安全規則》第 222 條及第 223 條各引用第 221 條表格的第 1 列至第 18 列。36 筆表格引用均依完整條文 PDF 核對。[第 222 條](https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0060030&flno=222) · [第 223 條](https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0060030&flno=223) · [第 221 條完整條文 PDF](https://law.moj.gov.tw/LawClass/LawGetFile.ashx?FileId=0000323960&lan=C)
+- 《商業會計處理準則》第 2 條和《長期照顧服務機構法人財務報告編製準則》第 3 條所稱「證券發行人財務報告編製準則」，對應全國法規資料庫所載的採國際財務報導準則版本。[商業會計相關法條](https://law.moj.gov.tw/LawClass/LawSingleRela.aspx?PCODE=J0080010&FLNO=2&ty=L) · [長照機構相關法條](https://law.moj.gov.tw/LawClass/LawSingleRela.aspx?PCODE=L0070057&FLNO=3&ty=L)
+- 舊名稱下的多個官方版本皆有相同條項位置時，Lean 逐版核對該位置。收錄《食品衛生管理法》《勞工安全衛生法》《兒童及少年性交易防制條例》《科學工業園區設置管理條例》《身心障礙者保護法》及《殘障福利法》的版本。條項相同仍可能有不同的條文文字或施行日期。[官方版本清單](examples/historical/links.json)
 
 ## 待查清單
 
-[逐筆複核清單](results/review.csv)涵蓋 7,479 筆待查結果，含引用片段、上下文、來源版本、條文網址與分類。其中 10 筆附有個案複核紀錄。
+[逐筆複核清單](results/review.csv)涵蓋 7,135 筆待查結果，含引用片段、上下文、來源版本、條文網址與分類。其中 10 筆附有個案複核紀錄。
 
-清單中 2,255 筆涉及歷史版本，49 筆引用公告或附件。這些項目各自保留來源條文與上下文。
+清單中 2,172 筆涉及歷史版本，49 筆涉及公告、附件或表格。這些項目各自保留來源條文與上下文。

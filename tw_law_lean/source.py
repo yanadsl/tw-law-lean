@@ -59,6 +59,13 @@ class Paragraph:
     subitems: dict[int, set[int]] = field(default_factory=dict)
 
 
+@dataclass(frozen=True)
+class ArticleTable:
+    items: tuple[int, ...]
+    url: str
+    digest: str
+
+
 @dataclass
 class Law:
     code: str
@@ -74,6 +81,8 @@ class Law:
     former_titles: tuple[str, ...] = ()
     chapters: tuple[str, ...] = ()
     structure_sources: dict[str, dict[str, str]] = field(default_factory=dict)
+    complete_article_urls: dict[str, str] = field(default_factory=dict)
+    tables: dict[str, ArticleTable] = field(default_factory=dict)
 
 
 def law_url(code: str) -> str:
@@ -102,6 +111,7 @@ class LawPage(HTMLParser):
         self.lines = []
         self.articles = {}
         self.deleted = set()
+        self.complete_article_urls = {}
         self.stack: list[tuple[str, str, list[str]]] = []
 
     def handle_starttag(self, tag, attributes):
@@ -131,6 +141,10 @@ class LawPage(HTMLParser):
             number_text = query.get("flno", [attrs.get("name") or ""])[0]
             if ARTICLE_ID.fullmatch(number_text):
                 self.article = number_text
+        elif tag == "a" and self.article:
+            href = (attrs.get("href") or "").replace("&amp;", "&")
+            if re.fullmatch(r"LawGetFile\.ashx\?FileId=[0-9]+&lan=C", href):
+                self.complete_article_urls[self.article] = MOJ + href
         elif tag == "div" and "law-article" in classes and self.article:
             role = "article"
             self.lines = []
@@ -220,7 +234,8 @@ def read_law(path: Path, code: str) -> Law:
     if not parser.title or not parser.articles:
         raise ValueError(f"{path} 缺少法規名稱或條文")
     return Law(code, parser.title, parser.revision, parser.effective_note,
-               parser.articles, parser.deleted, sha256(data).hexdigest(), url)
+               parser.articles, parser.deleted, sha256(data).hexdigest(), url,
+               complete_article_urls=parser.complete_article_urls)
 
 
 def download_law(directory: Path, code: str) -> Path:

@@ -139,7 +139,7 @@ class LegislativePage(HTMLParser):
 
     def finish_article(self):
         label = "".join(self.heading).strip()
-        article = re.fullmatch(rf"第\s*([{NUMBER}]+)\s*條(?:之\s*([{NUMBER}]+))?", label)
+        article = re.fullmatch(rf"第\s*([{NUMBER}]+)\s*條(?:\s*之\s*([{NUMBER}]+))?", label)
         if not article:
             raise ValueError(f"立法院歷史版本含無法識別的條號：{label}")
         key = str(number(article[1]))
@@ -171,7 +171,10 @@ def _read_legislative_snapshot(path: Path, code: str, revision: str, url: str,
     if not title or title[1].strip() != former_title or title[2] != legislative_id or not selected:
         raise ValueError(f"{path} 的立法院法規名稱或代碼不符")
     year, month, day = map(int, selected.groups())
-    if displayed not in html or f"{year + 1911:04}{month:02}{day:02}" != revision:
+    promulgated = f"{year + 1911:04}{month:02}{day:02}"
+    reading = selector[2]
+    reading_iso = f"{int(reading[:3]) + 1911:04}{reading[3:]}"
+    if displayed not in html or revision not in {promulgated, f"{promulgated}-{reading_iso}"}:
         raise ValueError(f"{path} 的立法院歷史版本日期不符")
     page = LegislativePage()
     page.feed(html)
@@ -199,12 +202,12 @@ def _read_snapshot(path: Path, code: str, revision: str, url: str) -> Law:
 
 
 class History:
-    """A reviewed citation gets an old-version target only for its recorded source revision."""
+    """Load cited official editions and recorded source-to-edition mappings."""
 
     def __init__(self, path: Path | None):
         self.snapshots = {}
         self.citations = {}
-        self.named_versions: dict[str, Law] = {}
+        self.named_versions: dict[str, list[Law]] = {}
         if path is None:
             return
         for entry in json.loads(path.read_text(encoding="utf-8")):
@@ -216,9 +219,7 @@ class History:
                 title = entry["former_title"]
                 law = _read_legislative_snapshot(path.parent / entry["snapshot"], code, revision,
                                                 entry["url"], legislative_id, title)
-                if title in self.named_versions:
-                    raise ValueError(f"同名歷史版本須明確指定日期：{title}")
-                self.named_versions[title] = law
+                self.named_versions.setdefault(title, []).append(law)
             else:
                 law = _read_snapshot(path.parent / entry["snapshot"], code, revision, entry["url"])
             self.snapshots[key] = law
