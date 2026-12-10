@@ -22,6 +22,11 @@ SUBDIVISION_INTRO = re.compile(r"\s*(?:所列|所定|所稱)\s*")
 BARE_ITEM_LINK = re.compile(r"[^。；！？「」『』]{0,100}。\s*(?:依)?\s*")
 SUBDIVISION_LINK = re.compile(r"\s*(?:所定|之|規定|應|所列|事項|加計)[^。；！？「」『』]{0,45}[、，；或及]\s*$")
 SCOPED_LIST_LINK = re.compile(r"[^。；！？「」『』]{0,45}(?:、|及|與|或|暨|以及)\s*$")
+# A disposition can separate two article references governed by the same named law.
+DISPOSITION_LINK = re.compile(
+    r"\s*(?:前段|後段|本文|但書)?"
+    r"(?:許可|施以|撤銷|免其|停止|以保護管束替代|付保護管束)[^，、。；！？「」『』]{0,35}，\s*"
+)
 LOCAL_PARA = re.compile(r"^前|^次|^本")
 VERSION_TEXT = re.compile(r"原$|(?:修正|增訂|公布)(?:公布)?之$")
 COMPACT = re.compile(
@@ -451,6 +456,8 @@ class Checker:
             linked = subdivision or attached_compact or LIST_LINK.fullmatch(prefix) is not None
             if not linked and ((last and last.law != source.law) or pending_reason):
                 linked = SCOPED_LIST_LINK.search(prefix) is not None
+                if last is not None and last.law != source.law:
+                    linked = linked or DISPOSITION_LINK.fullmatch(prefix) is not None
             scoped, reason, name_position = self._scope(prefix, source, last)
             if HISTORICAL.search(prefix) or VERSION_TEXT.search(prefix.rstrip()):
                 reason = "version_dependent"

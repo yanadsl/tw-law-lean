@@ -1,32 +1,65 @@
 [
   {
-    "source_law": "B0000001", "source_article": "1053",
-    "target_law": "B0000001", "target_article": "1052-1",
+    "source_law": "B0000001",
+    "source_article": "1053",
+    "target_law": "B0000001",
+    "target_article": "1052-1",
     "note": "按本批條序，前條為第1052條之1，該條無款。第1052條第1項確有第1、2款，與第1053條文字相符，仍須查考修法沿革。"
   },
   {
-    "source_law": "C0000002", "source_article": "9",
-    "target_law": "C0000001", "target_article": "239",
+    "source_law": "C0000002",
+    "source_article": "9",
+    "target_law": "C0000001",
+    "target_article": "239",
     "note": "來源明文規定對於刑法施行前已發生的情形排除適用該條，是過渡規定。目標在本批快照標記刪除，應依適用時點查歷史版本。"
   },
   {
-    "source_law": "N0080048", "source_article": "1",
-    "target_law": "I0050021", "target_article": "27",
+    "source_law": "N0080048",
+    "source_article": "1",
+    "target_law": "I0050021",
+    "target_article": "27",
     "note": "來源於2022-03-18修正，授權依據為個人資料保護法第27條第3項。目標2025-11-11沿革列有刪除第27條，該次修正施行日由行政院定之。"
   },
   {
-    "source_law": "O0050004", "source_article": "1",
-    "target_law": "O0050001", "target_article": "21",
+    "source_law": "O0050004",
+    "source_article": "1",
+    "target_law": "O0050001",
+    "target_article": "21",
     "note": "來源版本為2002-10-09，目標的2026-07-15沿革列有刪除第21條。適用時點仍須查考來源命令及過渡規定。"
   },
   {
-    "source_law": "D0000042", "source_article": "7",
-    "target_law": "D0080052", "target_article": "13",
+    "source_law": "D0000042",
+    "source_article": "7",
+    "target_law": "D0080052",
+    "target_article": "13",
     "note": "來源於1997-04-21修正，目標第13條在1997-07-30修正公布時刪除。目標細則於2009年廢止。"
   },
   {
-    "source_law": "B0010016", "source_article": "11",
-    "target_law": "B0010001", "target_article": "583",
+    "source_law": "B0010016",
+    "source_article": "11",
+    "target_law": "B0010001",
+    "target_article": "583",
     "note": "2009年的來源引用家事事件舊程序。目標在本批民事訴訟法快照標記刪除，該來源同處也引用第578、588條。"
+  },
+  {
+    "source_law": "C0010001",
+    "source_article": "284-1",
+    "target_law": "G0380131",
+    "target_article": "15-1",
+    "note": "第1項第8款仍引舊第15條之1。2024年洗錢防制法全文修正後，相應罪名見第21條，建議更新引用。"
+  },
+  {
+    "source_law": "A0030157",
+    "source_article": "34",
+    "target_law": "A0030154",
+    "target_article": "241-1",
+    "note": "行政訴訟法第241條之1已刪除，自2023-08-15施行。現行律師酬金為訴訟費用之一部的相關規定見第98條之8第2項，建議重新核對法律扶助的費用範圍與條號。"
+  },
+  {
+    "source_law": "A0010058",
+    "source_article": "1",
+    "target_law": "A0010051",
+    "target_article": "22-1",
+    "note": "司法院組織法2015年全文修正後，法官學院的設置及組織另以法律定之的規定在第19條。建議將本條的第22條之1改為第19條。"
   }
 ]

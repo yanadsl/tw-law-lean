@@ -152,6 +152,32 @@ class ReferenceTests(unittest.TestCase):
             refs = checker.scan_text("依某法第二條。", Target(self.local.code, "2", 1))
             self.assertEqual(refs[0].target, Target(expected, "2"))
 
+    def test_disposition_list_retains_external_statute(self):
+        criminal = law("C0000001", "中華民國刑法", {
+            key: [Paragraph("甲", {}) for _ in range(count)]
+            for key, count in {"87": 3, "91-1": 2, "92": 2, "98": 3, "99": 1}.items()
+        })
+        checker = Checker({x.code: x for x in (self.local, criminal)})
+        refs = checker.scan_text(
+            "依刑法第八十七條第三項前段許可延長監護，"
+            "第九十一條之一第一項施以強制治療，第九十二條第二項撤銷保護管束執行原處分，"
+            "第九十九條許可拘束人身自由處分之執行；第二條另有規定。",
+            Target(self.local.code, "3", 1),
+        )
+        self.assertEqual([ref.target for ref in refs], [
+            Target(criminal.code, "87", 3),
+            Target(criminal.code, "91-1", 1),
+            Target(criminal.code, "92", 2),
+            Target(criminal.code, "99"),
+            Target(self.local.code, "2"),
+        ])
+        refs = checker.scan_text(
+            "依刑法第八十七條第三項許可延長監護，範例辦法第二條辦理後續程序。",
+            Target(self.local.code, "3", 1),
+        )
+        self.assertEqual(refs[1].target, Target(self.local.code, "2"))
+        self.assertEqual(refs[1].status, "exists")
+
     def test_citation_homographs_are_ignored(self):
         self.assertEqual(self.scan("共同項目、連同目錄、不同款資格或不同條件。"), [])
 
