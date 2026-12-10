@@ -321,6 +321,30 @@ class ReferenceTests(unittest.TestCase):
 
 
 class HistoricalTests(unittest.TestCase):
+    def test_explicit_amendment_date_uses_the_matching_snapshot_for_the_list(self):
+        current = law("A0031111", "範例規則", {"5": [Paragraph("甲", {})]})
+        old = law(current.code, current.title, {"1": [Paragraph("乙", {})], "2": [Paragraph("丙", {})]})
+        old.revision = "20140911"
+        archive = f"{old.code}@{old.revision}"
+        checker = Checker({current.code: current}, historical_snapshots={archive: old})
+        refs = checker.scan_text("中華民國一百零三年九月十一日修正之第一條及第二條，自發布日施行。第五條另定之。",
+                                 Target(current.code, "5", 1))
+        self.assertEqual([r.target.snapshot_key for r in refs], [archive, archive, current.code])
+        self.assertEqual([r.reason for r in refs], ["historical_verified", "historical_verified", ""])
+        refs = checker.scan_text("民國一百零四年九月十一日修正之第一條及第二條，自發布日施行。",
+                                 Target(current.code, "5", 1))
+        self.assertEqual([r.reason for r in refs], [f"dated_version_not_loaded:{current.code}@20150911"] * 2)
+
+    def test_relative_references_use_the_stated_amendment_edition(self):
+        current = law("A0031111", "範例規則", {"5": [Paragraph("甲", {}), Paragraph("乙", {})]})
+        old = law(current.code, current.title, {"4": [Paragraph("丙", {})], **current.articles})
+        old.revision = "20140911"
+        checker = Checker({current.code: current}, historical_snapshots={f"{old.code}@{old.revision}": old})
+        found = checker.scan_text("民國一百零三年九月十一日修正之前項及前條適用。",
+                                  Target(current.code, "5", 2))
+        self.assertEqual([r.target for r in found], [Target(old.code, "5", 1, version=old.revision),
+                                                    Target(old.code, "4", version=old.revision)])
+
     def test_official_old_version_preserves_paragraph_indices(self):
         paths = Path(__file__).resolve().parents[1] / "examples" / "historical"
         old = History(paths / "links.json").snapshots["J0080037@20011114"]
@@ -369,6 +393,16 @@ class HistoricalTests(unittest.TestCase):
         lean = render_batch(checker.corpus, [(source, refs)])
         self.assertIn("referenceChecks 4 = true", lean)
         self.assertNotIn("@20100101/2\\t-\\t-\\ttrue", lean)
+        dated = checker.scan_text("舊法民國九十九年一月一日修正之第二條。", Target(source.code, "1", 1))
+        self.assertEqual(dated[0].target, Target(current.code, "2", version="20100101"))
+        self.assertEqual(dated[0].reason, "historical_verified")
+        self.assertFalse(dated[0].versions)
+
+    def test_structured_historical_page_parses_spaced_item_labels(self):
+        path = Path(__file__).resolve().parents[1] / "examples" / "historical" / "links.json"
+        archive = History(path).snapshots["G0400026@20180730"]
+        self.assertIn(30, archive.articles["20"][0].items)
+        self.assertIn(3, archive.articles["20"][0].items)
 
 
 class AmendmentTests(unittest.TestCase):

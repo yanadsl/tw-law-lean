@@ -13,6 +13,7 @@ CODE = re.compile(r"[A-Z][0-9]{7}")
 ARTICLE_ID = re.compile(r"[1-9][0-9]*(?:-[1-9][0-9]*)?")
 NUMBER = "0-9０-９零〇一二三四五六七八九十百千萬壹貳參肆伍陸柒捌玖拾佰仟兩"
 ITEM = re.compile(rf"^\s*([{NUMBER}]+)(?:\s*[、．.]|\s+)")
+SPACED_ITEM = re.compile(rf"^\s*([{NUMBER}]+(?:[ \t]+[{NUMBER}]+)+)\s*[、．.]")
 SUBITEM = re.compile(rf"^\s*[（(]([{NUMBER}]+)[）)]")
 SUBITEM_PART = re.compile(r"^\s*([0-9０-９]+)[.．、](?![0-9０-９])")
 DELETED = re.compile(r"\s*[（(]\s*(?:刪除|删除)\s*[）)]\s*")
@@ -101,9 +102,10 @@ class LawPage(HTMLParser):
     VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta",
             "param", "source", "track", "wbr"}
 
-    def __init__(self, code: str):
+    def __init__(self, code: str, plain_article_labels: bool = False):
         super().__init__()
         self.code = code
+        self.plain_article_labels = plain_article_labels
         self.title = ""
         self.revision = ""
         self.effective_note = ""
@@ -158,7 +160,7 @@ class LawPage(HTMLParser):
 
     def handle_data(self, text):
         for _, role, buffer in self.stack:
-            if role and role not in {"label", "article"}:
+            if role and role != "article" and (role != "label" or self.plain_article_labels):
                 buffer.append(text)
 
     def handle_endtag(self, tag):
@@ -179,6 +181,9 @@ class LawPage(HTMLParser):
                 self.revision = value.split("：", 1)[-1].strip()
             elif role == "effective_note":
                 self.effective_note = value.split("：", 1)[-1].strip()
+            elif role == "label" and self.plain_article_labels and not self.article:
+                if match := re.fullmatch(rf"第\s*({ARTICLE_ID.pattern})\s*條", value):
+                    self.article = match[1]
             elif role.startswith("line-"):
                 self.lines.append((int(role[5:]), value))
             elif role == "article":
@@ -196,7 +201,7 @@ class LawPage(HTMLParser):
                 paragraphs.append(Paragraph(line, {}))
                 item = None
                 continue
-            mark = ITEM.match(line)
+            mark = SPACED_ITEM.match(line) or ITEM.match(line)
             if item is not None and paragraphs[-1].subitems.get(item) and SUBITEM_PART.match(line):
                 mark = None
             if not paragraphs:
@@ -205,7 +210,7 @@ class LawPage(HTMLParser):
                     continue
             paragraph = paragraphs[-1]
             if mark:
-                item = number(mark[1])
+                item = number("".join(mark[1].split()))
                 if item in paragraph.items:
                     raise ValueError(f"{self.code} 第 {key} 條有重複款號 {item}")
                 paragraph.items[item] = line

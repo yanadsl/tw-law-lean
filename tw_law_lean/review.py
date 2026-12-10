@@ -8,7 +8,7 @@ import re
 
 def review_category(report: dict, reference: dict) -> str:
     reason = reference["reason"].partition(":")[0]
-    if reason in {"version_dependent", "former_law_title", "historical_address_varies",
+    if reason in {"version_dependent", "dated_version_not_loaded", "former_law_title", "historical_address_varies",
                   "historical_address_unavailable", "historical_range_varies"}:
         return "historical_version"
     if reason in {"unknown_law", "law_not_loaded", "unbound_alias", "missing_law_antecedent"}:

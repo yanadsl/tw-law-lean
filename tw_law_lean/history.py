@@ -9,7 +9,7 @@ from urllib.parse import parse_qs, unquote, urlsplit
 
 from .bulk import ARTICLE_LABEL, _paragraphs
 from .references import Reference, Target, target_status
-from .source import CODE, DELETED, NUMBER, Law, number
+from .source import CODE, DELETED, NUMBER, Law, LawPage, number
 
 
 class HistoricalPage(HTMLParser):
@@ -192,12 +192,21 @@ def _read_snapshot(path: Path, code: str, revision: str, url: str) -> Law:
             or parse_qs(parsed.query).get("pcode") != [code] or not CODE.fullmatch(code)):
         raise ValueError(f"歷史版本網址不符：{url}")
     data = path.read_bytes()
+    html = data.decode("utf-8-sig")
     page = HistoricalPage(code)
-    page.feed(data.decode("utf-8-sig"))
+    page.feed(html)
     page.close()
-    if not page.valid_law or not page.title or not page.articles or page.revision != revision:
+    if not page.valid_law or not page.title or page.revision != revision:
         raise ValueError(f"{path} 的歷史版本或法規代碼不符")
-    return Law(code, page.title, page.revision, "", page.articles, page.deleted,
+    articles, deleted = page.articles, page.deleted
+    if not articles:
+        structured = LawPage(code, plain_article_labels=True)
+        structured.feed(html)
+        structured.close()
+        articles, deleted = structured.articles, structured.deleted
+    if not articles:
+        raise ValueError(f"{path} 缺少歷史版本條文")
+    return Law(code, page.title, page.revision, "", articles, deleted,
                sha256(data).hexdigest(), url)
 
 

@@ -27,6 +27,15 @@ def json_file(path, payload):
     path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
+def _valid_alias(value: object) -> bool:
+    if isinstance(value, str):
+        return CODE.fullmatch(value) is not None
+    return isinstance(value, dict) and bool(value) and all(
+        CODE.fullmatch(source) and isinstance(target, str) and CODE.fullmatch(target)
+        for source, target in value.items()
+    )
+
+
 def _reference_row(law, ref, proof_corpus):
     row = asdict(ref) | {"source_url": target_url(ref.source),
                          "target_url": target_url(ref.target, proof_corpus) if ref.target else None}
@@ -188,16 +197,15 @@ def main(argv=None):
         if args.aliases:
             aliases = json.loads(args.aliases.read_text(encoding="utf-8"))
             if not isinstance(aliases, dict) or any(
-                not name.strip() or not isinstance(code, str) or not CODE.fullmatch(code)
-                for name, code in aliases.items()
+                not name.strip() or not _valid_alias(value) for name, value in aliases.items()
             ):
-                raise ValueError("別名 JSON 應將非空白法規名稱對應到有效格式的 pcode")
+                raise ValueError("別名 JSON 應將非空白名稱對應到目標 pcode 或來源 pcode 至目標 pcode 的對應表")
         if args.batch_size < 1:
             raise ValueError("--batch-size 需為正整數")
         if args.structure:
             apply_structure(corpus, args.structure)
         history = History(args.history)
-        checker = Checker(corpus, aliases, history.named_versions)
+        checker = Checker(corpus, aliases, history.named_versions, history.snapshots)
         proof_corpus = corpus | history.snapshots
         manifest = []
         for index in range(0, len(codes), args.batch_size):

@@ -42,6 +42,10 @@ DISPOSITION_LINK = re.compile(
 )
 LOCAL_PARA = re.compile(r"^前|^次|^本")
 VERSION_TEXT = re.compile(r"原$|(?:修正|增訂|公布)(?:公布)?之$")
+DATED_AMENDMENT = re.compile(
+    rf"(?:中華民國|民國)?\s*(?P<year>{N})\s*年\s*(?P<month>{N})\s*月\s*(?P<day>{N})\s*日"
+    r"\s*(?:修正|增訂|制定)(?:公布|發布)?之\s*$"
+)
 COMPACT = re.compile(
     rf"(?P<lead>前項|本項)?第\s*(?P<numbers>{N}(?:[、與及或]\s*(?:第\s*)?{N})+)"
     rf"(?P<unit>條|項|款)(?!之)"
@@ -81,6 +85,7 @@ class Target:
     version: str = ""
     part: int | None = None
     table: bool = False
+    all_editions: bool = False
 
     @property
     def snapshot_key(self) -> str:
@@ -147,8 +152,9 @@ def _step(token: str, current: int | None, last: int | None) -> int | None:
 
 
 class Checker:
-    def __init__(self, corpus: dict[str, Law], aliases: dict[str, str] | None = None,
-                 former_versions: dict[str, Law | list[Law]] | None = None):
+    def __init__(self, corpus: dict[str, Law], aliases: dict[str, str | dict[str, str]] | None = None,
+                 former_versions: dict[str, Law | list[Law]] | None = None,
+                 historical_snapshots: dict[str, Law] | None = None):
         former = {}
         snapshots = {}
         self.version_families: dict[str, tuple[str, ...]] = {}
@@ -164,14 +170,22 @@ class Checker:
             snapshots.update(zip(keys, editions))
             if len(editions) > 1:
                 self.version_families[keys[0]] = tuple(law.revision for law in editions)
-        self.corpus = corpus | snapshots
+        self.corpus = corpus | snapshots | (historical_snapshots or {})
         self.article_keys = {
             code: sorted(law.articles, key=article_order) for code, law in self.corpus.items()
         }
         self.article_orders = {
             code: list(map(article_order, keys)) for code, keys in self.article_keys.items()
         }
-        self.names = ALIASES | former | {law.title: law.code for law in corpus.values()} | (aliases or {})
+        global_aliases = {}
+        self.source_aliases: dict[str, dict[str, str]] = {}
+        for name, value in (aliases or {}).items():
+            if isinstance(value, str):
+                global_aliases[name] = value
+            else:
+                for source, target in value.items():
+                    self.source_aliases.setdefault(source, {})[name] = target
+        self.names = ALIASES | former | {law.title: law.code for law in corpus.values()} | global_aliases
         self.qualified_names = {
             title + chapter + "章": code
             for title, code in self.names.items() if code in corpus
@@ -233,7 +247,7 @@ class Checker:
         return None
 
     def _aliases(self, law: Law) -> dict[str, str]:
-        local = {}
+        local = self.source_aliases.get(law.code, {}).copy()
         if re.fullmatch(r"[0-9]{8}", law.revision):
             for title, editions in self.editions.items():
                 eligible = [code for date, code in editions if date <= law.revision]
@@ -340,11 +354,20 @@ class Checker:
         return None, "", None
 
     def _resolve(self, match: re.Match, source: Target, last: Target | None,
-                 scoped: str | None, inherited: bool) -> list[Target]:
+                 scoped: str | None, inherited: bool, *, exact_version: bool = False) -> list[Target]:
+        def target(article, paragraph=None, item=None, subitem=None, part=None, table=False):
+            code, _, version = law.partition("@")
+            grouped = (law in self.version_families and not exact_version
+                       and (bool(scoped) or bool(last and law == last.snapshot_key and last.all_editions)))
+            return Target(code, article, paragraph, item, subitem, version, part, table, grouped)
+
         fields = match.groupdict()
         article = None
         paragraph = None
         item = None
+        relative_law = scoped or source.law
+        if not scoped and inherited and last and last.version and last.law == source.law:
+            relative_law = last.snapshot_key
         if fields["a"] is not None:
             law = scoped or (last.snapshot_key if inherited and last else source.law)
             article = str(number(fields["a"]))
@@ -353,16 +376,18 @@ class Checker:
                 article += f"-{number(branch)}"
         elif token := fields["ar"]:
             if token in {"同條", "該條"}:
-                if last is None or (scoped and scoped != last.snapshot_key):
+                if last is None or (scoped and scoped.partition("@")[0] != last.law):
                     return []
-                law, article = last.snapshot_key, last.article
-            elif scoped and scoped != source.law:
+                law, article = scoped or last.snapshot_key, last.article
+            elif relative_law.partition("@")[0] != source.law:
                 return []
             else:
-                law = source.law
+                law = relative_law
                 if token == "本條":
                     article = source.article
                 else:
+                    if law != source.law and source.article not in self.corpus[law].articles:
+                        return []
                     keys = self.article_keys[law]
                     position = bisect_left(self.article_orders[law], article_order(source.article))
                     start = position + 1 if token == "次條" else position - _back_count(token)
@@ -370,7 +395,7 @@ class Checker:
                     if start < 0 or end > len(keys):
                         return []
                     if end - start > 1 and not any(fields[name] for name in ("p", "pr", "i", "ir", "s", "sr")):
-                        return [Target(law, key) for key in keys[start:end]]
+                        return [target(key) for key in keys[start:end]]
                     if end - start != 1:
                         return []
                     article = keys[start]
@@ -378,13 +403,15 @@ class Checker:
             uses_same = fields["bare_pr"] in {"同項", "該項"} or fields["only_ir"] in {"同款", "該款"}
             local_relative = LOCAL_PARA.search(fields["bare_pr"] or fields["only_ir"] or "")
             if last and (uses_same or (inherited and not local_relative)):
-                law, article = last.snapshot_key, last.article
+                if scoped and scoped.partition("@")[0] != last.law:
+                    return []
+                law, article = scoped or last.snapshot_key, last.article
                 if fields["only_i"] or fields["only_ir"]:
                     paragraph = last.paragraph
             else:
-                if uses_same or (scoped and scoped != source.law):
+                if uses_same or relative_law.partition("@")[0] != source.law:
                     return []
-                law, article = source.law, source.article
+                law, article = relative_law, source.article
                 if fields["only_i"] or fields["only_ir"]:
                     paragraph = source.paragraph
         subitem_text = fields["s"] or fields["bare_s"]
@@ -397,8 +424,8 @@ class Checker:
         pr = fields["pr"] or fields["bare_pr"]
         i = fields["i"] or fields["bare_i"] or fields["only_i"]
         ir = fields["ir"] or fields["bare_ir"] or fields["only_ir"]
-        same_article = (law, article) == (source.law, source.article)
-        last_article = last is not None and (law, article) == (last.snapshot_key, last.article)
+        same_article = (law.partition("@")[0], article) == (source.law, source.article)
+        last_article = last is not None and (law.partition("@")[0], article) == (last.law, last.article)
         if p is not None:
             paragraph = number(p)
         elif pr:
@@ -409,7 +436,7 @@ class Checker:
             if pr.startswith("前") and _back_count(pr) > 1:
                 if i or ir:
                     return []
-                return [Target(law, article, value) for value in range(paragraph, current)]
+                return [target(article, value) for value in range(paragraph, current)]
         if i is not None:
             item = number(i)
         elif ir:
@@ -421,7 +448,7 @@ class Checker:
             if item is None or item < 1:
                 return []
             if ir.startswith("前") and _back_count(ir) > 1:
-                return [Target(law, article, paragraph, value) for value in range(item, current)]
+                return [target(article, paragraph, value) for value in range(item, current)]
         subitem = None
         if subitem_text or subitem_relative:
             if item is None:
@@ -439,9 +466,8 @@ class Checker:
             if subitem is None:
                 return []
         part = fields["part"] or fields["bare_part"]
-        code, _, version = law.partition("@")
         table = bool(inherited and last and last.table and fields["only_i"])
-        return [Target(code, article, paragraph, item, subitem, version, number(part) if part else None, table)]
+        return [target(article, paragraph, item, subitem, number(part) if part else None, table)]
 
     def _expand(self, start: Target, end: Target) -> list[Target] | None:
         if start.snapshot_key != end.snapshot_key:
@@ -461,7 +487,8 @@ class Checker:
         if start.article != end.article and start.item is end.item is None:
             low, high = article_order(start.article), article_order(end.article)
             if low < high:
-                interior = (Target(start.law, key, version=start.version) for key in self.article_keys[start.snapshot_key]
+                interior = (Target(start.law, key, version=start.version, all_editions=start.all_editions)
+                            for key in self.article_keys[start.snapshot_key]
                             if low < article_order(key) < high)
                 return [start, *interior, end]
         if start.item is not None and end.item is not None and start.paragraph == end.paragraph:
@@ -476,11 +503,13 @@ class Checker:
         return None
 
     def _version_targets(self, target: Target) -> tuple[Target, ...]:
-        return tuple(replace(target, version=version)
+        if not target.all_editions:
+            return ()
+        return tuple(replace(target, version=version, all_editions=False)
                      for version in self.version_families.get(target.snapshot_key, ()))
 
     def _compact_targets(self, match: re.Match, source: Target, last: Target | None,
-                         scoped: str | None, inherited: bool) -> list[Target]:
+                         scoped: str | None, inherited: bool, *, exact_version: bool = False) -> list[Target]:
         numerals = re.split(r"[、與及或]\s*(?:第\s*)?", match["numbers"])
         if len(numerals) == 2 and len(numerals[-1]) > 1 and numerals[-1].endswith("兩"):
             numerals[-1] = numerals[-1][:-1]
@@ -490,7 +519,7 @@ class Checker:
             explicit = CITATION.fullmatch(f"{lead}第{numeral}{match['unit']}")
             if explicit is None:
                 return []
-            targets.extend(self._resolve(explicit, source, last, scoped, inherited))
+            targets.extend(self._resolve(explicit, source, last, scoped, inherited, exact_version=exact_version))
         return targets
 
     def _historical_scope(self, prefix: str, current_relative: bool) -> bool:
@@ -502,6 +531,21 @@ class Checker:
         # while a standalone "preceding paragraph" belongs to the operative rule.
         subject = TRANSITION_SUBJECT.search(prefix) if current_relative else None
         return not subject or HISTORICAL.search(subject["result"]) is not None
+
+    def _dated_scope(self, prefix: str, source: Target) -> tuple[str | None, str, int] | None:
+        if "年" not in prefix or not (date := DATED_AMENDMENT.search(prefix)):
+            return None
+        before = prefix[:date.start()]
+        code, reason, position = self._scope(before, source, None)
+        if reason:
+            return None, reason, position if position is not None else date.start()
+        year, month, day = (number(date[k]) for k in ("year", "month", "day"))
+        revision = f"{year + 1911:04}{month:02}{day:02}"
+        code = (code or source.law).partition("@")[0]
+        key = code if self.corpus[code].revision == revision else f"{code}@{revision}"
+        if key in self.corpus:
+            return key, "", position if position is not None else date.start()
+        return None, f"dated_version_not_loaded:{code}@{revision}", date.start()
 
     def scan_text(self, text: str, source: Target, list_law: str | None = None) -> list[Reference]:
         if source.law not in self.aliases:
@@ -577,6 +621,7 @@ class Checker:
                     linked = (linked or DISPOSITION_LINK.fullmatch(prefix) is not None
                               or APPLICATION_LINK.fullmatch(prefix) is not None)
             scoped, reason, name_position = self._scope(prefix, source, last)
+            exact_version = False
             if not scoped and not reason and cursor == 0 and list_law and (compact or match["a"]):
                 scoped = list_law
             if (not compact and not scoped and not match["a"] and not match["ar"]
@@ -586,6 +631,9 @@ class Checker:
             elif (not compact and not scoped and match["bare_p"] and AREA_NOTICE.search(prefix)
                   and re.match(rf"\s*(?:至|到)\s*第\s*{N}\s*項地區", text[end:])):
                 reason = "notice_reference"
+            elif dated := self._dated_scope(prefix, source):
+                scoped, reason, name_position = dated
+                exact_version = bool(scoped)
             elif self._historical_scope(
                 prefix, not compact and not scoped and not match["a"]
                 and bool(LOCAL_PARA.search(match["bare_pr"] or match["ar"] or ""))
@@ -597,7 +645,7 @@ class Checker:
             if reason:
                 targets = []
             elif compact:
-                targets = self._compact_targets(compact, source, last, scoped, linked)
+                targets = self._compact_targets(compact, source, last, scoped, linked, exact_version=exact_version)
             else:
                 anchor = last
                 inherit = linked and not scoped
@@ -608,7 +656,7 @@ class Checker:
                         and ((prefix.strip() == "表列" and last.paragraph is None and last.item is None)
                              or (last.table and prefix.rstrip().endswith("同表")))):
                     anchor, inherit = Target(last.law, last.article, version=last.version, table=True), True
-                targets = self._resolve(match, source, anchor, scoped, inherit)
+                targets = self._resolve(match, source, anchor, scoped, inherit, exact_version=exact_version)
             range_versions = ()
             if separator := RANGE.match(text, end):
                 if endpoint := CITATION.match(text, separator.end()):
@@ -618,9 +666,10 @@ class Checker:
                         first = targets[0]
                         targets = (self._expand(first, endpoints[0]) or []) if len(endpoints) == 1 else []
                         if targets and (variants := self._version_targets(first)[1:]):
-                            expansions = [self._expand(variant, replace(endpoints[0], version=variant.version))
+                            expansions = [self._expand(variant, replace(endpoints[0], version=variant.version,
+                                                                       all_editions=False))
                                           for variant in variants]
-                            addresses = [replace(target, version="") for target in targets]
+                            addresses = [replace(target, version="", all_editions=False) for target in targets]
                             if any(expansion is None or [replace(t, version="") for t in expansion] != addresses
                                    for expansion in expansions):
                                 range_versions = tuple(t for expansion in (targets, *expansions)
@@ -668,7 +717,8 @@ class Checker:
                 references.append(Reference(source, evidence, start, end, None, "unresolved", detail, range_versions))
                 last = None
                 pending_reason = detail if detail.startswith(("unknown_law:", "law_not_loaded:",
-                                                               "version_dependent", "unbound_alias:", "former_law_title:",
+                                                               "version_dependent", "dated_version_not_loaded:",
+                                                               "unbound_alias:", "former_law_title:",
                                                                "historical_range_varies", "attachment_reference",
                                                                "notice_reference")) else ""
             previous_end = cursor = end
