@@ -57,6 +57,8 @@ def _row(target: Target, exists: bool) -> str:
     key = f"{target.snapshot_key}/{target.article}"
     if target.table:
         key += "#table"
+    if target.amendment_deletion:
+        key += "#deletion"
     return f"{key}\t{paragraph}\t{item}\t{str(exists).lower()}"
 
 
@@ -101,6 +103,8 @@ def render_batch(corpus: dict[str, Law], results: Sequence[tuple[Law, Sequence[R
         if "@" in code:
             lines.extend([f"-- Historical target {code}: {law.source_url}",
                           f"-- Historical source SHA-256: {law.digest}"])
+        for article in sorted(law.amendment_deletions & law.deleted):
+            table.append(f"{code}/{article}#deletion\t")
         for article, paragraphs in law.articles.items():
             items = []
             for paragraph in paragraphs:

@@ -8,7 +8,8 @@ import re
 
 def review_category(report: dict, reference: dict) -> str:
     reason = reference["reason"].partition(":")[0]
-    if reason in {"version_dependent", "dated_version_not_loaded", "former_law_title", "historical_address_varies",
+    if reason in {"version_dependent", "dated_version_not_loaded", "historical_date_ambiguous",
+                  "former_law_title", "historical_address_varies",
                   "historical_address_unavailable", "historical_range_varies"}:
         return "historical_version"
     if reason in {"unknown_law", "law_not_loaded", "unbound_alias", "missing_law_antecedent"}:
@@ -70,7 +71,7 @@ def audit(directory: Path, baseline: Path | None = None,
             report = json.loads((directory / f"{row['code']}.json").read_text(encoding="utf-8"))
             for reference in report["references"]:
                 if reference["status"] == "exists":
-                    historical_verified += reference["reason"] == "historical_verified"
+                    historical_verified += reference["reason"] in {"historical_verified", "historical_deletion_verified"}
                     continue
                 category = review_category(report, reference)
                 source = reference["source"]

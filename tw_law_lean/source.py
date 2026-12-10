@@ -84,6 +84,7 @@ class Law:
     structure_sources: dict[str, dict[str, str]] = field(default_factory=dict)
     complete_article_urls: dict[str, str] = field(default_factory=dict)
     tables: dict[str, ArticleTable] = field(default_factory=dict)
+    amendment_deletions: frozenset[str] = frozenset()
 
 
 def law_url(code: str) -> str:

@@ -29,9 +29,11 @@
 - 舊名稱下的多個官方版本皆有相同條項位置時，Lean 逐版核對該位置。收錄《食品衛生管理法》《勞工安全衛生法》《兒童及少年性交易防制條例》《科學工業園區設置管理條例》《身心障礙者保護法》及《殘障福利法》的版本。條項相同仍可能有不同的條文文字或施行日期。[官方版本清單](examples/historical/links.json)
 - 《證券商財務報告編製準則》第 40 條及《期貨商財務報告編製準則》第 41 條的民國 103 年 9 月 11 日修正條文清單，依所載日期核對各條項。兩部準則的舊版全文均收錄於法務部全國法規資料庫。[證券商第 40 條](https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=G0400026&flno=40) · [證券商歷史版本](https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=G0400026&lnndate=20140911&lser=001) · [期貨商第 41 條](https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=G0400117&flno=41) · [期貨商歷史版本](https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=G0400117&lnndate=20140911&lser=001)
 - 《審計部法規委員會組織規程》第 1 條的「本部組織法」指《審計部組織法》，《中央研究院研究所組織規程》第 4 條的「本院組織法」指《中央研究院組織法》。法規簡稱依來源法規查證。[審計部相關法條](https://law.moj.gov.tw/LawClass/LawSingleRela.aspx?PCODE=U0000004&FLNO=1&ty=L) · [中央研究院相關法條](https://law.moj.gov.tw/LawClass/LawSingleRela.aspx?PCODE=A0010019&FLNO=4&ty=L)
+- 《漁業法》第 71 條明載的民國 105 年 7 月 5 日為立法院修正日期，該修正於 7 月 20 日公布。引用清單中的第 7 條之 1 及第 68 條有修正全文，第 39 條、第 40 條至第 40 條之 2、第 63 條之 1 及第 63 條之 2 均列於該次修正的刪除清單。[第 71 條](https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=M0050001&flno=71) · [法務部沿革](https://law.moj.gov.tw/LawClass/LawHistory.aspx?pcode=M0050001) · [立法院版本](https://www.ly.gov.tw/Pages/ashx/LawRedirect.ashx?CODE=03108)
+- 《地方制度法》與《平均地權條例》所載的修正日，分別對應立法院民國 114 年 11 月 21 日及民國 112 年 1 月 10 日的議決版本。[地方制度法版本](https://www.ly.gov.tw/Pages/ashx/LawRedirect.ashx?CODE=04818) · [平均地權條例版本](https://www.ly.gov.tw/Pages/ashx/LawRedirect.ashx?CODE=01154)
 
 ## 待查清單
 
-[逐筆複核清單](results/review.csv)涵蓋 6,801 筆待查結果，含引用片段、上下文、來源版本、條文網址與分類。其中 10 筆附有個案複核紀錄。
+[逐筆複核清單](results/review.csv)涵蓋 6,497 筆待查結果，含引用片段、上下文、來源版本、條文網址與分類。其中 10 筆附有個案複核紀錄。
 
-清單中 1,861 筆涉及歷史版本，49 筆涉及公告、附件或表格。這些項目各自保留來源條文與上下文。
+清單中 1,648 筆涉及歷史版本，49 筆涉及公告、附件或表格。這些項目各自保留來源條文與上下文。

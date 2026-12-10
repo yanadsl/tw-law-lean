@@ -205,7 +205,8 @@ def main(argv=None):
         if args.structure:
             apply_structure(corpus, args.structure)
         history = History(args.history)
-        checker = Checker(corpus, aliases, history.named_versions, history.snapshots)
+        checker = Checker(corpus, aliases, history.named_versions, history.snapshots,
+                          history.reading_dates, history.pre_promulgation)
         proof_corpus = corpus | history.snapshots
         manifest = []
         for index in range(0, len(codes), args.batch_size):

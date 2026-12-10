@@ -155,7 +155,7 @@ class LegislativePage(HTMLParser):
 
 
 def _read_legislative_snapshot(path: Path, code: str, revision: str, url: str,
-                               legislative_id: str, former_title: str) -> Law:
+                               legislative_id: str, expected_title: str, reading_revision: str | None = None) -> Law:
     parsed = urlsplit(url)
     selector = re.fullmatch(r"[0-9A-F]+\^([0-9]{5})([0-9]{7})00\^[0-9]+", unquote(parsed.query))
     if (parsed.scheme != "https" or parsed.netloc != "lis.ly.gov.tw"
@@ -167,21 +167,23 @@ def _read_legislative_snapshot(path: Path, code: str, revision: str, url: str,
     title = re.search(r'<td\s+class=["\']?law_NA["\']?>\s*([^<]+)<span[^>]*>\(([0-9]+)\)</span>', html)
     selected = re.search(r'class=vs_stay\s*>.*?class=version_1>中華民國(\d+)年(\d+)月(\d+)日公布',
                          html, re.DOTALL)
-    displayed = f"版本條文 ({selector[2]})"
-    if not title or title[1].strip() != former_title or title[2] != legislative_id or not selected:
+    if not title or title[1].strip() != expected_title or title[2] != legislative_id or not selected:
         raise ValueError(f"{path} 的立法院法規名稱或代碼不符")
     year, month, day = map(int, selected.groups())
     promulgated = f"{year + 1911:04}{month:02}{day:02}"
     reading = selector[2]
     reading_iso = f"{int(reading[:3]) + 1911:04}{reading[3:]}"
-    if displayed not in html or revision not in {promulgated, f"{promulgated}-{reading_iso}"}:
+    displayed = (f"版本條文 ({reading})" in html
+                 or (reading_revision is not None and f"現行條文 ({reading})" in html))
+    if (not displayed or revision not in {promulgated, f"{promulgated}-{reading_iso}"}
+            or reading_revision not in {None, reading_iso}):
         raise ValueError(f"{path} 的立法院歷史版本日期不符")
     page = LegislativePage()
     page.feed(html)
     page.close()
     if not page.articles:
         raise ValueError(f"{path} 缺少立法院歷史版本條文")
-    return Law(code, former_title, revision, "", page.articles, page.deleted,
+    return Law(code, expected_title, revision, "", page.articles, page.deleted,
                sha256(data).hexdigest(), url)
 
 
@@ -217,6 +219,8 @@ class History:
         self.snapshots = {}
         self.citations = {}
         self.named_versions: dict[str, list[Law]] = {}
+        self.reading_dates: dict[str, str] = {}
+        self.pre_promulgation: dict[tuple[str, str], str] = {}
         if path is None:
             return
         for entry in json.loads(path.read_text(encoding="utf-8")):
@@ -224,13 +228,31 @@ class History:
             key = f"{code}@{revision}"
             if key in self.snapshots:
                 raise ValueError(f"重複的歷史快照：{key}")
+            title = entry.get("former_title")
             if legislative_id := entry.get("legislative_id"):
-                title = entry["former_title"]
                 law = _read_legislative_snapshot(path.parent / entry["snapshot"], code, revision,
-                                                entry["url"], legislative_id, title)
-                self.named_versions.setdefault(title, []).append(law)
+                                                entry["url"], legislative_id, title or entry["legislative_title"],
+                                                entry.get("reading_revision"))
+                if reading_revision := entry.get("reading_revision"):
+                    reading_key = f"{code}@{reading_revision}"
+                    if reading_key in self.reading_dates:
+                        raise ValueError(f"重複的立法院議決日期：{reading_key}")
+                    self.reading_dates[reading_key] = key
             else:
                 law = _read_snapshot(path.parent / entry["snapshot"], code, revision, entry["url"])
+            if title:
+                if title != law.title:
+                    raise ValueError(f"{key} 的官方舊法名稱不符")
+                self.named_versions.setdefault(title, []).append(law)
+            if deletions := entry.get("amendment_deletions"):
+                if not set(deletions) <= law.deleted:
+                    raise ValueError(f"{key} 的修正刪除清單與版本不符")
+                law.amendment_deletions = frozenset(deletions)
+            if cutoff := entry.get("before_promulgation"):
+                marker = (law.title, cutoff)
+                if not re.fullmatch(r"[0-9]{8}", cutoff) or revision >= cutoff or marker in self.pre_promulgation:
+                    raise ValueError(f"{key} 的修正公布日對應不符")
+                self.pre_promulgation[marker] = key
             self.snapshots[key] = law
             for text, (article, paragraph) in entry.get("targets", {}).items():
                 target = Target(code, article, paragraph, version=revision)

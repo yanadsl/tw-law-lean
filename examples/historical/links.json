@@ -583,7 +583,8 @@
     "historical_law": "G0340080",
     "historical_revision": "19990628",
     "snapshot": "G0340080-19990628.html",
-    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=G0340080&lnndate=19990628&lser=001"
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=G0340080&lnndate=19990628&lser=001",
+    "former_title": "營業稅法"
   },
   {
     "historical_law": "G0380247",
@@ -985,7 +986,8 @@
     "historical_law": "N0030014",
     "historical_revision": "20080116",
     "snapshot": "N0030014-20080116.html",
-    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=N0030014&lnndate=20080116&lser=001"
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=N0030014&lnndate=20080116&lser=001",
+    "former_title": "性別工作平等法"
   },
   {
     "historical_law": "N0090001",
@@ -2623,7 +2625,8 @@
     "historical_law": "J0040062",
     "historical_revision": "20220704",
     "snapshot": "J0040062-20220704.html",
-    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=J0040062&lnndate=20220704&lser=001"
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=J0040062&lnndate=20220704&lser=001",
+    "former_title": "公司或有限合夥事業投資智慧機械與第五代行動通訊系統及資通安全產品或服務抵減辦法"
   },
   {
     "historical_law": "J0090010",
@@ -3026,5 +3029,1339 @@
     "historical_revision": "20080227",
     "snapshot": "Q0030001-20080227.html",
     "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=Q0030001&lnndate=20080227&lser=001"
+  },
+  {
+    "historical_law": "M0050001",
+    "historical_revision": "20160720",
+    "legislative_id": "03108",
+    "legislative_title": "漁業法",
+    "reading_revision": "20160705",
+    "snapshot": "M0050001-20160720-1050705.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?001F7FA54665000000000000000000A000000002000000%5E03108105070500%5E00000000000",
+    "amendment_deletions": [
+      "39",
+      "40",
+      "40-1",
+      "40-2",
+      "47",
+      "63-1",
+      "63-2",
+      "67"
+    ]
+  },
+  {
+    "historical_law": "N0030014",
+    "historical_revision": "20230816",
+    "legislative_id": "03616",
+    "legislative_title": "性別平等工作法",
+    "reading_revision": "20230731",
+    "snapshot": "N0030014-20230816-1120731.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?003B169307C9000000000000000000A000000002000000%5E03616112073100%5E00000000000"
+  },
+  {
+    "historical_law": "C0000008",
+    "historical_revision": "19920727",
+    "snapshot": "C0000008-19920727.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=C0000008&lnndate=19920727&lser=001",
+    "before_promulgation": "19980520"
+  },
+  {
+    "historical_law": "C0000008",
+    "historical_revision": "19980520",
+    "snapshot": "C0000008-19980520.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=C0000008&lnndate=19980520&lser=001",
+    "before_promulgation": "20030709"
+  },
+  {
+    "historical_law": "D0080047",
+    "historical_revision": "20040602",
+    "snapshot": "D0080047-20040602.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=D0080047&lnndate=20040602&lser=001",
+    "before_promulgation": "20050126"
+  },
+  {
+    "historical_law": "L0030010",
+    "historical_revision": "19950113",
+    "snapshot": "L0030010-19950113.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=L0030010&lnndate=19950113&lser=001",
+    "before_promulgation": "19990602",
+    "former_title": "麻醉藥品管理條例"
+  },
+  {
+    "historical_law": "O0050049",
+    "historical_revision": "20020703",
+    "former_title": "資源回收再利用法",
+    "snapshot": "O0050049-20020703.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=O0050049&lnndate=20020703&lser=001"
+  },
+  {
+    "historical_law": "O0050049",
+    "historical_revision": "20090121",
+    "former_title": "資源回收再利用法",
+    "snapshot": "O0050049-20090121.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=O0050049&lnndate=20090121&lser=001"
+  },
+  {
+    "historical_law": "J0050001",
+    "historical_revision": "19650130",
+    "former_title": "加工出口區設置管理條例",
+    "snapshot": "J0050001-19650130.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=J0050001&lnndate=19650130&lser=001"
+  },
+  {
+    "historical_law": "J0050001",
+    "historical_revision": "19671230",
+    "former_title": "加工出口區設置管理條例",
+    "snapshot": "J0050001-19671230.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=J0050001&lnndate=19671230&lser=001"
+  },
+  {
+    "historical_law": "J0050001",
+    "historical_revision": "19711125",
+    "former_title": "加工出口區設置管理條例",
+    "snapshot": "J0050001-19711125.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=J0050001&lnndate=19711125&lser=001"
+  },
+  {
+    "historical_law": "J0050001",
+    "historical_revision": "19791224",
+    "former_title": "加工出口區設置管理條例",
+    "snapshot": "J0050001-19791224.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=J0050001&lnndate=19791224&lser=001"
+  },
+  {
+    "historical_law": "J0050001",
+    "historical_revision": "19881205",
+    "former_title": "加工出口區設置管理條例",
+    "snapshot": "J0050001-19881205.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=J0050001&lnndate=19881205&lser=001"
+  },
+  {
+    "historical_law": "J0050001",
+    "historical_revision": "19970507",
+    "former_title": "加工出口區設置管理條例",
+    "snapshot": "J0050001-19970507.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=J0050001&lnndate=19970507&lser=001"
+  },
+  {
+    "historical_law": "J0050001",
+    "historical_revision": "20010530",
+    "former_title": "加工出口區設置管理條例",
+    "snapshot": "J0050001-20010530.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=J0050001&lnndate=20010530&lser=001"
+  },
+  {
+    "historical_law": "J0050001",
+    "historical_revision": "20060530",
+    "former_title": "加工出口區設置管理條例",
+    "snapshot": "J0050001-20060530.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=J0050001&lnndate=20060530&lser=001"
+  },
+  {
+    "historical_law": "J0050001",
+    "historical_revision": "20090121",
+    "former_title": "加工出口區設置管理條例",
+    "snapshot": "J0050001-20090121.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=J0050001&lnndate=20090121&lser=001"
+  },
+  {
+    "historical_law": "J0050001",
+    "historical_revision": "20100602",
+    "former_title": "加工出口區設置管理條例",
+    "snapshot": "J0050001-20100602.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=J0050001&lnndate=20100602&lser=001"
+  },
+  {
+    "historical_law": "C0000008",
+    "historical_revision": "19550603",
+    "former_title": "戡亂時期肅清煙毒條例",
+    "snapshot": "C0000008-19550603.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=C0000008&lnndate=19550603&lser=001"
+  },
+  {
+    "historical_law": "C0000008",
+    "historical_revision": "19730621",
+    "former_title": "戡亂時期肅清煙毒條例",
+    "snapshot": "C0000008-19730621.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=C0000008&lnndate=19730621&lser=001"
+  },
+  {
+    "historical_law": "C0000007",
+    "historical_revision": "19630715",
+    "former_title": "戡亂時期貪污治罪條例",
+    "snapshot": "C0000007-19630715.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=C0000007&lnndate=19630715&lser=001"
+  },
+  {
+    "historical_law": "C0000007",
+    "historical_revision": "19730817",
+    "former_title": "戡亂時期貪污治罪條例",
+    "snapshot": "C0000007-19730817.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=C0000007&lnndate=19730817&lser=001"
+  },
+  {
+    "historical_law": "L0030001",
+    "historical_revision": "19700817",
+    "former_title": "藥物藥商管理法",
+    "snapshot": "L0030001-19700817.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=L0030001&lnndate=19700817&lser=001"
+  },
+  {
+    "historical_law": "L0030001",
+    "historical_revision": "19790404",
+    "former_title": "藥物藥商管理法",
+    "snapshot": "L0030001-19790404.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=L0030001&lnndate=19790404&lser=001"
+  },
+  {
+    "historical_law": "A0010090",
+    "historical_revision": "20070328",
+    "former_title": "智慧財產法院組織法",
+    "snapshot": "A0010090-20070328.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=A0010090&lnndate=20070328&lser=001"
+  },
+  {
+    "historical_law": "A0010090",
+    "historical_revision": "20090708",
+    "former_title": "智慧財產法院組織法",
+    "snapshot": "A0010090-20090708.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=A0010090&lnndate=20090708&lser=001"
+  },
+  {
+    "historical_law": "A0010090",
+    "historical_revision": "20100512",
+    "former_title": "智慧財產法院組織法",
+    "snapshot": "A0010090-20100512.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=A0010090&lnndate=20100512&lser=001"
+  },
+  {
+    "historical_law": "A0010090",
+    "historical_revision": "20111123",
+    "former_title": "智慧財產法院組織法",
+    "snapshot": "A0010090-20111123.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=A0010090&lnndate=20111123&lser=001"
+  },
+  {
+    "historical_law": "A0010090",
+    "historical_revision": "20140604",
+    "former_title": "智慧財產法院組織法",
+    "snapshot": "A0010090-20140604.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=A0010090&lnndate=20140604&lser=001"
+  },
+  {
+    "historical_law": "A0010090",
+    "historical_revision": "20180613",
+    "former_title": "智慧財產法院組織法",
+    "snapshot": "A0010090-20180613.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=A0010090&lnndate=20180613&lser=001"
+  },
+  {
+    "historical_law": "O0020098",
+    "historical_revision": "20150701",
+    "former_title": "溫室氣體減量及管理法",
+    "snapshot": "O0020098-20150701.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=O0020098&lnndate=20150701&lser=001"
+  },
+  {
+    "historical_law": "H0080069",
+    "historical_revision": "20120524",
+    "former_title": "校園性侵害性騷擾或性霸凌防治準則",
+    "snapshot": "H0080069-20120524.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=H0080069&lnndate=20120524&lser=001"
+  },
+  {
+    "historical_law": "H0080069",
+    "historical_revision": "20191224",
+    "former_title": "校園性侵害性騷擾或性霸凌防治準則",
+    "snapshot": "H0080069-20191224.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=H0080069&lnndate=20191224&lser=001"
+  },
+  {
+    "historical_law": "A0030159",
+    "historical_revision": "19930203",
+    "former_title": "司法院大法官審理案件法",
+    "snapshot": "A0030159-19930203.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=A0030159&lnndate=19930203&lser=001"
+  },
+  {
+    "historical_law": "O0020012",
+    "historical_revision": "20030122",
+    "former_title": "固定污染源設置與操作許可證管理辦法",
+    "snapshot": "O0020012-20030122.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=O0020012&lnndate=20030122&lser=001"
+  },
+  {
+    "historical_law": "O0020012",
+    "historical_revision": "20071121",
+    "former_title": "固定污染源設置與操作許可證管理辦法",
+    "snapshot": "O0020012-20071121.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=O0020012&lnndate=20071121&lser=001"
+  },
+  {
+    "historical_law": "O0020012",
+    "historical_revision": "20170213",
+    "former_title": "固定污染源設置與操作許可證管理辦法",
+    "snapshot": "O0020012-20170213.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=O0020012&lnndate=20170213&lser=001"
+  },
+  {
+    "historical_law": "S0070001",
+    "historical_revision": "19580129",
+    "former_title": "公務人員保險法",
+    "snapshot": "S0070001-19580129.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=S0070001&lnndate=19580129&lser=001"
+  },
+  {
+    "historical_law": "S0070001",
+    "historical_revision": "19740129",
+    "former_title": "公務人員保險法",
+    "snapshot": "S0070001-19740129.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=S0070001&lnndate=19740129&lser=001"
+  },
+  {
+    "historical_law": "S0070001",
+    "historical_revision": "19950128",
+    "former_title": "公務人員保險法",
+    "snapshot": "S0070001-19950128.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=S0070001&lnndate=19950128&lser=001"
+  },
+  {
+    "historical_law": "G0300035",
+    "historical_revision": "20030723",
+    "former_title": "行政院金融監督管理委員會組織法",
+    "snapshot": "G0300035-20030723.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=G0300035&lnndate=20030723&lser=001"
+  },
+  {
+    "historical_law": "H0050001",
+    "historical_revision": "19791121",
+    "former_title": "師範教育法",
+    "snapshot": "H0050001-19791121.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=H0050001&lnndate=19791121&lser=001"
+  },
+  {
+    "historical_law": "H0080002",
+    "historical_revision": "19760712",
+    "former_title": "補習教育法",
+    "snapshot": "H0080002-19760712.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=H0080002&lnndate=19760712&lser=001"
+  },
+  {
+    "historical_law": "H0080002",
+    "historical_revision": "19820609",
+    "former_title": "補習教育法",
+    "snapshot": "H0080002-19820609.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=H0080002&lnndate=19820609&lser=001"
+  },
+  {
+    "historical_law": "H0080002",
+    "historical_revision": "19970115",
+    "former_title": "補習教育法",
+    "snapshot": "H0080002-19970115.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=H0080002&lnndate=19970115&lser=001"
+  },
+  {
+    "historical_law": "H0080002",
+    "historical_revision": "19970521",
+    "former_title": "補習教育法",
+    "snapshot": "H0080002-19970521.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=H0080002&lnndate=19970521&lser=001"
+  },
+  {
+    "historical_law": "I0020001",
+    "historical_revision": "19610120",
+    "former_title": "商務仲裁條例",
+    "snapshot": "I0020001-19610120.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=I0020001&lnndate=19610120&lser=001"
+  },
+  {
+    "historical_law": "I0020001",
+    "historical_revision": "19820611",
+    "former_title": "商務仲裁條例",
+    "snapshot": "I0020001-19820611.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=I0020001&lnndate=19820611&lser=001"
+  },
+  {
+    "historical_law": "I0020001",
+    "historical_revision": "19861226",
+    "former_title": "商務仲裁條例",
+    "snapshot": "I0020001-19861226.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=I0020001&lnndate=19861226&lser=001"
+  },
+  {
+    "historical_law": "K0000058",
+    "historical_revision": "20020121",
+    "former_title": "交通部公路總局組織條例",
+    "snapshot": "K0000058-20020121.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=K0000058&lnndate=20020121&lser=001"
+  },
+  {
+    "historical_law": "O0060012",
+    "historical_revision": "19861126",
+    "former_title": "毒性化學物質管理法",
+    "snapshot": "O0060012-19861126.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=O0060012&lnndate=19861126&lser=001"
+  },
+  {
+    "historical_law": "O0060012",
+    "historical_revision": "19881116",
+    "former_title": "毒性化學物質管理法",
+    "snapshot": "O0060012-19881116.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=O0060012&lnndate=19881116&lser=001"
+  },
+  {
+    "historical_law": "O0060012",
+    "historical_revision": "19971119",
+    "former_title": "毒性化學物質管理法",
+    "snapshot": "O0060012-19971119.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=O0060012&lnndate=19971119&lser=001"
+  },
+  {
+    "historical_law": "O0060012",
+    "historical_revision": "19991222",
+    "former_title": "毒性化學物質管理法",
+    "snapshot": "O0060012-19991222.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=O0060012&lnndate=19991222&lser=001"
+  },
+  {
+    "historical_law": "O0060012",
+    "historical_revision": "20020612",
+    "former_title": "毒性化學物質管理法",
+    "snapshot": "O0060012-20020612.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=O0060012&lnndate=20020612&lser=001"
+  },
+  {
+    "historical_law": "O0060012",
+    "historical_revision": "20070103",
+    "former_title": "毒性化學物質管理法",
+    "snapshot": "O0060012-20070103.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=O0060012&lnndate=20070103&lser=001"
+  },
+  {
+    "historical_law": "O0060012",
+    "historical_revision": "20131211",
+    "former_title": "毒性化學物質管理法",
+    "snapshot": "O0060012-20131211.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=O0060012&lnndate=20131211&lser=001"
+  },
+  {
+    "historical_law": "I0000003",
+    "historical_revision": "19800801",
+    "former_title": "法務部調查局組織條例",
+    "snapshot": "I0000003-19800801.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=I0000003&lnndate=19800801&lser=001"
+  },
+  {
+    "historical_law": "L0000026",
+    "historical_revision": "19941230",
+    "former_title": "中央健康保險局組織條例",
+    "snapshot": "L0000026-19941230.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=L0000026&lnndate=19941230&lser=001"
+  },
+  {
+    "historical_law": "L0030010",
+    "historical_revision": "19291111",
+    "former_title": "麻醉藥品管理條例",
+    "snapshot": "L0030010-19291111.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=L0030010&lnndate=19291111&lser=001"
+  },
+  {
+    "historical_law": "L0030010",
+    "historical_revision": "19311107",
+    "former_title": "麻醉藥品管理條例",
+    "snapshot": "L0030010-19311107.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=L0030010&lnndate=19311107&lser=001"
+  },
+  {
+    "historical_law": "L0030010",
+    "historical_revision": "19420811",
+    "former_title": "麻醉藥品管理條例",
+    "snapshot": "L0030010-19420811.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=L0030010&lnndate=19420811&lser=001"
+  },
+  {
+    "historical_law": "L0030010",
+    "historical_revision": "19540327",
+    "former_title": "麻醉藥品管理條例",
+    "snapshot": "L0030010-19540327.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=L0030010&lnndate=19540327&lser=001"
+  },
+  {
+    "historical_law": "L0030010",
+    "historical_revision": "19730614",
+    "former_title": "麻醉藥品管理條例",
+    "snapshot": "L0030010-19730614.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=L0030010&lnndate=19730614&lser=001"
+  },
+  {
+    "historical_law": "L0030010",
+    "historical_revision": "19790404",
+    "former_title": "麻醉藥品管理條例",
+    "snapshot": "L0030010-19790404.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=L0030010&lnndate=19790404&lser=001"
+  },
+  {
+    "historical_law": "L0030010",
+    "historical_revision": "19800702",
+    "former_title": "麻醉藥品管理條例",
+    "snapshot": "L0030010-19800702.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=L0030010&lnndate=19800702&lser=001"
+  },
+  {
+    "historical_law": "L0030010",
+    "historical_revision": "19911122",
+    "former_title": "麻醉藥品管理條例",
+    "snapshot": "L0030010-19911122.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=L0030010&lnndate=19911122&lser=001"
+  },
+  {
+    "historical_law": "N0030014",
+    "historical_revision": "20081126",
+    "former_title": "性別工作平等法",
+    "snapshot": "N0030014-20081126.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=N0030014&lnndate=20081126&lser=001"
+  },
+  {
+    "historical_law": "N0030014",
+    "historical_revision": "20110105",
+    "former_title": "性別工作平等法",
+    "snapshot": "N0030014-20110105.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=N0030014&lnndate=20110105&lser=001"
+  },
+  {
+    "historical_law": "N0030014",
+    "historical_revision": "20131211",
+    "former_title": "性別工作平等法",
+    "snapshot": "N0030014-20131211.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=N0030014&lnndate=20131211&lser=001"
+  },
+  {
+    "historical_law": "N0030014",
+    "historical_revision": "20140618",
+    "former_title": "性別工作平等法",
+    "snapshot": "N0030014-20140618.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=N0030014&lnndate=20140618&lser=001"
+  },
+  {
+    "historical_law": "N0030014",
+    "historical_revision": "20141211",
+    "former_title": "性別工作平等法",
+    "snapshot": "N0030014-20141211.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=N0030014&lnndate=20141211&lser=001"
+  },
+  {
+    "historical_law": "N0030014",
+    "historical_revision": "20160518",
+    "former_title": "性別工作平等法",
+    "snapshot": "N0030014-20160518.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=N0030014&lnndate=20160518&lser=001"
+  },
+  {
+    "historical_law": "N0030014",
+    "historical_revision": "20220112",
+    "former_title": "性別工作平等法",
+    "snapshot": "N0030014-20220112.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=N0030014&lnndate=20220112&lser=001"
+  },
+  {
+    "historical_law": "S0020005",
+    "historical_revision": "19760117",
+    "former_title": "警察人員管理條例",
+    "snapshot": "S0020005-19760117.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=S0020005&lnndate=19760117&lser=001"
+  },
+  {
+    "historical_law": "S0020005",
+    "historical_revision": "19831121",
+    "former_title": "警察人員管理條例",
+    "snapshot": "S0020005-19831121.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=S0020005&lnndate=19831121&lser=001"
+  },
+  {
+    "historical_law": "S0020005",
+    "historical_revision": "19970521",
+    "former_title": "警察人員管理條例",
+    "snapshot": "S0020005-19970521.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=S0020005&lnndate=19970521&lser=001"
+  },
+  {
+    "historical_law": "S0020005",
+    "historical_revision": "20020710",
+    "former_title": "警察人員管理條例",
+    "snapshot": "S0020005-20020710.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=S0020005&lnndate=20020710&lser=001"
+  },
+  {
+    "historical_law": "S0020005",
+    "historical_revision": "20021211",
+    "former_title": "警察人員管理條例",
+    "snapshot": "S0020005-20021211.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=S0020005&lnndate=20021211&lser=001"
+  },
+  {
+    "historical_law": "S0020005",
+    "historical_revision": "20040901",
+    "former_title": "警察人員管理條例",
+    "snapshot": "S0020005-20040901.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=S0020005&lnndate=20040901&lser=001"
+  },
+  {
+    "historical_law": "D0050001",
+    "historical_revision": "20030528",
+    "former_title": "兒童及少年福利法",
+    "snapshot": "D0050001-20030528.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=D0050001&lnndate=20030528&lser=001"
+  },
+  {
+    "historical_law": "D0050001",
+    "historical_revision": "20080507",
+    "former_title": "兒童及少年福利法",
+    "snapshot": "D0050001-20080507.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=D0050001&lnndate=20080507&lser=001"
+  },
+  {
+    "historical_law": "D0050001",
+    "historical_revision": "20080806",
+    "former_title": "兒童及少年福利法",
+    "snapshot": "D0050001-20080806.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=D0050001&lnndate=20080806&lser=001"
+  },
+  {
+    "historical_law": "D0050001",
+    "historical_revision": "20100512",
+    "former_title": "兒童及少年福利法",
+    "snapshot": "D0050001-20100512.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=D0050001&lnndate=20100512&lser=001"
+  },
+  {
+    "historical_law": "A0010091",
+    "historical_revision": "20100203",
+    "former_title": "行政院功能業務與組織調整暫行條例",
+    "snapshot": "A0010091-20100203.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=A0010091&lnndate=20100203&lser=001"
+  },
+  {
+    "historical_law": "A0010091",
+    "historical_revision": "20150114",
+    "former_title": "行政院功能業務與組織調整暫行條例",
+    "snapshot": "A0010091-20150114.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=A0010091&lnndate=20150114&lser=001"
+  },
+  {
+    "historical_law": "A0010091",
+    "historical_revision": "20151223",
+    "former_title": "行政院功能業務與組織調整暫行條例",
+    "snapshot": "A0010091-20151223.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=A0010091&lnndate=20151223&lser=001"
+  },
+  {
+    "historical_law": "A0010091",
+    "historical_revision": "20171227",
+    "former_title": "行政院功能業務與組織調整暫行條例",
+    "snapshot": "A0010091-20171227.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=A0010091&lnndate=20171227&lser=001"
+  },
+  {
+    "historical_law": "A0010091",
+    "historical_revision": "20191231",
+    "former_title": "行政院功能業務與組織調整暫行條例",
+    "snapshot": "A0010091-20191231.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=A0010091&lnndate=20191231&lser=001"
+  },
+  {
+    "historical_law": "G0340080",
+    "historical_revision": "19310613",
+    "former_title": "營業稅法",
+    "snapshot": "G0340080-19310613.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=G0340080&lnndate=19310613&lser=001"
+  },
+  {
+    "historical_law": "G0340080",
+    "historical_revision": "19410926",
+    "former_title": "營業稅法",
+    "snapshot": "G0340080-19410926.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=G0340080&lnndate=19410926&lser=001"
+  },
+  {
+    "historical_law": "G0340080",
+    "historical_revision": "19420702",
+    "former_title": "營業稅法",
+    "snapshot": "G0340080-19420702.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=G0340080&lnndate=19420702&lser=001"
+  },
+  {
+    "historical_law": "G0340080",
+    "historical_revision": "19460416",
+    "former_title": "營業稅法",
+    "snapshot": "G0340080-19460416.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=G0340080&lnndate=19460416&lser=001"
+  },
+  {
+    "historical_law": "G0340080",
+    "historical_revision": "19470502",
+    "former_title": "營業稅法",
+    "snapshot": "G0340080-19470502.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=G0340080&lnndate=19470502&lser=001"
+  },
+  {
+    "historical_law": "G0340080",
+    "historical_revision": "19471114",
+    "former_title": "營業稅法",
+    "snapshot": "G0340080-19471114.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=G0340080&lnndate=19471114&lser=001"
+  },
+  {
+    "historical_law": "G0340080",
+    "historical_revision": "19500607",
+    "former_title": "營業稅法",
+    "snapshot": "G0340080-19500607.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=G0340080&lnndate=19500607&lser=001"
+  },
+  {
+    "historical_law": "G0340080",
+    "historical_revision": "19511124",
+    "former_title": "營業稅法",
+    "snapshot": "G0340080-19511124.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=G0340080&lnndate=19511124&lser=001"
+  },
+  {
+    "historical_law": "G0340080",
+    "historical_revision": "19520919",
+    "former_title": "營業稅法",
+    "snapshot": "G0340080-19520919.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=G0340080&lnndate=19520919&lser=001"
+  },
+  {
+    "historical_law": "G0340080",
+    "historical_revision": "19551230",
+    "former_title": "營業稅法",
+    "snapshot": "G0340080-19551230.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=G0340080&lnndate=19551230&lser=001"
+  },
+  {
+    "historical_law": "G0340080",
+    "historical_revision": "19590413",
+    "former_title": "營業稅法",
+    "snapshot": "G0340080-19590413.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=G0340080&lnndate=19590413&lser=001"
+  },
+  {
+    "historical_law": "G0340080",
+    "historical_revision": "19651230",
+    "former_title": "營業稅法",
+    "snapshot": "G0340080-19651230.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=G0340080&lnndate=19651230&lser=001"
+  },
+  {
+    "historical_law": "G0340080",
+    "historical_revision": "19680111",
+    "former_title": "營業稅法",
+    "snapshot": "G0340080-19680111.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=G0340080&lnndate=19680111&lser=001"
+  },
+  {
+    "historical_law": "G0340080",
+    "historical_revision": "19701128",
+    "former_title": "營業稅法",
+    "snapshot": "G0340080-19701128.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=G0340080&lnndate=19701128&lser=001"
+  },
+  {
+    "historical_law": "G0340080",
+    "historical_revision": "19800629",
+    "former_title": "營業稅法",
+    "snapshot": "G0340080-19800629.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=G0340080&lnndate=19800629&lser=001"
+  },
+  {
+    "historical_law": "G0340080",
+    "historical_revision": "19851115",
+    "former_title": "營業稅法",
+    "snapshot": "G0340080-19851115.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=G0340080&lnndate=19851115&lser=001"
+  },
+  {
+    "historical_law": "G0340080",
+    "historical_revision": "19880527",
+    "former_title": "營業稅法",
+    "snapshot": "G0340080-19880527.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=G0340080&lnndate=19880527&lser=001"
+  },
+  {
+    "historical_law": "G0340080",
+    "historical_revision": "19930730",
+    "former_title": "營業稅法",
+    "snapshot": "G0340080-19930730.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=G0340080&lnndate=19930730&lser=001"
+  },
+  {
+    "historical_law": "G0340080",
+    "historical_revision": "19950118",
+    "former_title": "營業稅法",
+    "snapshot": "G0340080-19950118.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=G0340080&lnndate=19950118&lser=001"
+  },
+  {
+    "historical_law": "G0340080",
+    "historical_revision": "19950802",
+    "former_title": "營業稅法",
+    "snapshot": "G0340080-19950802.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=G0340080&lnndate=19950802&lser=001"
+  },
+  {
+    "historical_law": "G0340080",
+    "historical_revision": "19970507",
+    "former_title": "營業稅法",
+    "snapshot": "G0340080-19970507.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=G0340080&lnndate=19970507&lser=001"
+  },
+  {
+    "historical_law": "G0340080",
+    "historical_revision": "19970530",
+    "former_title": "營業稅法",
+    "snapshot": "G0340080-19970530.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=G0340080&lnndate=19970530&lser=001"
+  },
+  {
+    "historical_law": "G0340080",
+    "historical_revision": "19971029",
+    "former_title": "營業稅法",
+    "snapshot": "G0340080-19971029.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=G0340080&lnndate=19971029&lser=001"
+  },
+  {
+    "historical_law": "G0340080",
+    "historical_revision": "19980617",
+    "former_title": "營業稅法",
+    "snapshot": "G0340080-19980617.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=G0340080&lnndate=19980617&lser=001"
+  },
+  {
+    "historical_law": "G0340080",
+    "historical_revision": "20010613",
+    "former_title": "營業稅法",
+    "snapshot": "G0340080-20010613.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=G0340080&lnndate=20010613&lser=001"
+  },
+  {
+    "historical_law": "I0050005",
+    "historical_revision": "19980527",
+    "former_title": "犯罪被害人保護法",
+    "snapshot": "I0050005-19980527.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=I0050005&lnndate=19980527&lser=001"
+  },
+  {
+    "historical_law": "I0050005",
+    "historical_revision": "20020710",
+    "former_title": "犯罪被害人保護法",
+    "snapshot": "I0050005-20020710.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=I0050005&lnndate=20020710&lser=001"
+  },
+  {
+    "historical_law": "I0050005",
+    "historical_revision": "20090527",
+    "former_title": "犯罪被害人保護法",
+    "snapshot": "I0050005-20090527.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=I0050005&lnndate=20090527&lser=001"
+  },
+  {
+    "historical_law": "I0050005",
+    "historical_revision": "20111130",
+    "former_title": "犯罪被害人保護法",
+    "snapshot": "I0050005-20111130.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=I0050005&lnndate=20111130&lser=001"
+  },
+  {
+    "historical_law": "I0050005",
+    "historical_revision": "20130522",
+    "former_title": "犯罪被害人保護法",
+    "snapshot": "I0050005-20130522.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=I0050005&lnndate=20130522&lser=001"
+  },
+  {
+    "historical_law": "I0050005",
+    "historical_revision": "20151230",
+    "former_title": "犯罪被害人保護法",
+    "snapshot": "I0050005-20151230.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=I0050005&lnndate=20151230&lser=001"
+  },
+  {
+    "historical_law": "I0070001",
+    "historical_revision": "19920701",
+    "former_title": "政風機構人員設置條例",
+    "snapshot": "I0070001-19920701.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=I0070001&lnndate=19920701&lser=001"
+  },
+  {
+    "historical_law": "A0010056",
+    "historical_revision": "19310608",
+    "former_title": "公務員懲戒委員會組織法",
+    "snapshot": "A0010056-19310608.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=A0010056&lnndate=19310608&lser=001"
+  },
+  {
+    "historical_law": "A0010056",
+    "historical_revision": "19320629",
+    "former_title": "公務員懲戒委員會組織法",
+    "snapshot": "A0010056-19320629.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=A0010056&lnndate=19320629&lser=001"
+  },
+  {
+    "historical_law": "A0010056",
+    "historical_revision": "19340522",
+    "former_title": "公務員懲戒委員會組織法",
+    "snapshot": "A0010056-19340522.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=A0010056&lnndate=19340522&lser=001"
+  },
+  {
+    "historical_law": "A0010056",
+    "historical_revision": "19361106",
+    "former_title": "公務員懲戒委員會組織法",
+    "snapshot": "A0010056-19361106.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=A0010056&lnndate=19361106&lser=001"
+  },
+  {
+    "historical_law": "A0010056",
+    "historical_revision": "19380512",
+    "former_title": "公務員懲戒委員會組織法",
+    "snapshot": "A0010056-19380512.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=A0010056&lnndate=19380512&lser=001"
+  },
+  {
+    "historical_law": "A0010056",
+    "historical_revision": "19460312",
+    "former_title": "公務員懲戒委員會組織法",
+    "snapshot": "A0010056-19460312.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=A0010056&lnndate=19460312&lser=001"
+  },
+  {
+    "historical_law": "A0010056",
+    "historical_revision": "19480415",
+    "former_title": "公務員懲戒委員會組織法",
+    "snapshot": "A0010056-19480415.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=A0010056&lnndate=19480415&lser=001"
+  },
+  {
+    "historical_law": "A0010056",
+    "historical_revision": "19850116",
+    "former_title": "公務員懲戒委員會組織法",
+    "snapshot": "A0010056-19850116.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=A0010056&lnndate=19850116&lser=001"
+  },
+  {
+    "historical_law": "A0010056",
+    "historical_revision": "19930804",
+    "former_title": "公務員懲戒委員會組織法",
+    "snapshot": "A0010056-19930804.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=A0010056&lnndate=19930804&lser=001"
+  },
+  {
+    "historical_law": "A0010056",
+    "historical_revision": "20150506",
+    "former_title": "公務員懲戒委員會組織法",
+    "snapshot": "A0010056-20150506.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=A0010056&lnndate=20150506&lser=001"
+  },
+  {
+    "historical_law": "A0010056",
+    "historical_revision": "20190717",
+    "former_title": "公務員懲戒委員會組織法",
+    "snapshot": "A0010056-20190717.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=A0010056&lnndate=20190717&lser=001"
+  },
+  {
+    "historical_law": "A0030028",
+    "historical_revision": "19870701",
+    "former_title": "動員戡亂時期國家安全法",
+    "snapshot": "A0030028-19870701.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=A0030028&lnndate=19870701&lser=001"
+  },
+  {
+    "historical_law": "H0190006",
+    "historical_revision": "19861231",
+    "former_title": "國立故宮博物院組織條例",
+    "snapshot": "H0190006-19861231.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=H0190006&lnndate=19861231&lser=001"
+  },
+  {
+    "historical_law": "L0010006",
+    "historical_revision": "20081006",
+    "former_title": "精神復健機構設置及管理辦法",
+    "snapshot": "L0010006-20081006.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=L0010006&lnndate=20081006&lser=001"
+  },
+  {
+    "historical_law": "O0020045",
+    "historical_revision": "20020227",
+    "former_title": "新設加油站油氣回收設施標準",
+    "snapshot": "O0020045-20020227.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=O0020045&lnndate=20020227&lser=001"
+  },
+  {
+    "historical_law": "L0030049",
+    "historical_revision": "20040831",
+    "former_title": "嚴重藥物不良反應通報辦法",
+    "snapshot": "L0030049-20040831.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=L0030049&lnndate=20040831&lser=001"
+  },
+  {
+    "historical_law": "D0000123",
+    "historical_revision": "19961113",
+    "former_title": "行政院原住民委員會組織條例",
+    "snapshot": "D0000123-19961113.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=D0000123&lnndate=19961113&lser=001"
+  },
+  {
+    "historical_law": "A0010058",
+    "historical_revision": "19921120",
+    "former_title": "司法院司法人員研習所組織條例",
+    "snapshot": "A0010058-19921120.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=A0010058&lnndate=19921120&lser=001"
+  },
+  {
+    "historical_law": "D0080051",
+    "historical_revision": "19850719",
+    "former_title": "動員戡亂時期檢肅流氓條例",
+    "snapshot": "D0080051-19850719.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=D0080051&lnndate=19850719&lser=001"
+  },
+  {
+    "historical_law": "J0000019",
+    "historical_revision": "19721228",
+    "former_title": "經濟部加工出口區管理處組織條例",
+    "snapshot": "J0000019-19721228.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=J0000019&lnndate=19721228&lser=001"
+  },
+  {
+    "historical_law": "J0000019",
+    "historical_revision": "19790430",
+    "former_title": "經濟部加工出口區管理處組織條例",
+    "snapshot": "J0000019-19790430.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=J0000019&lnndate=19790430&lser=001"
+  },
+  {
+    "historical_law": "J0000019",
+    "historical_revision": "19980603",
+    "former_title": "經濟部加工出口區管理處組織條例",
+    "snapshot": "J0000019-19980603.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=J0000019&lnndate=19980603&lser=001"
+  },
+  {
+    "historical_law": "J0000019",
+    "historical_revision": "20040107",
+    "former_title": "經濟部加工出口區管理處組織條例",
+    "snapshot": "J0000019-20040107.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=J0000019&lnndate=20040107&lser=001"
+  },
+  {
+    "historical_law": "L0000026",
+    "historical_revision": "20090123",
+    "former_title": "行政院衛生署中央健康保險局組織法",
+    "snapshot": "L0000026-20090123.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=L0000026&lnndate=20090123&lser=001"
+  },
+  {
+    "historical_law": "L0050004",
+    "historical_revision": "19901217",
+    "former_title": "後天免疫缺乏症候群防治條例",
+    "snapshot": "L0050004-19901217.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=L0050004&lnndate=19901217&lser=001"
+  },
+  {
+    "historical_law": "L0050004",
+    "historical_revision": "19971230",
+    "former_title": "後天免疫缺乏症候群防治條例",
+    "snapshot": "L0050004-19971230.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=L0050004&lnndate=19971230&lser=001"
+  },
+  {
+    "historical_law": "L0050004",
+    "historical_revision": "19990421",
+    "former_title": "後天免疫缺乏症候群防治條例",
+    "snapshot": "L0050004-19990421.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=L0050004&lnndate=19990421&lser=001"
+  },
+  {
+    "historical_law": "L0050004",
+    "historical_revision": "20000119",
+    "former_title": "後天免疫缺乏症候群防治條例",
+    "snapshot": "L0050004-20000119.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=L0050004&lnndate=20000119&lser=001"
+  },
+  {
+    "historical_law": "L0050004",
+    "historical_revision": "20000719",
+    "former_title": "後天免疫缺乏症候群防治條例",
+    "snapshot": "L0050004-20000719.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=L0050004&lnndate=20000719&lser=001"
+  },
+  {
+    "historical_law": "L0050004",
+    "historical_revision": "20050205",
+    "former_title": "後天免疫缺乏症候群防治條例",
+    "snapshot": "L0050004-20050205.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=L0050004&lnndate=20050205&lser=001"
+  },
+  {
+    "historical_law": "L0070003",
+    "historical_revision": "19430930",
+    "former_title": "助產士法",
+    "snapshot": "L0070003-19430930.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=L0070003&lnndate=19430930&lser=001"
+  },
+  {
+    "historical_law": "L0070003",
+    "historical_revision": "19481228",
+    "former_title": "助產士法",
+    "snapshot": "L0070003-19481228.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=L0070003&lnndate=19481228&lser=001"
+  },
+  {
+    "historical_law": "L0070003",
+    "historical_revision": "19850527",
+    "former_title": "助產士法",
+    "snapshot": "L0070003-19850527.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=L0070003&lnndate=19850527&lser=001"
+  },
+  {
+    "historical_law": "L0070003",
+    "historical_revision": "19920427",
+    "former_title": "助產士法",
+    "snapshot": "L0070003-19920427.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=L0070003&lnndate=19920427&lser=001"
+  },
+  {
+    "historical_law": "L0070003",
+    "historical_revision": "20000719",
+    "former_title": "助產士法",
+    "snapshot": "L0070003-20000719.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=L0070003&lnndate=20000719&lser=001"
+  },
+  {
+    "historical_law": "L0070003",
+    "historical_revision": "20020612",
+    "former_title": "助產士法",
+    "snapshot": "L0070003-20020612.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=L0070003&lnndate=20020612&lser=001"
+  },
+  {
+    "historical_law": "N0030014",
+    "historical_revision": "20020116",
+    "former_title": "兩性工作平等法",
+    "snapshot": "N0030014-20020116.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=N0030014&lnndate=20020116&lser=001"
+  },
+  {
+    "historical_law": "S0090001",
+    "historical_revision": "19431106",
+    "former_title": "公務員撫卹法",
+    "snapshot": "S0090001-19431106.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=S0090001&lnndate=19431106&lser=001"
+  },
+  {
+    "historical_law": "S0090001",
+    "historical_revision": "19470625",
+    "former_title": "公務員撫卹法",
+    "snapshot": "S0090001-19470625.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=S0090001&lnndate=19470625&lser=001"
+  },
+  {
+    "historical_law": "J0040046",
+    "historical_revision": "20070704",
+    "former_title": "生技新藥產業發展條例",
+    "snapshot": "J0040046-20070704.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=J0040046&lnndate=20070704&lser=001"
+  },
+  {
+    "historical_law": "J0040046",
+    "historical_revision": "20170118",
+    "former_title": "生技新藥產業發展條例",
+    "snapshot": "J0040046-20170118.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=J0040046&lnndate=20170118&lser=001"
+  },
+  {
+    "historical_law": "D0050048",
+    "historical_revision": "20080130",
+    "former_title": "身心障礙福利機構設施及人員配置標準",
+    "snapshot": "D0050048-20080130.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=D0050048&lnndate=20080130&lser=001"
+  },
+  {
+    "historical_law": "D0050048",
+    "historical_revision": "20121017",
+    "former_title": "身心障礙福利機構設施及人員配置標準",
+    "snapshot": "D0050048-20121017.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=D0050048&lnndate=20121017&lser=001"
+  },
+  {
+    "historical_law": "D0050048",
+    "historical_revision": "20160330",
+    "former_title": "身心障礙福利機構設施及人員配置標準",
+    "snapshot": "D0050048-20160330.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=D0050048&lnndate=20160330&lser=001"
+  },
+  {
+    "historical_law": "H0160036",
+    "historical_revision": "20030305",
+    "former_title": "經濟部及所屬各機關科學技術委託或補助研究發展計畫研發成果歸屬及運用辦法",
+    "snapshot": "H0160036-20030305.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=H0160036&lnndate=20030305&lser=001"
+  },
+  {
+    "historical_law": "H0160036",
+    "historical_revision": "20051209",
+    "former_title": "經濟部及所屬各機關科學技術委託或補助研究發展計畫研發成果歸屬及運用辦法",
+    "snapshot": "H0160036-20051209.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=H0160036&lnndate=20051209&lser=001"
+  },
+  {
+    "historical_law": "O0020052",
+    "historical_revision": "20030115",
+    "former_title": "氟氯烴消費量管理辦法",
+    "snapshot": "O0020052-20030115.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=O0020052&lnndate=20030115&lser=001"
+  },
+  {
+    "historical_law": "O0020052",
+    "historical_revision": "20070504",
+    "former_title": "氟氯烴消費量管理辦法",
+    "snapshot": "O0020052-20070504.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=O0020052&lnndate=20070504&lser=001"
+  },
+  {
+    "historical_law": "O0020052",
+    "historical_revision": "20090805",
+    "former_title": "氟氯烴消費量管理辦法",
+    "snapshot": "O0020052-20090805.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=O0020052&lnndate=20090805&lser=001"
+  },
+  {
+    "historical_law": "O0020052",
+    "historical_revision": "20141023",
+    "former_title": "氟氯烴消費量管理辦法",
+    "snapshot": "O0020052-20141023.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=O0020052&lnndate=20141023&lser=001"
+  },
+  {
+    "historical_law": "O0020052",
+    "historical_revision": "20171208",
+    "former_title": "氟氯烴消費量管理辦法",
+    "snapshot": "O0020052-20171208.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=O0020052&lnndate=20171208&lser=001"
+  },
+  {
+    "historical_law": "O0020052",
+    "historical_revision": "20190218",
+    "former_title": "氟氯烴消費量管理辦法",
+    "snapshot": "O0020052-20190218.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=O0020052&lnndate=20190218&lser=001"
+  },
+  {
+    "historical_law": "O0050082",
+    "historical_revision": "20120119",
+    "former_title": "行政院環境保護署事業廢棄物再利用管理辦法",
+    "snapshot": "O0050082-20120119.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=O0050082&lnndate=20120119&lser=001"
+  },
+  {
+    "historical_law": "O0050082",
+    "historical_revision": "20190619",
+    "former_title": "行政院環境保護署事業廢棄物再利用管理辦法",
+    "snapshot": "O0050082-20190619.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=O0050082&lnndate=20190619&lser=001"
+  },
+  {
+    "historical_law": "O0050082",
+    "historical_revision": "20221215",
+    "former_title": "行政院環境保護署事業廢棄物再利用管理辦法",
+    "snapshot": "O0050082-20221215.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=O0050082&lnndate=20221215&lser=001"
+  },
+  {
+    "historical_law": "H0070045",
+    "historical_revision": "20120726",
+    "former_title": "幼兒教育幼兒保育相關系所科與輔系及學位學程學分學程認定標準",
+    "snapshot": "H0070045-20120726.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=H0070045&lnndate=20120726&lser=001"
+  },
+  {
+    "historical_law": "H0070045",
+    "historical_revision": "20140425",
+    "former_title": "幼兒教育幼兒保育相關系所科與輔系及學位學程學分學程認定標準",
+    "snapshot": "H0070045-20140425.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=H0070045&lnndate=20140425&lser=001"
+  },
+  {
+    "historical_law": "E0000018",
+    "historical_revision": "20120823",
+    "former_title": "北美事務協調委員會暫行組織規程",
+    "snapshot": "E0000018-20120823.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=E0000018&lnndate=20120823&lser=001"
+  },
+  {
+    "historical_law": "G0380241",
+    "historical_revision": "20150427",
+    "former_title": "電子支付機構專用存款帳戶管理辦法",
+    "snapshot": "G0380241-20150427.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=G0380241&lnndate=20150427&lser=001"
+  },
+  {
+    "historical_law": "G0380241",
+    "historical_revision": "20200224",
+    "former_title": "電子支付機構專用存款帳戶管理辦法",
+    "snapshot": "G0380241-20200224.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=G0380241&lnndate=20200224&lser=001"
+  },
+  {
+    "historical_law": "A0030308",
+    "historical_revision": "20181121",
+    "former_title": "公務機關所屬人員資通安全事項獎懲辦法",
+    "snapshot": "A0030308-20181121.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=A0030308&lnndate=20181121&lser=001"
+  },
+  {
+    "historical_law": "A0030308",
+    "historical_revision": "20210823",
+    "former_title": "公務機關所屬人員資通安全事項獎懲辦法",
+    "snapshot": "A0030308-20210823.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=A0030308&lnndate=20210823&lser=001"
+  },
+  {
+    "historical_law": "D0080208",
+    "historical_revision": "20200825",
+    "former_title": "模擬槍許可及管理辦法",
+    "snapshot": "D0080208-20200825.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=D0080208&lnndate=20200825&lser=001"
+  },
+  {
+    "historical_law": "D0080208",
+    "historical_revision": "20221007",
+    "former_title": "模擬槍許可及管理辦法",
+    "snapshot": "D0080208-20221007.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=D0080208&lnndate=20221007&lser=001"
+  },
+  {
+    "historical_law": "C0010011",
+    "historical_revision": "20190619",
+    "snapshot": "C0010011-20190619-moj.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=C0010011&lnndate=20190619&lser=001"
+  },
+  {
+    "historical_law": "A0040003",
+    "historical_revision": "20251203",
+    "legislative_id": "04818",
+    "legislative_title": "地方制度法",
+    "reading_revision": "20251121",
+    "snapshot": "A0040003-20251121.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?00476EB47D50000000000000000000A000000002000000%5E04818114112100%5E00000000000"
+  },
+  {
+    "historical_law": "D0060009",
+    "historical_revision": "20230208",
+    "legislative_id": "01154",
+    "legislative_title": "平均地權條例",
+    "reading_revision": "20230110",
+    "snapshot": "D0060009-20230110.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?006A2B2DA496000000000000000000A000000002000000%5E01154112011000%5E00000000000"
   }
 ]

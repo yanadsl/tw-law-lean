@@ -42,10 +42,9 @@ DISPOSITION_LINK = re.compile(
 )
 LOCAL_PARA = re.compile(r"^前|^次|^本")
 VERSION_TEXT = re.compile(r"原$|(?:修正|增訂|公布)(?:公布)?之$")
-DATED_AMENDMENT = re.compile(
-    rf"(?:中華民國|民國)?\s*(?P<year>{N})\s*年\s*(?P<month>{N})\s*月\s*(?P<day>{N})\s*日"
-    r"\s*(?:修正|增訂|制定)(?:公布|發布)?之\s*$"
-)
+ROC_DATE = rf"(?:中華民國|民國)?\s*(?P<year>{N})\s*年\s*(?P<month>{N})\s*月\s*(?P<day>{N})\s*日"
+DATED_AMENDMENT = re.compile(ROC_DATE + r"\s*(?:修正|增訂|制定)(?P<published>公布|發布)?之\s*$")
+BEFORE_PROMULGATION = re.compile(ROC_DATE + r"\s*修正公布前之\s*(?P<title>[^、。；，！？]{1,60})\s*$")
 COMPACT = re.compile(
     rf"(?P<lead>前項|本項)?第\s*(?P<numbers>{N}(?:[、與及或]\s*(?:第\s*)?{N})+)"
     rf"(?P<unit>條|項|款)(?!之)"
@@ -86,6 +85,7 @@ class Target:
     part: int | None = None
     table: bool = False
     all_editions: bool = False
+    amendment_deletion: bool = False
 
     @property
     def snapshot_key(self) -> str:
@@ -108,8 +108,15 @@ def article_order(key: str) -> tuple[int, ...]:
     return tuple(map(int, key.split("-")))
 
 
+def _iso_date(date: re.Match) -> str:
+    year, month, day = (number(date[k]) for k in ("year", "month", "day"))
+    return f"{year + 1911:04}{month:02}{day:02}"
+
+
 def target_status(target: Target, corpus: dict[str, Law]) -> tuple[str, str]:
     law = corpus[target.snapshot_key]
+    if target.amendment_deletion and target.article in law.amendment_deletions:
+        return "exists", "historical_deletion_verified"
     if target.table:
         if (table := law.tables.get(target.article)) is None:
             return "unresolved", "table_not_loaded"
@@ -154,7 +161,9 @@ def _step(token: str, current: int | None, last: int | None) -> int | None:
 class Checker:
     def __init__(self, corpus: dict[str, Law], aliases: dict[str, str | dict[str, str]] | None = None,
                  former_versions: dict[str, Law | list[Law]] | None = None,
-                 historical_snapshots: dict[str, Law] | None = None):
+                 historical_snapshots: dict[str, Law] | None = None,
+                 reading_dates: dict[str, str] | None = None,
+                 pre_promulgation: dict[tuple[str, str], str] | None = None):
         former = {}
         snapshots = {}
         self.version_families: dict[str, tuple[str, ...]] = {}
@@ -171,6 +180,8 @@ class Checker:
             if len(editions) > 1:
                 self.version_families[keys[0]] = tuple(law.revision for law in editions)
         self.corpus = corpus | snapshots | (historical_snapshots or {})
+        self.reading_dates = reading_dates or {}
+        self.pre_promulgation = pre_promulgation or {}
         self.article_keys = {
             code: sorted(law.articles, key=article_order) for code, law in self.corpus.items()
         }
@@ -533,19 +544,28 @@ class Checker:
         return not subject or HISTORICAL.search(subject["result"]) is not None
 
     def _dated_scope(self, prefix: str, source: Target) -> tuple[str | None, str, int] | None:
-        if "年" not in prefix or not (date := DATED_AMENDMENT.search(prefix)):
+        if "年" not in prefix:
+            return None
+        if self.pre_promulgation and "修正公布前" in prefix and (before := BEFORE_PROMULGATION.search(prefix)):
+            if key := self.pre_promulgation.get((before["title"].strip(), _iso_date(before))):
+                return key, "", before.start()
+        if not (date := DATED_AMENDMENT.search(prefix)):
             return None
         before = prefix[:date.start()]
         code, reason, position = self._scope(before, source, None)
         if reason:
             return None, reason, position if position is not None else date.start()
-        year, month, day = (number(date[k]) for k in ("year", "month", "day"))
-        revision = f"{year + 1911:04}{month:02}{day:02}"
+        revision = _iso_date(date)
         code = (code or source.law).partition("@")[0]
-        key = code if self.corpus[code].revision == revision else f"{code}@{revision}"
+        date_key = f"{code}@{revision}"
+        key = code if self.corpus[code].revision == revision else date_key
+        if not date["published"] and (reading_key := self.reading_dates.get(date_key)):
+            if key in self.corpus and key != reading_key:
+                return None, f"historical_date_ambiguous:{date_key}", date.start()
+            key = reading_key
         if key in self.corpus:
             return key, "", position if position is not None else date.start()
-        return None, f"dated_version_not_loaded:{code}@{revision}", date.start()
+        return None, f"dated_version_not_loaded:{date_key}", date.start()
 
     def scan_text(self, text: str, source: Target, list_law: str | None = None) -> list[Reference]:
         if source.law not in self.aliases:
@@ -701,6 +721,10 @@ class Checker:
                 last, pending_reason = targets[-1], ""
             elif targets:
                 for target in targets:
+                    if (target.version and not target.all_editions and not target.table
+                            and target.paragraph is None and target.item is None
+                            and target.article in self.corpus[target.snapshot_key].amendment_deletions):
+                        target = replace(target, amendment_deletion=True)
                     status, detail = target_status(target, self.corpus)
                     versions = self._version_targets(target)
                     found = sum(target_status(variant, self.corpus)[0] == "exists" for variant in versions)
@@ -718,6 +742,7 @@ class Checker:
                 last = None
                 pending_reason = detail if detail.startswith(("unknown_law:", "law_not_loaded:",
                                                                "version_dependent", "dated_version_not_loaded:",
+                                                               "historical_date_ambiguous:",
                                                                "unbound_alias:", "former_law_title:",
                                                                "historical_range_varies", "attachment_reference",
                                                                "notice_reference")) else ""

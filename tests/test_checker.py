@@ -321,6 +321,11 @@ class ReferenceTests(unittest.TestCase):
 
 
 class HistoricalTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        path = Path(__file__).resolve().parents[1] / "examples" / "historical" / "links.json"
+        cls.history = History(path)
+
     def test_explicit_amendment_date_uses_the_matching_snapshot_for_the_list(self):
         current = law("A0031111", "範例規則", {"5": [Paragraph("甲", {})]})
         old = law(current.code, current.title, {"1": [Paragraph("乙", {})], "2": [Paragraph("丙", {})]})
@@ -345,18 +350,34 @@ class HistoricalTests(unittest.TestCase):
         self.assertEqual([r.target for r in found], [Target(old.code, "5", 1, version=old.revision),
                                                     Target(old.code, "4", version=old.revision)])
 
+    def test_reading_date_and_verified_amendment_deletion(self):
+        source = law("M0050001", "漁業法", {"71": [Paragraph("甲", {})]})
+        checker = Checker({source.code: source}, historical_snapshots=self.history.snapshots,
+                          reading_dates=self.history.reading_dates)
+        at = Target(source.code, "71", 1)
+        refs = checker.scan_text("民國一百零五年七月五日修正之第七條之一、第三十九條自公布後六個月施行。", at)
+        self.assertEqual([r.reason for r in refs], ["historical_verified", "historical_deletion_verified"])
+        self.assertIn("M0050001@20160720/39#deletion", render_batch(checker.corpus, [(source, refs)]))
+        ref = checker.scan_text("民國一百零五年七月五日修正公布之第七條之一。", at)[0]
+        self.assertEqual(ref.reason, "dated_version_not_loaded:M0050001@20160705")
+
+    def test_before_promulgation_uses_the_reviewed_preceding_edition(self):
+        source = law("C0010026", "中華民國九十六年罪犯減刑條例", {})
+        text = "中華民國九十四年一月二十六日修正公布前之槍砲彈藥刀械管制條例第十條及第十一條。"
+        checker = Checker({source.code: source}, historical_snapshots=self.history.snapshots,
+                          pre_promulgation=self.history.pre_promulgation)
+        refs = checker.scan_text(text, Target(source.code, "3", 1))
+        self.assertEqual([r.target for r in refs], [Target("D0080047", a, version="20040602") for a in ("10", "11")])
+        self.assertTrue(all(r.reason == "historical_verified" for r in refs))
+
     def test_official_old_version_preserves_paragraph_indices(self):
-        paths = Path(__file__).resolve().parents[1] / "examples" / "historical"
-        old = History(paths / "links.json").snapshots["J0080037@20011114"]
+        old = self.history.snapshots["J0080037@20011114"]
         self.assertTrue(old.articles["4"][2].text.startswith("前二項規定"))
         self.assertTrue(old.articles["6"][2].text.startswith("第一項規定"))
         self.assertTrue(old.articles["9"][1].text.startswith("前項規定"))
 
-
     def test_legislative_snapshot_keeps_former_title_and_version_in_ranges(self):
-        path = Path(__file__).resolve().parents[1] / "examples" / "historical" / "links.json"
-        history = History(path)
-        archive = history.snapshots["I0050021@19950811"]
+        archive = self.history.snapshots["I0050021@19950811"]
         self.assertEqual(len(archive.articles), 45)
         self.assertEqual(len(archive.articles["42"]), 3)
         old_title = "電腦處理個人資料保護法"
@@ -367,7 +388,7 @@ class HistoricalTests(unittest.TestCase):
             "2": [Paragraph("依本法第四十二條至第四十四條辦理。", {})],
         })
         checker = Checker({x.code: x for x in (current, source)},
-                          former_versions={old_title: history.named_versions[old_title]})
+                          former_versions={old_title: self.history.named_versions[old_title]})
         refs = checker.scan(source)
         self.assertEqual([r.target.article for r in refs], ["42", "42", "43", "44"])
         self.assertTrue(all(r.target.version == "19950811" and r.reason == "historical_verified" for r in refs))
@@ -399,8 +420,7 @@ class HistoricalTests(unittest.TestCase):
         self.assertFalse(dated[0].versions)
 
     def test_structured_historical_page_parses_spaced_item_labels(self):
-        path = Path(__file__).resolve().parents[1] / "examples" / "historical" / "links.json"
-        archive = History(path).snapshots["G0400026@20180730"]
+        archive = self.history.snapshots["G0400026@20180730"]
         self.assertIn(30, archive.articles["20"][0].items)
         self.assertIn(3, archive.articles["20"][0].items)
 
