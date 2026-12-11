@@ -601,8 +601,12 @@ class Checker:
         if start.article != end.article and start.item is end.item is None:
             low, high = article_order(start.article), article_order(end.article)
             if low < high:
+                keys = self.article_keys[start.snapshot_key]
+                deletions = self.corpus[start.snapshot_key].amendment_deletions
+                if start.article in deletions or end.article in deletions:
+                    keys = sorted(self.corpus[start.snapshot_key].articles.keys() | deletions, key=article_order)
                 interior = (Target(start.law, key, version=start.version, all_editions=start.all_editions)
-                            for key in self.article_keys[start.snapshot_key]
+                            for key in keys
                             if low < article_order(key) < high)
                 return [start, *interior, end]
         if start.item is not None and end.item is not None and start.paragraph == end.paragraph:
@@ -874,8 +878,12 @@ class Checker:
             elif not (task_assignment_active and task_parent_is_last
                       and ITEM_ENUMERATION_CONTINUATION.fullmatch(prefix)):
                 task_assignment_active = False
-            if scoped and not exact_version and self.source_editions:
-                key = (source, self.corpus[source.law].revision, scoped)
+            if not exact_version and self.source_editions:
+                scope_code = scoped
+                explicit_article = compact["unit"] == "條" if compact else match["a"] is not None
+                if not scope_code and explicit_article and (not linked or not last or last.law == source.law):
+                    scope_code = source.law
+                key = (source, self.corpus[source.law].revision, scope_code)
                 if assigned := self.source_editions.get(key):
                     scoped, exact_version = assigned, True
             if reason:

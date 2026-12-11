@@ -151,6 +151,22 @@ class ReferenceTests(unittest.TestCase):
         ])
         self.assertTrue(all(ref.status == "exists" for ref in refs))
 
+    def test_pinned_self_citation_uses_the_reviewed_amendment(self):
+        current = self.local
+        previous = law(current.code, current.title, {"4": [Paragraph("舊版。", {})]})
+        previous.revision = "20000101"
+        previous.amendment_deletions = frozenset({"5", "6", "7"})
+        previous.deleted.update(previous.amendment_deletions)
+        location = Target(current.code, "2", 1)
+        edition = f"{current.code}@{previous.revision}"
+        checker = Checker({current.code: current}, historical_snapshots={edition: previous},
+                          source_editions={(location, current.revision, current.code): edition})
+        refs = checker.scan_text("修正條文，除第四條、第五條至第七條自公布日施行外，其餘於指定日期施行。", location)
+        self.assertEqual([r.target.article for r in refs], ["4", "5", "6", "7"])
+        self.assertEqual([r.reason for r in refs], ["historical_verified"] + ["historical_deletion_verified"] * 3)
+        self.assertEqual(checker.scan_text("第四條。", Target(current.code, "2", 2))[0].reason,
+                         "missing_article")
+
     def test_branched_and_relative_ranges(self):
         refs = self.scan("第一條至第二條、前條第三款；前項。")
         self.assertEqual([ref.target.article for ref in refs], ["1", "1-1", "2", "1-1", "2"])

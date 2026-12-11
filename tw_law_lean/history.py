@@ -9,7 +9,7 @@ from urllib.parse import parse_qs, unquote, urlsplit
 
 from .bulk import ARTICLE_LABEL, _paragraphs
 from .references import Reference, Target, target_status
-from .source import (ARTICLE_ID, CODE, DELETED, NUMBER, Law, LawPage, number,
+from .source import (ARTICLE_ID, CODE, DELETED, NUMBER, Law, LawPage, Paragraph, number,
                      _legacy_article_lines)
 
 
@@ -39,12 +39,33 @@ def _legacy_article_paragraphs(code: str, article: str, text: str):
     return parser.articles.get(article, [])
 
 
+def _split_reviewed_paragraphs(text: str, starts: list[str]) -> list[Paragraph]:
+    lines = text.splitlines()
+    boundaries = [0]
+    for marker in starts:
+        matches = [index for index, line in enumerate(lines) if line.strip() == marker]
+        if len(matches) != 1 or matches[0] <= boundaries[-1]:
+            raise ValueError(f"歷史版段落開頭無法唯一核對：{marker}")
+        boundaries.append(matches[0])
+    paragraphs = []
+    for begin, end in zip(boundaries, [*boundaries[1:], len(lines)], strict=True):
+        segment = _paragraphs("\n".join(lines[begin:end]).strip())
+        if len(segment) != 1:
+            raise ValueError("歷史版段落切分與原文版面不符")
+        paragraphs.extend(segment)
+    if _normalized_body(paragraphs) != re.sub(r"\s+", "", text):
+        raise ValueError("歷史版切分後的全文與原文不符")
+    return paragraphs
+
+
 class HistoricalPage(HTMLParser):
-    def __init__(self, code: str, revision: str = "", legacy_line_articles: set[str] | None = None):
+    def __init__(self, code: str, revision: str = "", legacy_line_articles: set[str] | None = None,
+                 paragraph_starts: dict[str, list[str]] | None = None):
         super().__init__()
         self.code = code
         self.expected_revision = revision
         self.legacy_line_articles = legacy_line_articles or set()
+        self.paragraph_starts = paragraph_starts or {}
         self.title = ""
         self.revision = ""
         self.article = ""
@@ -112,6 +133,8 @@ class HistoricalPage(HTMLParser):
             if DELETED.fullmatch(value):
                 self.deleted.add(self.article)
             elif paragraphs := _paragraphs(value):
+                if starts := self.paragraph_starts.get(self.article):
+                    paragraphs = _split_reviewed_paragraphs(value, starts)
                 if self.article in self.legacy_line_articles:
                     if self.code != "D0050001":
                         raise ValueError(f"{self.code} 不支援舊式段落切分")
@@ -228,7 +251,8 @@ def _read_legislative_snapshot(path: Path, code: str, revision: str, url: str,
 
 
 def _read_snapshot(path: Path, code: str, revision: str, url: str,
-                   legacy_line_articles: set[str] | None = None) -> Law:
+                   legacy_line_articles: set[str] | None = None,
+                   paragraph_starts: dict[str, list[str]] | None = None) -> Law:
     parsed = urlsplit(url)
     if (parsed.scheme != "https" or parsed.netloc != "law.moj.gov.tw"
             or parsed.path != "/LawClass/LawOldVer.aspx"
@@ -236,7 +260,7 @@ def _read_snapshot(path: Path, code: str, revision: str, url: str,
         raise ValueError(f"歷史版本網址不符：{url}")
     data = path.read_bytes()
     html = data.decode("utf-8-sig")
-    page = HistoricalPage(code, revision, legacy_line_articles)
+    page = HistoricalPage(code, revision, legacy_line_articles, paragraph_starts)
     page.feed(html)
     page.close()
     if not page.valid_law or not page.title or page.revision != revision:
@@ -249,6 +273,10 @@ def _read_snapshot(path: Path, code: str, revision: str, url: str,
         articles, deleted = structured.articles, structured.deleted
     if not articles:
         raise ValueError(f"{path} 缺少歷史版本條文")
+    if paragraph_starts and any(
+        len(articles.get(article, ())) != len(starts) + 1 for article, starts in paragraph_starts.items()
+    ):
+        raise ValueError(f"{path} 的歷史版段落切分資料不完整")
     return Law(code, page.title, page.revision, "", articles, deleted,
                sha256(data).hexdigest(), url)
 
@@ -322,6 +350,14 @@ class History:
             title = entry.get("former_title")
             reading_revision = entry.get("reading_revision")
             legacy_line_articles = set(entry.get("legacy_line_articles", []))
+            paragraph_starts = entry.get("paragraph_starts", {})
+            if (not isinstance(paragraph_starts, dict) or any(
+                    not ARTICLE_ID.fullmatch(article) or article in legacy_line_articles
+                    or not isinstance(starts, list) or not starts
+                    or any(not isinstance(marker, str) or not marker.strip() for marker in starts)
+                    for article, starts in paragraph_starts.items())
+                    or paragraph_starts and entry.get("legislative_id")):
+                raise ValueError(f"{key} 的歷史版段落切分設定不符")
             if legacy_line_articles and (code != "D0050001"
                                          or legacy_line_articles != {"19", "37", "38"}):
                 raise ValueError(f"{key} 的舊式段落切分範圍不符")
@@ -331,7 +367,7 @@ class History:
                 if not reading_revision:
                     raise ValueError(f"{key} 的分編證據缺少議決日期")
                 law = _read_snapshot(path.parent / entry["snapshot"], code, revision, entry["url"],
-                                     legacy_line_articles)
+                                     legacy_line_articles, paragraph_starts)
                 _verify_reading_evidence(path, law, reading_revision, entry["reading_evidence"])
             elif legislative_id := entry.get("legislative_id"):
                 law = _read_legislative_snapshot(path.parent / entry["snapshot"], code, revision,
@@ -339,7 +375,7 @@ class History:
                                                 reading_revision)
             else:
                 law = _read_snapshot(path.parent / entry["snapshot"], code, revision, entry["url"],
-                                     legacy_line_articles)
+                                     legacy_line_articles, paragraph_starts)
             if reading_revision:
                 if "reading_evidence" not in entry and not legislative_id:
                     raise ValueError(f"{key} 的非立法院快照缺少議決日期證據")

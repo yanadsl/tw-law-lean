@@ -499,7 +499,20 @@
     "historical_law": "G0400001",
     "historical_revision": "20000719",
     "snapshot": "G0400001-20000719.html",
-    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=G0400001&lnndate=20000719&lser=001"
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=G0400001&lnndate=20000719&lser=001",
+    "paragraph_starts": {
+      "18-3": [
+        "證券投資顧問事業或證券投資信託事業經營接受客戶全權委託投資業務之"
+      ]
+    },
+    "fixed_sources": [
+      {
+        "law": "G0400043",
+        "revision": "20090925",
+        "article": "1",
+        "paragraph": 1
+      }
+    ]
   },
   {
     "historical_law": "G0400006",
@@ -1515,7 +1528,10 @@
     "historical_law": "G0340004",
     "historical_revision": "20140930",
     "snapshot": "G0340004-20140930.html",
-    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=G0340004&lnndate=20140930&lser=001"
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=G0340004&lnndate=20140930&lser=001",
+    "amendment_deletions": [
+      "65-1"
+    ]
   },
   {
     "historical_law": "G0340017",
@@ -6504,5 +6520,98 @@
     "historical_revision": "20211222",
     "snapshot": "N0060022-20211222.html",
     "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=N0060022&lnndate=20211222&lser=001"
+  },
+  {
+    "historical_law": "G0400090",
+    "historical_revision": "20041020",
+    "snapshot": "G0400090-20041020.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=G0400090&lnndate=20041020&lser=001",
+    "fixed_sources": [
+      {
+        "law": "G0400043",
+        "revision": "20090925",
+        "article": "6",
+        "paragraph": 3
+      },
+      {
+        "law": "G0400043",
+        "revision": "20090925",
+        "article": "26",
+        "paragraph": 2
+      }
+    ]
+  },
+  {
+    "historical_law": "G0310027",
+    "historical_revision": "20001220",
+    "snapshot": "G0310027-20001220.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=G0310027&lnndate=20001220&lser=001",
+    "paragraph_starts": {
+      "44": [
+        "信託業不遵行前項處分，主管機關得對同一事實或行為再予加一倍至"
+      ]
+    },
+    "fixed_sources": [
+      {
+        "law": "G0400043",
+        "revision": "20090925",
+        "article": "27",
+        "paragraph": 1,
+        "item": 2
+      }
+    ]
+  },
+  {
+    "historical_law": "G0340003",
+    "historical_revision": "20140604",
+    "snapshot": "G0340003-20140604.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=G0340003&lnndate=20140604&lser=001",
+    "fixed_sources": [
+      {
+        "law": "G0340003",
+        "revision": "20260911",
+        "article": "126",
+        "paragraph": 2
+      }
+    ]
+  },
+  {
+    "historical_law": "G0340003",
+    "historical_revision": "20180207",
+    "snapshot": "G0340003-20180207.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=G0340003&lnndate=20180207&lser=001",
+    "fixed_sources": [
+      {
+        "law": "G0340003",
+        "revision": "20260911",
+        "article": "126",
+        "paragraph": 3
+      }
+    ],
+    "amendment_deletions": [
+      "73-2"
+    ]
+  },
+  {
+    "historical_law": "G0340004",
+    "historical_revision": "20180629",
+    "snapshot": "G0340004-20180629.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=G0340004&lnndate=20180629&lser=001",
+    "fixed_sources": [
+      {
+        "law": "G0340004",
+        "revision": "20220221",
+        "article": "109",
+        "paragraph": 3
+      }
+    ],
+    "amendment_deletions": [
+      "8-11",
+      "19-2",
+      "19-3",
+      "19-4",
+      "19-5",
+      "61-1"
+    ]
   }
 ]
