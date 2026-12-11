@@ -4363,5 +4363,169 @@
     "reading_revision": "20230110",
     "snapshot": "D0060009-20230110.html",
     "url": "https://lis.ly.gov.tw/lglawc/lawsingle?006A2B2DA496000000000000000000A000000002000000%5E01154112011000%5E00000000000"
+  },
+  {
+    "historical_law": "G0340003",
+    "historical_revision": "20120808",
+    "snapshot": "G0340003-20120808.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=G0340003&lnndate=20120808&lser=001",
+    "coexisting_sources": [
+      {
+        "law": "G0340133",
+        "revision": "20130816",
+        "target_articles": [
+          "4-1",
+          "14-2"
+        ]
+      }
+    ]
+  },
+  {
+    "historical_law": "G0340003",
+    "historical_revision": "20121205",
+    "snapshot": "G0340003-20121205.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=G0340003&lnndate=20121205&lser=001",
+    "coexisting_sources": [
+      {
+        "law": "G0340133",
+        "revision": "20130816",
+        "target_articles": [
+          "4-1",
+          "14-2"
+        ]
+      }
+    ]
+  },
+  {
+    "historical_law": "G0340003",
+    "historical_revision": "20130710",
+    "snapshot": "G0340003-20130710.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=G0340003&lnndate=20130710&lser=001",
+    "coexisting_sources": [
+      {
+        "law": "G0340133",
+        "revision": "20130816",
+        "target_articles": [
+          "4-1",
+          "14-2"
+        ]
+      }
+    ]
+  },
+  {
+    "historical_law": "B0010008",
+    "historical_revision": "20050205",
+    "snapshot": "B0010008-20050205.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=B0010008&lnndate=20050205&lser=001",
+    "coexisting_sources": [
+      {
+        "law": "B0010043",
+        "revision": "20100210",
+        "target_articles": [
+          "110",
+          "113",
+          "120",
+          "122",
+          "123",
+          "124",
+          "126",
+          "128",
+          "129",
+          "133",
+          "135",
+          "140"
+        ]
+      }
+    ]
+  },
+  {
+    "historical_law": "B0010008",
+    "historical_revision": "20100113",
+    "snapshot": "B0010008-20100113.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=B0010008&lnndate=20100113&lser=001",
+    "coexisting_sources": [
+      {
+        "law": "B0010043",
+        "revision": "20100210",
+        "target_articles": [
+          "110",
+          "113",
+          "120",
+          "122",
+          "123",
+          "124",
+          "126",
+          "128",
+          "129",
+          "133",
+          "135",
+          "140"
+        ]
+      }
+    ]
+  },
+  {
+    "historical_law": "H0170006",
+    "historical_revision": "19920701",
+    "snapshot": "H0170006-19920701.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=H0170006&lnndate=19920701&lser=001",
+    "former_title": "文化藝術獎助條例"
+  },
+  {
+    "historical_law": "H0170006",
+    "historical_revision": "20020612",
+    "snapshot": "H0170006-20020612.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=H0170006&lnndate=20020612&lser=001",
+    "former_title": "文化藝術獎助條例"
+  },
+  {
+    "historical_law": "A0010055",
+    "historical_revision": "19990203",
+    "snapshot": "A0010055-19990203.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?004A6E28201F000000000000000000A000000002000000%5E04504088011500%5E00000000000",
+    "legislative_id": "04504",
+    "legislative_title": "行政法院組織法",
+    "coexisting_sources": [
+      {
+        "law": "A0020104",
+        "revision": "20120904",
+        "target_articles": [
+          "17",
+          "18"
+        ]
+      }
+    ]
+  },
+  {
+    "historical_law": "A0010055",
+    "historical_revision": "20010523",
+    "snapshot": "A0010055-20010523.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=A0010055&lnndate=20010523&lser=001",
+    "coexisting_sources": [
+      {
+        "law": "A0020104",
+        "revision": "20120904",
+        "target_articles": [
+          "17",
+          "18"
+        ]
+      }
+    ]
+  },
+  {
+    "historical_law": "A0010055",
+    "historical_revision": "20111123",
+    "snapshot": "A0010055-20111123.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=A0010055&lnndate=20111123&lser=001",
+    "coexisting_sources": [
+      {
+        "law": "A0020104",
+        "revision": "20120904",
+        "target_articles": [
+          "17",
+          "18"
+        ]
+      }
+    ]
   }
 ]

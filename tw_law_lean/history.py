@@ -221,6 +221,7 @@ class History:
         self.named_versions: dict[str, list[Law]] = {}
         self.reading_dates: dict[str, str] = {}
         self.pre_promulgation: dict[tuple[str, str], str] = {}
+        self.coexisting_versions: dict[tuple[str, str, str, str], list[str]] = {}
         if path is None:
             return
         for entry in json.loads(path.read_text(encoding="utf-8")):
@@ -254,6 +255,10 @@ class History:
                     raise ValueError(f"{key} 的修正公布日對應不符")
                 self.pre_promulgation[marker] = key
             self.snapshots[key] = law
+            for source in entry.get("coexisting_sources", []):
+                for article in source["target_articles"]:
+                    scope = (source["law"], source["revision"], code, article)
+                    self.coexisting_versions.setdefault(scope, []).append(revision)
             for text, (article, paragraph) in entry.get("targets", {}).items():
                 target = Target(code, article, paragraph, version=revision)
                 citation = (entry["source_law"], entry["source_revision"], entry["source_article"],
@@ -263,6 +268,18 @@ class History:
                 self.citations[citation] = target
 
     def apply(self, law: Law, reference: Reference) -> Reference:
+        target = reference.target
+        if law.abandon_note and reference.status == "missing" and target and not target.version:
+            scope = (law.code, law.revision, target.law, target.article)
+            revisions = self.coexisting_versions.get(scope, [])
+            if revisions:
+                versions = tuple(replace(target, version=revision) for revision in sorted(revisions))
+                present = sum(target_status(edition, self.snapshots)[0] == "exists" for edition in versions)
+                if present == len(versions):
+                    return replace(reference, target=versions[-1], status="exists", reason="historical_verified",
+                                   versions=versions)
+                reason = "historical_address_varies" if present else "historical_address_unavailable"
+                return replace(reference, target=None, status="unresolved", reason=reason, versions=versions)
         if reference.reason != "version_dependent":
             return reference
         source = reference.source

@@ -7,7 +7,7 @@ from .source import Law, NUMBER, article_url, number, subitem_parts
 
 N = rf"[{NUMBER}]+"
 ARTICLE = (rf"第\s*(?P<a>{N})(?:\s*[-－–]\s*(?P<dash>{N}))?\s*條"
-           rf"(?:\s*之\s*(?!參[加與]|拾得)(?P<branch>{N}))?|(?P<ar>前(?:{N})?條|次條|同條|(?<!各)該條(?=規定|所[定稱列]|之規定|第|表列)|本條)(?!例|文|件)")
+           rf"(?:\s*之\s*(?!參[加與]|拾得)(?P<branch>{N}))?|(?P<ar>前(?:{N})?條|次條|同條項?|(?<!各)該條(?=規定|所[定稱列]|之規定|第|表列)|本條)(?!例|文|件)")
 PARAGRAPH = rf"第\s*(?P<p>{N})\s*項|(?P<pr>前(?:{N})?項|次項|(?<!不)同項(?!目)|(?<!各)該項(?=規定|所[定稱列]|之規定|第)|本項)"
 SUBITEM = rf"第\s*(?P<s>{N})\s*目(?:\s*之\s*(?P<part>{N}))?|(?P<sr>前目|次目|(?<!不)同目(?!錄|的)|本目)"
 ITEM = rf"第\s*(?P<i>{N})\s*款|(?P<ir>前(?:{N})?款|次款|(?<![不共])同款|(?<!各)該款(?=規定|所[定稱列]|之規定|第)|本款)"
@@ -23,17 +23,22 @@ AREA_NOTICE = re.compile(r"公告不宜設立工廠(?:者)?(?:之)?\s*$")
 RANGE = re.compile(r"\s*(?:至|到)\s*")
 LIST_LINK = re.compile(r"\s*(?:但書\s*|本文\s*|前段\s*|後段\s*)?(?:、|及|與|或|暨|以及)\s*")
 SUBDIVISION_INTRO = re.compile(r"\s*(?:所列|所定|所稱|[（(]\s*(?:不含|不包括|包括|除))\s*")
-APPLICATION_LINK = re.compile(r"\s*(?:準用|所稱)\s*")
+APPLICATION_LINK = re.compile(r"\s*(?:準用|所稱|所定)\s*")
 BARE_ITEM_LINK = re.compile(r"[^。；！？「」『』]{0,100}。\s*(?:依)?\s*")
+ITEM_CONTINUATION = re.compile(r"(?:^|；)[^。；！？]{0,30}亦同。\s*$")
+EXCLUDED_SUBDIVISION = re.compile(r"\s*外之規定")
 SUBDIVISION_LINK = re.compile(r"\s*(?:所定|之|規定|應|所列|事項|加計)[^。；！？「」『』]{0,45}[、，；或及]\s*$")
 LOCAL_ITEM_LIST = re.compile(r"\s*，?[^。；！？、，「」『』]{0,40}[、，；]\s*(?:但|惟)?\s*$")
 ENUMERATED_ITEM_LINK = re.compile(r"\s*[^。；？！、，應須得免依]{0,30}(?:、|，|及|或)\s*$")
 COMBINED_DISPOSITION = re.compile(rf"(?:[、及或]\s*第\s*{N}\s*款)*以外之其餘各款併為處分")
 PROVISION_LIST = re.compile(r"(?:準用|適用)[^。；：]{1,65}之下列規定[：:]\s*$")
+NESTED_PROVISION_LIST = re.compile(r"有(?P<law>[^。；：，、]{1,60})下列情形之一者[，,][^。；：]{1,45}[：:]\s*$")
 PROVISION_EXCEPTION_HEAD = re.compile(r"\s*規定。\s*但\s*$")
 PROVISION_EXCEPTION_TAIL = re.compile(r"[^。；！？]{1,160}不予準用")
-ITEMS_ANCHOR = re.compile(rf"^\s*(?P<paragraph>前項|第\s*{N}\s*項)各款")
-ANCHORED_ITEM_LINK = re.compile(r"(?:其中|[，、；]|及)\s*$")
+ITEMS_ANCHOR = re.compile(rf"^\s*(?P<paragraph>前項|第\s*{N}\s*項)(?:各款|所列)")
+ANCHORED_ITEM_LINK = re.compile(r"(?:其中|[，、；]|[及與或])\s*$")
+RELATED_ITEM_LINK = re.compile(r"\s*(?:有關[^。；！？]{1,75}(?:及|與|或)|應與|申請[^。；！？]{1,32}時，已發生)\s*$")
+CALCULATED_ITEM_LINK = re.compile(r"[^。；！？]{0,75}個別加計項目[^。；！？]{0,30}(?:分別對應減除當年度|減除後之)\s*$")
 SCOPED_LIST_LINK = re.compile(r"[^。；！？「」『』]{0,45}(?:、|及|與|或|暨|以及)\s*$")
 # A disposition can separate two article references governed by the same named law.
 DISPOSITION_LINK = re.compile(
@@ -52,6 +57,10 @@ COMPACT = re.compile(
 BOUNDARY = re.compile(r"[。；！？「」『』]")
 HISTORICAL = re.compile(r"(?:修正|公布|施行|增訂|修訂|修法)前|修正公布前", re.ASCII)
 TRANSITION_SUBJECT = re.compile(r"(?:修正|公布|施行|增訂|修訂|修法)前[^。；！？]{0,150}者[，,]\s*(?P<result>[^。；！？]{0,80})$")
+OPERATIVE_TRANSITION = re.compile(
+    r"本(?:法|條例|規則|辦法)施行前(?:已[^。；！？]{1,100}[，,]\s*(?:得)?不適用"
+    r"|[^。；！？]{1,100}於本(?:法|條例|規則|辦法)施行後裁處者[，,]\s*除)\s*$"
+)
 UNKNOWN_LAW = re.compile(
     r"(?:^|依據|依照|依|按|準用|適用|違反|所定|規定|及|與|並|、|，|。|；|[「『（(])"
     r"(?P<name>[\u3400-\u9fff]{2,30}?(?:施行細則|施行法|條例|辦法|規則|準則|通則|規程|法律|法))"
@@ -386,10 +395,14 @@ class Checker:
             if branch is not None:
                 article += f"-{number(branch)}"
         elif token := fields["ar"]:
-            if token in {"同條", "該條"}:
+            if token in {"同條", "同條項", "該條"}:
                 if last is None or (scoped and scoped.partition("@")[0] != last.law):
                     return []
                 law, article = scoped or last.snapshot_key, last.article
+                if token == "同條項":
+                    if last.paragraph is None:
+                        return []
+                    paragraph = last.paragraph
             elif relative_law.partition("@")[0] != source.law:
                 return []
             else:
@@ -538,6 +551,8 @@ class Checker:
             return True
         if not HISTORICAL.search(prefix):
             return False
+        if OPERATIVE_TRANSITION.search(prefix):
+            return False
         # In a transitional clause, "before enactment" can qualify the subject
         # while a standalone "preceding paragraph" belongs to the operative rule.
         subject = TRANSITION_SUBJECT.search(prefix) if current_relative else None
@@ -578,18 +593,22 @@ class Checker:
             if not paragraph.items:
                 match_anchor = CITATION.match(text, anchor.start("paragraph"))
                 targets = self._resolve(match_anchor, source, None, None, False)
-                if targets and target_status(targets[0], self.corpus)[0] == "exists":
+                if (targets and target_status(targets[0], self.corpus)[0] == "exists"
+                        and self.corpus[source.law].articles[source.article][targets[0].paragraph - 1].items):
                     item_scope = targets[0]
         pending_reason = ""
         previous_end = 0
         cursor = 0
         base_source = source
         headings = []
+        nested_law = None
         if source.item is not None and source.paragraph is not None and ("（" in text or "(" in text):
             paragraph = self.corpus[source.law].articles[source.article][source.paragraph - 1]
             known = paragraph.subitems.get(source.item, ())
             headings = [(marker.start(), value) for marker in SUBITEM_LINE.finditer(text)
                         if (value := number(marker[1])) in known]
+            if headings and (intro := NESTED_PROVISION_LIST.search(text[:headings[0][0]])):
+                nested_law, _, _ = self._scope(text[:intro.end("law")], source, None)
         heading_offsets = [offset for offset, _ in headings]
         while True:
             match = CITATION.search(text, cursor)
@@ -613,7 +632,9 @@ class Checker:
                         and source.paragraph is not None and last.paragraph < source.paragraph
                         and not self.corpus[source.law].articles[source.article][source.paragraph - 1].items):
                     subdivision = (subdivision or LOCAL_ITEM_LIST.fullmatch(prefix) is not None
-                                   or (last.item is not None and BARE_ITEM_LINK.fullmatch(prefix) is not None))
+                                   or (last.item is not None and (BARE_ITEM_LINK.fullmatch(prefix) is not None
+                                                                 or ITEM_CONTINUATION.search(prefix) is not None
+                                                                 or RELATED_ITEM_LINK.fullmatch(prefix) is not None)))
                 if (match["only_i"] and last.item is not None
                         and (last.snapshot_key, last.article) != (source.law, source.article)):
                     subdivision = subdivision or ENUMERATED_ITEM_LINK.fullmatch(prefix) is not None
@@ -622,7 +643,13 @@ class Checker:
                     subdivision = True
                 if (match["bare_p"] and last.paragraph is not None) or (match["only_i"] and last.item is not None):
                     subdivision = subdivision or SUBDIVISION_LINK.fullmatch(prefix) is not None
-            same = not compact and (match["ar"] in {"同條", "該條"} or match["bare_pr"] in {"同項", "該項"}
+                if ((match["bare_p"] or match["only_i"]) and prefix.strip() == "除"
+                        and EXCLUDED_SUBDIVISION.match(text, end)):
+                    subdivision = True
+                if (match["only_i"] and last.snapshot_key != source.law and last.item is not None
+                        and CALCULATED_ITEM_LINK.fullmatch(prefix)):
+                    subdivision = True
+            same = not compact and (match["ar"] in {"同條", "同條項", "該條"} or match["bare_pr"] in {"同項", "該項"}
                                     or match["only_ir"] in {"同款", "該款"} or match["bare_sr"] == "同目")
             exception = (last is not None and last.snapshot_key != source.law
                          and PROVISION_EXCEPTION_HEAD.fullmatch(prefix) is not None
@@ -642,8 +669,11 @@ class Checker:
                               or APPLICATION_LINK.fullmatch(prefix) is not None)
             scoped, reason, name_position = self._scope(prefix, source, last)
             exact_version = False
-            if not scoped and not reason and cursor == 0 and list_law and (compact or match["a"]):
-                scoped = list_law
+            if not scoped and not reason and (compact or match["a"]):
+                if heading and nested_law and cursor <= headings[heading - 1][0]:
+                    scoped = nested_law
+                elif cursor == 0 and list_law:
+                    scoped = list_law
             if (not compact and not scoped and not match["a"] and not match["ar"]
                     and (attachment := ATTACHMENT_SCOPE.search(prefix))):
                 reason = "attachment_reference"

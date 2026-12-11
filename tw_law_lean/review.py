@@ -56,9 +56,10 @@ def audit(directory: Path, baseline: Path | None = None,
     if findings_path:
         for row in json.loads(findings_path.read_text(encoding="utf-8")):
             key = (row["source_law"], row["source_article"], row["target_law"], row["target_article"])
-            notes[key] = row["note"]
+            notes[key] = row
     matched_notes = set()
     reviewed_rows = 0
+    confirmed_issues = 0
     categories: Counter = Counter()
     reasons: Counter = Counter()
     historical_verified = 0
@@ -73,16 +74,21 @@ def audit(directory: Path, baseline: Path | None = None,
                 if reference["status"] == "exists":
                     historical_verified += reference["reason"] in {"historical_verified", "historical_deletion_verified"}
                     continue
-                category = review_category(report, reference)
                 source = reference["source"]
-                reasons[reference["reason"].partition(":")[0]] += 1
-                categories[category] += 1
                 target = reference["target"] or {}
                 key = (source["law"], source["article"], target.get("law"), target.get("article"))
-                note = notes.get(key, "")
-                if note:
+                finding = notes.get(key, {})
+                note = ""
+                if finding and finding.get("source_revision", report["revision"]) == report["revision"]:
                     matched_notes.add(key)
+                    if finding.get("confirmed_issue"):
+                        confirmed_issues += 1
+                        continue
+                    note = finding["note"]
                     reviewed_rows += 1
+                category = review_category(report, reference)
+                reasons[reference["reason"].partition(":")[0]] += 1
+                categories[category] += 1
                 fields = (category, reference["status"], reference["reason"], report["title"],
                           report["revision"], source["article"], source["paragraph"], source["item"], source.get("subitem"),
                           reference["text"], reference.get("context", ""), reference["source_url"],
@@ -92,6 +98,7 @@ def audit(directory: Path, baseline: Path | None = None,
     summary = {
         "totals": _totals(manifest), "remaining": sum(categories.values()),
         "historical_verified": historical_verified,
+        "confirmed_issues": confirmed_issues,
         "manual_review_notes": len(matched_notes), "rows_with_manual_notes": reviewed_rows,
         "review_categories": dict(categories.most_common()),
         "reasons": dict(reasons.most_common()),

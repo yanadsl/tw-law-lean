@@ -8,7 +8,7 @@ from tw_law_lean.bulk import _paragraphs, read_corpus
 from tw_law_lean.history import History
 from tw_law_lean.lean import render_batch
 from tw_law_lean.lint import check_amendments
-from tw_law_lean.references import Checker, Target
+from tw_law_lean.references import Checker, Reference, Target
 from tw_law_lean.source import ArticleTable, Law, Paragraph, LawPage, number, read_law
 from tw_law_lean.structure import apply_structure
 
@@ -314,6 +314,24 @@ class ReferenceTests(unittest.TestCase):
         self.assertEqual([r.target for r in refs], [Target(external.code, "1"), Target(external.code, "2"),
                                                     Target(external.code, "2")])
 
+    def test_excluded_subdivision_and_operative_transition(self):
+        refs = self.scan("準用第一條除第二項第一款第二目外之規定。")
+        self.assertEqual(refs[1].target, Target(self.local.code, "1", 2, 1, 2))
+        refs = self.scan("本法施行前已設之機關，得不適用第一項、第二項之規定。")
+        self.assertEqual([r.target for r in refs], [Target(self.local.code, "2", p) for p in (1, 2)])
+
+    def test_scope_of_nested_lists_and_same_article_paragraph(self):
+        external = law("B0010901", "外部範例法", {"1": [Paragraph("甲", {1: "一、甲", 2: "二、乙"})]})
+        self.local.articles["2"] = [Paragraph("下列情形：", {
+            1: "一、有外部範例法下列情形之一者，各記一點：\n（一）第一條第一項第一款。\n（二）第一條第一項第二款。",
+        }, {1: {1, 2}})]
+        checker = Checker({x.code: x for x in (self.local, external)})
+        refs = [r for r in checker.scan(self.local) if r.source.article == "2"]
+        self.assertEqual([r.target for r in refs], [Target(external.code, "1", 1, i) for i in (1, 2)])
+        text = "依外部範例法第一條第一項第一款規定，並以同條項第二款辦理。"
+        refs = checker.scan_text(text, Target(self.local.code, "2", 1))
+        self.assertEqual([r.target for r in refs], [Target(external.code, "1", 1, i) for i in (1, 2)])
+
     def test_numerals(self):
         self.assertEqual(number("一百零八"), 108)
         self.assertEqual(number("參佰伍拾"), 350)
@@ -369,6 +387,19 @@ class HistoricalTests(unittest.TestCase):
         refs = checker.scan_text(text, Target(source.code, "3", 1))
         self.assertEqual([r.target for r in refs], [Target("D0080047", a, version="20040602") for a in ("10", "11")])
         self.assertTrue(all(r.reason == "historical_verified" for r in refs))
+
+    def test_repealed_source_addresses_are_checked_in_all_recorded_editions(self):
+        source = law("G0340133", "個人選定計算證券交易所得額課稅方式作業辦法", {})
+        source.revision = "20130816"
+        source.abandon_note = "廢"
+        target = Target("G0340003", "14-2", 9)
+        reference = Reference(Target(source.code, "1", 1), "第十四條之二第九項", 0, 9,
+                              target, "missing", "deleted_article")
+        verified = self.history.apply(source, reference)
+        self.assertEqual(verified.reason, "historical_verified")
+        self.assertEqual([edition.version for edition in verified.versions], ["20120808", "20121205", "20130710"])
+        source.abandon_note = ""
+        self.assertEqual(self.history.apply(source, reference), reference)
 
     def test_official_old_version_preserves_paragraph_indices(self):
         old = self.history.snapshots["J0080037@20011114"]
