@@ -3610,28 +3610,48 @@
     "historical_revision": "20030528",
     "former_title": "兒童及少年福利法",
     "snapshot": "D0050001-20030528.html",
-    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=D0050001&lnndate=20030528&lser=001"
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=D0050001&lnndate=20030528&lser=001",
+    "legacy_line_articles": [
+      "19",
+      "37",
+      "38"
+    ]
   },
   {
     "historical_law": "D0050001",
     "historical_revision": "20080507",
     "former_title": "兒童及少年福利法",
     "snapshot": "D0050001-20080507.html",
-    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=D0050001&lnndate=20080507&lser=001"
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=D0050001&lnndate=20080507&lser=001",
+    "legacy_line_articles": [
+      "19",
+      "37",
+      "38"
+    ]
   },
   {
     "historical_law": "D0050001",
     "historical_revision": "20080806",
     "former_title": "兒童及少年福利法",
     "snapshot": "D0050001-20080806.html",
-    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=D0050001&lnndate=20080806&lser=001"
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=D0050001&lnndate=20080806&lser=001",
+    "legacy_line_articles": [
+      "19",
+      "37",
+      "38"
+    ]
   },
   {
     "historical_law": "D0050001",
     "historical_revision": "20100512",
     "former_title": "兒童及少年福利法",
     "snapshot": "D0050001-20100512.html",
-    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=D0050001&lnndate=20100512&lser=001"
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=D0050001&lnndate=20100512&lser=001",
+    "legacy_line_articles": [
+      "19",
+      "37",
+      "38"
+    ]
   },
   {
     "historical_law": "A0010091",
@@ -6409,5 +6429,53 @@
         "item": 15
       }
     ]
+  },
+  {
+    "historical_law": "C0000001",
+    "historical_revision": "19940128",
+    "snapshot": "C0000001-19940128.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=C0000001&lnndate=19940128&lser=001"
+  },
+  {
+    "historical_law": "C0000001",
+    "historical_revision": "19971126",
+    "snapshot": "C0000001-19971126.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=C0000001&lnndate=19971126&lser=001"
+  },
+  {
+    "historical_law": "C0000001",
+    "historical_revision": "20260313",
+    "snapshot": "C0000001-20260313.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=C0000001&lnndate=20260313&lser=001"
+  },
+  {
+    "historical_law": "G0340072",
+    "historical_revision": "19950113",
+    "snapshot": "G0340072-19950113.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=G0340072&lnndate=19950113&lser=001"
+  },
+  {
+    "historical_law": "G0340072",
+    "historical_revision": "19980624",
+    "snapshot": "G0340072-19980624.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=G0340072&lnndate=19980624&lser=001"
+  },
+  {
+    "historical_law": "G0330011",
+    "historical_revision": "20140618",
+    "snapshot": "G0330011-20140618.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=G0330011&lnndate=20140618&lser=001"
+  },
+  {
+    "historical_law": "G0340080",
+    "historical_revision": "20140604",
+    "snapshot": "G0340080-20140604.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=G0340080&lnndate=20140604&lser=001"
+  },
+  {
+    "historical_law": "N0060022",
+    "historical_revision": "20211222",
+    "snapshot": "N0060022-20211222.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=N0060022&lnndate=20211222&lser=001"
   }
 ]

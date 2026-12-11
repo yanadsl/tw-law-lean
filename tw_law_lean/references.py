@@ -24,6 +24,9 @@ AREA_NOTICE = re.compile(r"公告不宜設立工廠(?:者)?(?:之)?\s*$")
 RANGE = re.compile(r"\s*(?:至|到)\s*")
 LIST_LINK = re.compile(r"\s*(?:但書\s*|本文\s*|前段\s*|後段\s*)?(?:、|及|與|或|暨|以及)\s*")
 SUBDIVISION_INTRO = re.compile(r"\s*(?:所列|所定|所稱|[（(]\s*(?:不含|不包括|包括|除))\s*")
+PERSON_SUBITEM_LIST = re.compile(
+    r"\s*之(?:自然人|負責人|法人|代表人|代理人)(?:(?:及|與)其(?:代理人|代表人))?\s*[、及或與]\s*"
+)
 APPLICATION_LINK = re.compile(r"\s*(?:準用|所稱|所定)\s*")
 BARE_ITEM_LINK = re.compile(r"[^。；！？「」『』]{0,100}。\s*(?:依)?\s*")
 ITEM_CONTINUATION = re.compile(r"(?:^|；)[^。；！？]{0,30}亦同。\s*$")
@@ -526,6 +529,10 @@ class Checker:
         if i is not None:
             item = number(i)
         elif ir:
+            if (p is not None and ir.startswith("前") and not (subitem_text or subitem_relative)
+                    and (source.item is None or not same_article or paragraph != source.paragraph)
+                    and 1 < (count := _back_count(ir)) <= 5000):
+                return [target(article, paragraph, item) for item in range(1, count + 1)]
             if paragraph is None:
                 paragraph = source.paragraph if same_article else None
             current = source.item if same_article and paragraph == source.paragraph else None
@@ -730,6 +737,8 @@ class Checker:
             prefix = text[previous_end:start]
             subdivision = False
             if not compact and last is not None:
+                if match["bare_s"] and last.subitem is not None and PERSON_SUBITEM_LIST.fullmatch(prefix):
+                    subdivision = True
                 if match["only_i"] and (last.paragraph is not None or last.article != source.article):
                     subdivision = SUBDIVISION_INTRO.fullmatch(prefix) is not None
                 if (match["only_i"] and last.snapshot_key == source.law

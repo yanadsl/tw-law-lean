@@ -5,6 +5,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 import re
 from tempfile import NamedTemporaryFile
+from unicodedata import east_asian_width
 from urllib.parse import parse_qs, urlsplit
 from urllib.request import Request, urlopen
 
@@ -106,10 +107,12 @@ class LawPage(HTMLParser):
     VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta",
             "param", "source", "track", "wbr"}
 
-    def __init__(self, code: str, plain_article_labels: bool = False):
+    def __init__(self, code: str, plain_article_labels: bool = False,
+                 legacy_layout: bool = False):
         super().__init__()
         self.code = code
         self.plain_article_labels = plain_article_labels
+        self.legacy_layout = legacy_layout
         self.title = ""
         self.revision = ""
         self.effective_note = ""
@@ -156,6 +159,9 @@ class LawPage(HTMLParser):
         elif tag == "div" and "law-article" in classes and self.article:
             role = "article"
             self.lines = []
+        elif (self.legacy_layout and tag == "div" and self.article
+              and {"col-data", "text-pre"} <= set(classes)):
+            role = "legacy-article"
         elif tag == "div" and any(frame[1] == "article" for frame in self.stack):
             role = ("table" if "text-pre" in classes else
                     next((value for value in classes if re.fullmatch(r"line-\d{4}", value)), ""))
@@ -199,6 +205,9 @@ class LawPage(HTMLParser):
                 if table.startswith("┌") and table.endswith("┘"):
                     self.inline_tables.setdefault(self.article, []).append(table)
                     self.inline_segments.setdefault(self.article, []).append((role, table))
+            elif role == "legacy-article":
+                self.lines = _legacy_article_lines("".join(buffer))
+                self.finish_article()
             elif role == "article":
                 self.finish_article()
 
@@ -243,10 +252,10 @@ class LawPage(HTMLParser):
             raise ValueError(f"{self.code} 第 {key} 條缺少可辨識的條文")
 
 
-def read_law(path: Path, code: str) -> Law:
+def read_law(path: Path, code: str, *, legacy_layout: bool = False) -> Law:
     url = law_url(code)
     data = path.read_bytes()
-    parser = LawPage(code)
+    parser = LawPage(code, legacy_layout=legacy_layout)
     parser.feed(data.decode("utf-8-sig"))
     parser.close()
     if not parser.title or not parser.articles:
@@ -256,6 +265,32 @@ def read_law(path: Path, code: str) -> Law:
                complete_article_urls=parser.complete_article_urls,
                inline_tables={key: tuple(tables) for key, tables in parser.inline_tables.items()},
                inline_segments={key: tuple(segments) for key, segments in parser.inline_segments.items()})
+
+
+def _legacy_article_lines(text: str) -> list[tuple[int, str]]:
+    """Recover logical lines from MOJ's fixed-width legacy article cells."""
+    logical: list[tuple[int, str]] = []
+    previous_raw = ""
+    for raw in text.splitlines():
+        line = raw.strip()
+        if not line:
+            previous_raw = ""
+            continue
+        indent = len(raw) - len(raw.lstrip())
+        marker = SPACED_ITEM.match(line) or ITEM.match(line)
+        nested = SUBITEM.match(line) or SUBITEM_PART.match(line)
+        previous = previous_raw.rstrip()
+        width = sum(2 if east_asian_width(char) in {"F", "W"} else 1 for char in previous_raw)
+        wrapped = (bool(previous_raw) and not previous.endswith(("。", "！", "？", "：", "；"))
+                   and not marker and not nested and width in {64, 76, 77, 78, 79, 80})
+        continuation = indent > 0 and not marker and not nested or wrapped
+        if continuation and logical:
+            old_indent, old_line = logical[-1]
+            logical[-1] = (old_indent, old_line + line)
+        else:
+            logical.append((4 if marker or nested else indent, line))
+        previous_raw = raw
+    return logical
 
 
 def download_law(directory: Path, code: str) -> Path:

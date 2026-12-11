@@ -1,5 +1,7 @@
+import html
 import json
 from pathlib import Path
+import re
 from tempfile import TemporaryDirectory
 import unittest
 from zipfile import ZipFile
@@ -10,7 +12,7 @@ from tw_law_lean.lean import render_batch
 from tw_law_lean.lint import check_amendments
 from tw_law_lean.references import Checker, Reference, Target
 from tw_law_lean.source import ArticleTable, Law, Paragraph, LawPage, number, read_law
-from tw_law_lean.structure import apply_structure
+from tw_law_lean.structure import _text, _without_space, apply_structure
 
 
 def law(code, title, articles):
@@ -98,6 +100,23 @@ class ReferenceTests(unittest.TestCase):
 
     def scan(self, text, article="2", paragraph=2):
         return self.checker.scan_text(text, Target(self.local.code, article, paragraph))
+
+    def test_subitem_list_retains_parent_across_person_descriptions(self):
+        self.local.articles["1-1"] = [Paragraph("", {2: "二、類型。", 3: "三、職務。"}, {
+            2: {1, 2, 3}, 3: {5},
+        })]
+        refs = self.scan("前條第二款第一目之自然人與其代理人、第二目之負責人與其代理人、"
+                         "第三目之法人與其代表人及第三款第五目。")
+        self.assertEqual([(r.target.article, r.target.item, r.target.subitem) for r in refs],
+                         [("1-1", 2, 1), ("1-1", 2, 2), ("1-1", 2, 3), ("1-1", 3, 5)])
+        self.assertTrue(all(r.status == "exists" for r in refs))
+
+    def test_explicit_paragraph_first_two_items_do_not_require_source_item(self):
+        self.local.articles["2"][0].items = {1: "一、機構。", 2: "二、個人。"}
+        refs = self.scan("第一項前二款所列資格。")
+        self.assertEqual([r.target for r in refs], [Target(self.local.code, "2", 1, i) for i in (1, 2)])
+        self.assertTrue(all(r.status == "exists" for r in refs))
+        self.assertEqual(self.scan("前二款所列資格。")[0].reason, "missing_relative_context")
 
     def test_item_defined_in_enabling_provision(self):
         self.local.articles["1"][0].text = "本辦法依範例條例第二條第一項第一款（以下簡稱本款）規定訂定之。"
@@ -458,6 +477,49 @@ class HistoricalTests(unittest.TestCase):
     def setUpClass(cls):
         path = Path(__file__).resolve().parents[1] / "examples" / "historical" / "links.json"
         cls.history = History(path)
+
+    def test_d0050001_legacy_paragraphs_match_official_source_body_and_scoped_citations(self):
+        revisions = ("20030528", "20080507", "20080806", "20100512")
+        expected = {
+            ("19", 3): "第一項第十二款之兒童課後照顧服務，得由直轄市、縣 (市) 政府指定所屬國民小學辦理，其辦理方式、人員資格等相關事項標準，由教育部會同內政部定之。",
+            ("37", 3): "繼續安置之聲請，得以電訊傳真或其他科技設備為之。",
+            ("38", 1): "直轄市、縣 (市) 主管機關、父母、監護人、受安置兒童及少年對於前條第二項裁定有不服者，得於裁定送達後十日內提起抗告。對於抗告法院之裁定不得再抗告。",
+            ("38", 2): "聲請及抗告期間，原安置機關、機構或寄養家庭得繼續安置。",
+            ("38", 3): "安置期間因情事變更或無依原裁定繼續安置之必要者，直轄市、縣 (市)主管機關、父母、原監護人、受安置兒童及少年得向法院聲請變更或撤銷之。",
+        }
+        root = Path(__file__).resolve().parents[1]
+        editions = [self.history.snapshots[f"D0050001@{revision}"] for revision in revisions]
+        for revision, edition in zip(revisions, editions, strict=True):
+            self.assertEqual([len(edition.articles[a]) for a in ("19", "37", "38")], [3, 3, 4])
+            raw_html = (root / "examples" / "historical" / f"D0050001-{revision}.html").read_text(
+                encoding="utf-8-sig")
+            for article in ("19", "37", "38"):
+                cell = re.search(r'<div class="col-no">第\s*' + article
+                                 + r'\s*條</div><div class="col-data text-pre">(.*?)</div>',
+                                 raw_html, re.DOTALL)
+                self.assertIsNotNone(cell)
+                source_body = html.unescape(cell[1])
+                self.assertEqual(_text(edition.articles[article]), _without_space(source_body))
+                self.assertEqual(_text(edition.articles[article]), _text(_paragraphs(source_body)))
+            for (article, paragraph), body in expected.items():
+                self.assertEqual(edition.articles[article][paragraph - 1].text, body)
+        self.assertEqual(len(editions[-1].articles["27"]), 1)
+
+        current = law("D0050001", "兒童及少年福利與權益保障法", {})
+        old_title = "兒童及少年福利法"
+        current.former_titles = (old_title,)
+        source = law("B0010043", "家事非訟事件處理辦法", {})
+        checker = Checker({law.code: law for law in (current, source)},
+                          former_versions={old_title: editions})
+        refs = checker.scan_text(
+            "兒童及少年福利法第三十七條第三項、第三十八條第一項至第三項。",
+            Target(source.code, "7", 1),
+        )
+        self.assertEqual([(r.target.article, r.target.paragraph) for r in refs],
+                         [("37", 3), ("38", 1), ("38", 2), ("38", 3)])
+        for ref in refs:
+            self.assertEqual((ref.status, ref.reason), ("exists", "historical_verified"))
+            self.assertEqual(sorted(version.version for version in ref.versions), list(revisions))
 
     def test_explicit_amendment_date_uses_the_matching_snapshot_for_the_list(self):
         current = law("A0031111", "範例規則", {"5": [Paragraph("甲", {})]})

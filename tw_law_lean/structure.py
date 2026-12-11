@@ -43,7 +43,8 @@ def apply_structure(corpus: dict[str, Law], manifest: Path) -> None:
         if code not in corpus:
             raise ValueError(f"切分來源未收錄法規：{code}")
         bulk = corpus[code]
-        page = read_law(manifest.parent / entry["snapshot"], code)
+        page = read_law(manifest.parent / entry["snapshot"], code,
+                        legacy_layout=entry.get("legacy_layout", False))
         date = re.fullmatch(r"民國\s*(\d+)\s*年\s*(\d+)\s*月\s*(\d+)\s*日", page.revision)
         if not date or page.title != bulk.title:
             raise ValueError(f"{code} 切分來源的名稱或日期無法核對")

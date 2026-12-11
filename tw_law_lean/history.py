@@ -9,13 +9,42 @@ from urllib.parse import parse_qs, unquote, urlsplit
 
 from .bulk import ARTICLE_LABEL, _paragraphs
 from .references import Reference, Target, target_status
-from .source import ARTICLE_ID, CODE, DELETED, NUMBER, Law, LawPage, number
+from .source import (ARTICLE_ID, CODE, DELETED, NUMBER, Law, LawPage, number,
+                     _legacy_article_lines)
+
+
+D005_LEGACY_PARAGRAPHS = {
+    "19": {3: "第一項第十二款之兒童課後照顧服務，得由直轄市、縣 (市) 政府指定所屬國民小學辦理，其辦理方式、人員資格等相關事項標準，由教育部會同內政部定之。"},
+    "37": {3: "繼續安置之聲請，得以電訊傳真或其他科技設備為之。"},
+    "38": {
+        1: "直轄市、縣 (市) 主管機關、父母、監護人、受安置兒童及少年對於前條第二項裁定有不服者，得於裁定送達後十日內提起抗告。對於抗告法院之裁定不得再抗告。",
+        2: "聲請及抗告期間，原安置機關、機構或寄養家庭得繼續安置。",
+        3: "安置期間因情事變更或無依原裁定繼續安置之必要者，直轄市、縣 (市)主管機關、父母、原監護人、受安置兒童及少年得向法院聲請變更或撤銷之。",
+    },
+}
+
+
+def _normalized_body(paragraphs) -> str:
+    return re.sub(r"\s+", "", "".join(
+        paragraph.text + "".join(paragraph.items.values()) for paragraph in paragraphs
+    ))
+
+
+def _legacy_article_paragraphs(code: str, article: str, text: str):
+    """Recover paragraph boundaries from the explicitly opted-in old MOJ text-pre cells."""
+    parser = LawPage(code)
+    parser.article = article
+    parser.lines = _legacy_article_lines(text)
+    parser.finish_article()
+    return parser.articles.get(article, [])
 
 
 class HistoricalPage(HTMLParser):
-    def __init__(self, code: str):
+    def __init__(self, code: str, revision: str = "", legacy_line_articles: set[str] | None = None):
         super().__init__()
         self.code = code
+        self.expected_revision = revision
+        self.legacy_line_articles = legacy_line_articles or set()
         self.title = ""
         self.revision = ""
         self.article = ""
@@ -83,6 +112,17 @@ class HistoricalPage(HTMLParser):
             if DELETED.fullmatch(value):
                 self.deleted.add(self.article)
             elif paragraphs := _paragraphs(value):
+                if self.article in self.legacy_line_articles:
+                    if self.code != "D0050001":
+                        raise ValueError(f"{self.code} 不支援舊式段落切分")
+                    candidate = _legacy_article_paragraphs(self.code, self.article, value)
+                    expected = D005_LEGACY_PARAGRAPHS.get(self.article, {})
+                    if _normalized_body(candidate) != re.sub(r"\s+", "", value):
+                        raise ValueError(f"{self.code}@{self.expected_revision} 第 {self.article} 條全文正規化不符")
+                    if any(index > len(candidate) or candidate[index - 1].text != text
+                           for index, text in expected.items()):
+                        raise ValueError(f"{self.code}@{self.expected_revision} 第 {self.article} 條官方段落證據不符")
+                    paragraphs = candidate
                 self.articles[self.article] = paragraphs
             self.article = ""
 
@@ -187,7 +227,8 @@ def _read_legislative_snapshot(path: Path, code: str, revision: str, url: str,
                sha256(data).hexdigest(), url)
 
 
-def _read_snapshot(path: Path, code: str, revision: str, url: str) -> Law:
+def _read_snapshot(path: Path, code: str, revision: str, url: str,
+                   legacy_line_articles: set[str] | None = None) -> Law:
     parsed = urlsplit(url)
     if (parsed.scheme != "https" or parsed.netloc != "law.moj.gov.tw"
             or parsed.path != "/LawClass/LawOldVer.aspx"
@@ -195,7 +236,7 @@ def _read_snapshot(path: Path, code: str, revision: str, url: str) -> Law:
         raise ValueError(f"歷史版本網址不符：{url}")
     data = path.read_bytes()
     html = data.decode("utf-8-sig")
-    page = HistoricalPage(code)
+    page = HistoricalPage(code, revision, legacy_line_articles)
     page.feed(html)
     page.close()
     if not page.valid_law or not page.title or page.revision != revision:
@@ -280,19 +321,25 @@ class History:
                 raise ValueError(f"重複的歷史快照：{key}")
             title = entry.get("former_title")
             reading_revision = entry.get("reading_revision")
+            legacy_line_articles = set(entry.get("legacy_line_articles", []))
+            if legacy_line_articles and (code != "D0050001"
+                                         or legacy_line_articles != {"19", "37", "38"}):
+                raise ValueError(f"{key} 的舊式段落切分範圍不符")
             if "reading_evidence" in entry:
                 if legislative_id := entry.get("legislative_id"):
                     raise ValueError(f"{key} 的立法院主快照不接受分編交叉證據")
                 if not reading_revision:
                     raise ValueError(f"{key} 的分編證據缺少議決日期")
-                law = _read_snapshot(path.parent / entry["snapshot"], code, revision, entry["url"])
+                law = _read_snapshot(path.parent / entry["snapshot"], code, revision, entry["url"],
+                                     legacy_line_articles)
                 _verify_reading_evidence(path, law, reading_revision, entry["reading_evidence"])
             elif legislative_id := entry.get("legislative_id"):
                 law = _read_legislative_snapshot(path.parent / entry["snapshot"], code, revision,
                                                 entry["url"], legislative_id, title or entry["legislative_title"],
                                                 reading_revision)
             else:
-                law = _read_snapshot(path.parent / entry["snapshot"], code, revision, entry["url"])
+                law = _read_snapshot(path.parent / entry["snapshot"], code, revision, entry["url"],
+                                     legacy_line_articles)
             if reading_revision:
                 if "reading_evidence" not in entry and not legislative_id:
                     raise ValueError(f"{key} 的非立法院快照缺少議決日期證據")
