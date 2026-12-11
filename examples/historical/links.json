@@ -6449,6 +6449,33 @@
     "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=C0000001&lnndate=20260313&lser=001"
   },
   {
+    "historical_law": "C0000001",
+    "historical_revision": "20010110-20010104",
+    "legislative_id": "04536",
+    "legislative_title": "中華民國刑法",
+    "reading_revision": "20010104",
+    "snapshot": "C0000001-20010104-ly.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?00103A78D5C5000000000000000003200000000700FFFFFD00%5E04536090010400%5E00000000000"
+  },
+  {
+    "historical_law": "C0000001",
+    "historical_revision": "20090610-20090519",
+    "legislative_id": "04536",
+    "legislative_title": "中華民國刑法",
+    "reading_revision": "20090519",
+    "snapshot": "C0000001-20090519-ly.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?00103A78D5C5000000000000000003200000000700FFFFFD00%5E04536098051900%5E00000000000"
+  },
+  {
+    "historical_law": "C0000001",
+    "historical_revision": "20260722-20260707",
+    "legislative_id": "04536",
+    "legislative_title": "中華民國刑法",
+    "reading_revision": "20260707",
+    "snapshot": "C0000001-20260707-ly.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?00103A78D5C5000000000000000003200000000700FFFFFD00%5E04536115070700%5E00000000000"
+  },
+  {
     "historical_law": "G0340072",
     "historical_revision": "19950113",
     "snapshot": "G0340072-19950113.html",
