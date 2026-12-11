@@ -6207,5 +6207,76 @@
     "reading_revision": "20210531",
     "snapshot": "B0010001-20210531.html",
     "url": "https://lis.ly.gov.tw/lglawc/lawsingle?0047558A9807000000000000000000A000000002000000%5E04527110053100%5E00000000000"
+  },
+  {
+    "historical_law": "B0000001",
+    "historical_revision": "20210113",
+    "snapshot": "B0000001-20210113.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=B0000001&lnndate=20210113&lser=001",
+    "reading_revision": "20201225",
+    "amendment_deletions": [
+      "981",
+      "990"
+    ],
+    "reading_evidence": [
+      {
+        "legislative_id": "04507",
+        "legislative_title": "民法第一編總則",
+        "snapshot": "B0000001-20201225-04507.html",
+        "url": "https://lis.ly.gov.tw/lglawc/lawsingle?004E5350E0CD000000000000000000A000000002000000%5E04507109122500%5E00000000000",
+        "articles": [
+          "12",
+          "13"
+        ]
+      },
+      {
+        "legislative_id": "04513",
+        "legislative_title": "民法第四編親屬",
+        "snapshot": "B0000001-20201225-04513.html",
+        "url": "https://lis.ly.gov.tw/lglawc/lawsingle?004F15FFB707000000000000000000A000000002000000%5E04513109122500%5E00000000000",
+        "articles": [
+          "973",
+          "980",
+          "981",
+          "990",
+          "1049",
+          "1077",
+          "1091",
+          "1127",
+          "1128"
+        ]
+      }
+    ]
+  },
+  {
+    "historical_law": "A0010053",
+    "historical_revision": "19800629",
+    "snapshot": "A0010053-19800629.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=A0010053&lnndate=19800629&lser=001",
+    "coexisting_sources": [
+      {
+        "law": "S0020036",
+        "revision": "19800911",
+        "target_articles": [
+          "33",
+          "48"
+        ]
+      }
+    ]
+  },
+  {
+    "historical_law": "B0010010",
+    "historical_revision": "19800704",
+    "snapshot": "B0010010-19800704.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=B0010010&lnndate=19800704&lser=001",
+    "coexisting_sources": [
+      {
+        "law": "S0020036",
+        "revision": "19800911",
+        "target_articles": [
+          "2"
+        ]
+      }
+    ]
   }
 ]

@@ -99,6 +99,17 @@ class ReferenceTests(unittest.TestCase):
     def scan(self, text, article="2", paragraph=2):
         return self.checker.scan_text(text, Target(self.local.code, article, paragraph))
 
+    def test_item_defined_in_enabling_provision(self):
+        self.local.articles["1"][0].text = "本辦法依範例條例第二條第一項第一款（以下簡稱本款）規定訂定之。"
+        self.external.articles["2"][0].items[1] = "一、資格。"
+        self.local.articles["2"][0].text = "本款所稱資格如下。"
+        found = self.checker.scan(self.local)
+        expected = Target(self.external.code, "2", 1, 1)
+        self.assertEqual([ref.target for ref in found if ref.source.article in {"1", "2"}],
+                         [expected, expected])
+        local = self.checker.scan_text("本款規定。", Target(self.local.code, "1-1", 1, 3))
+        self.assertEqual(local[0].target, Target(self.local.code, "1-1", 1, 3))
+
     def test_branched_and_relative_ranges(self):
         refs = self.scan("第一條至第二條、前條第三款；前項。")
         self.assertEqual([ref.target.article for ref in refs], ["1", "1-1", "2", "1-1", "2"])

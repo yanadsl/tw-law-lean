@@ -35,7 +35,7 @@ def number(raw: str) -> int:
     digit = None
     for char in raw:
         if char in UNITS:
-            total += (1 if digit is None else digit) * UNITS[char]
+            total += (1 if digit in (None, 0) else digit) * UNITS[char]
             digit = None
         else:
             digit = DIGITS[char] if not char.isdecimal() else int(char)
@@ -87,6 +87,7 @@ class Law:
     amendment_deletions: frozenset[str] = frozenset()
     inline_tables: dict[str, tuple[str, ...]] = field(default_factory=dict)
     source_cells: dict[str, tuple[str, ...]] = field(default_factory=dict)
+    inline_segments: dict[str, tuple[tuple[str, str], ...]] = field(default_factory=dict)
 
 
 def law_url(code: str) -> str:
@@ -118,6 +119,7 @@ class LawPage(HTMLParser):
         self.deleted = set()
         self.complete_article_urls = {}
         self.inline_tables: dict[str, list[str]] = {}
+        self.inline_segments: dict[str, list[tuple[str, str]]] = {}
         self.stack: list[tuple[str, str, list[str]]] = []
 
     def handle_starttag(self, tag, attributes):
@@ -191,10 +193,12 @@ class LawPage(HTMLParser):
                     self.article = match[1]
             elif role.startswith("line-"):
                 self.lines.append((int(role[5:]), value))
+                self.inline_segments.setdefault(self.article, []).append((role, value))
             elif role == "table":
                 table = "".join(buffer).strip()
                 if table.startswith("┌") and table.endswith("┘"):
                     self.inline_tables.setdefault(self.article, []).append(table)
+                    self.inline_segments.setdefault(self.article, []).append((role, table))
             elif role == "article":
                 self.finish_article()
 
@@ -250,7 +254,8 @@ def read_law(path: Path, code: str) -> Law:
     return Law(code, parser.title, parser.revision, parser.effective_note,
                parser.articles, parser.deleted, sha256(data).hexdigest(), url,
                complete_article_urls=parser.complete_article_urls,
-               inline_tables={key: tuple(tables) for key, tables in parser.inline_tables.items()})
+               inline_tables={key: tuple(tables) for key, tables in parser.inline_tables.items()},
+               inline_segments={key: tuple(segments) for key, segments in parser.inline_segments.items()})
 
 
 def download_law(directory: Path, code: str) -> Path:

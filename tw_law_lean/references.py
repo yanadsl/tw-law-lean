@@ -82,6 +82,7 @@ UNKNOWN_LAW = re.compile(
 )
 DECLARATION = re.compile(r"[（(]\s*(?:以下|下)(?:均)?(?:簡)?稱\s*[「『]?([^）)「」『』]{1,35})[」』]?\s*[）)]")
 INLINE_DECLARATION = re.compile(r"\s*" + DECLARATION.pattern + r"\s*")
+ENABLING_LAW = re.compile(r"^本[^，。]{1,10}?依([^，。第]+)(?=第)")
 CHAPTER_LOCATION = re.compile(rf"(?:第\s*{N}\s*[編章節](?:\s*之\s*{N})?\s*)+$")
 CHAPTER_IN_LIST = re.compile(rf"第\s*{N}\s*章(?:\s*之\s*{N})?\s*(?P<title>[^、。；，！？」』]{{1,30}}?)[、]\s*$")
 SCOPE_END = re.compile(r"\s*(?:[」』]\s*)?(?:之\s*)?$")
@@ -245,6 +246,7 @@ class Checker:
             len(name) for name in self.names.keys() | self.qualified_names.keys() | self.former_names | LAW_ANAPHORA
         }, reverse=True)
         self.aliases = {}
+        self.enabling_items: dict[str, Target] = {}
 
     def _name_suffix(self, text: str, local: dict[str, str]) -> tuple[str, int] | None:
         candidate = max((name for name in local if text.endswith(name)), key=len, default="")
@@ -309,13 +311,21 @@ class Checker:
                             if code:
                                 local[definition[1].strip()] = code
         basis = law.articles.get("1", [])
-        if basis and (authority := re.match(r"^本[^，。]{1,10}?依([^，。第]+)第", basis[0].text)):
+        if basis and (authority := ENABLING_LAW.match(basis[0].text)):
             name = authority[1].strip()
             if name in self.names and not name == law.title:
                 for alias in ALIASES:
                     if (alias.startswith("本") and ALIASES[alias] == ""
                             and name.endswith(alias[1:]) and not law.title.endswith(alias[1:])):
                         local.setdefault(alias, self.names[name])
+                citation = CITATION.match(basis[0].text, authority.end())
+                if citation and citation["p"] and citation["i"] and not (citation["s"] or citation["sr"]):
+                    definition = INLINE_DECLARATION.match(basis[0].text, citation.end())
+                    parent = self.names[name]
+                    if definition and definition[1] == "本款" and parent in self.corpus:
+                        self.enabling_items[law.code] = self._resolve(
+                            citation, Target(law.code, "1", 1), None, parent, False
+                        )[0]
         return local
 
     def _nearby_law(self, text: str, local: dict[str, str], ending: str = "") -> str | None:
@@ -399,6 +409,9 @@ class Checker:
             return Target(code, article, paragraph, item, subitem, version, part, table, grouped)
 
         fields = match.groupdict()
+        if (not scoped and source.item is None and fields["only_ir"] == "本款"
+                and not (fields["s"] or fields["sr"]) and (basis := self.enabling_items.get(source.law))):
+            return [basis]
         article = None
         paragraph = None
         item = None
@@ -644,6 +657,13 @@ class Checker:
             else:
                 compact = None
             start, end = match.span()
+            if (not compact and match["only_ir"] == "本款"
+                    and base_source.article == "1" and base_source.paragraph == 1
+                    and base_source.law in self.enabling_items
+                    and (definition := INLINE_DECLARATION.match(text, previous_end))
+                    and definition.span(1) == (start, end)):
+                previous_end = cursor = definition.end()
+                continue
             heading = bisect_right(heading_offsets, start)
             source = replace(base_source, subitem=headings[heading - 1][1]) if heading else base_source
             prefix = text[previous_end:start]

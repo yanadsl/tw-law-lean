@@ -64,9 +64,14 @@ def apply_structure(corpus: dict[str, Law], manifest: Path) -> None:
         for article in entry.get("inline_tables", []):
             raw, parsed = bulk.articles.get(article), page.articles.get(article)
             grids = page.inline_tables.get(article, ())
-            if (not raw or not parsed or len(parsed) != 1 or parsed[0].items or len(grids) != 1
+            segments = page.inline_segments.get(article, ())
+            ordered_text = "".join(text for _, text in segments)
+            ordered_lines = "".join(text for kind, text in segments if kind.startswith("line-"))
+            if (not raw or not parsed or len(grids) != 1
+                    or sum(kind == "table" for kind, _ in segments) != 1
                     or article in bulk.structure_sources
-                    or _text(raw) != _text(parsed) + _without_space(grids[0])):
+                    or _text(raw) != _without_space(ordered_text)
+                    or _text(parsed) != _without_space(ordered_lines)):
                 raise ValueError(f"{code} 第 {article} 條內嵌表格與整批資料文字不同")
             bulk.source_cells[article] = _grid_cells(grids[0])
             bulk.articles[article] = parsed

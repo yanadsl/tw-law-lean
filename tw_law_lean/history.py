@@ -9,7 +9,7 @@ from urllib.parse import parse_qs, unquote, urlsplit
 
 from .bulk import ARTICLE_LABEL, _paragraphs
 from .references import Reference, Target, target_status
-from .source import CODE, DELETED, NUMBER, Law, LawPage, number
+from .source import ARTICLE_ID, CODE, DELETED, NUMBER, Law, LawPage, number
 
 
 class HistoricalPage(HTMLParser):
@@ -212,6 +212,53 @@ def _read_snapshot(path: Path, code: str, revision: str, url: str) -> Law:
                sha256(data).hexdigest(), url)
 
 
+def _verify_reading_evidence(path: Path, law: Law, reading_revision: str,
+                             entries: list[dict]) -> None:
+    """Verify a full MOJ edition against cited articles in official LY divisions."""
+    if (not isinstance(reading_revision, str) or not re.fullmatch(r"[0-9]{8}", reading_revision)
+            or reading_revision > law.revision):
+        raise ValueError(f"{law.code}@{law.revision} 的立院議決日期不符")
+    if not isinstance(entries, list) or not entries:
+        raise ValueError(f"{law.code}@{law.revision} 缺少立法院分編證據")
+    seen_articles: set[str] = set()
+    seen_part_articles: set[str] = set()
+    for entry in entries:
+        try:
+            legislative_id = entry["legislative_id"]
+            title = entry["legislative_title"]
+            articles = entry["articles"]
+            snapshot = entry["snapshot"]
+            url = entry["url"]
+        except (KeyError, TypeError) as exc:
+            raise ValueError(f"{law.code}@{law.revision} 的立法院分編證據欄位不完整") from exc
+        if (not isinstance(articles, list) or not articles
+                or any(not isinstance(article, str)
+                       or not ARTICLE_ID.fullmatch(article)
+                       for article in articles)
+                or len(set(articles)) != len(articles)
+                or seen_articles.intersection(articles)):
+            raise ValueError(f"{law.code}@{law.revision} 的立法院查核條號重複或格式錯誤")
+        if not isinstance(title, str) or not title.startswith(f"{law.title}第"):
+            raise ValueError(f"{law.code}@{law.revision} 的立法院分編名稱不符：{title}")
+        part_revision = f"{law.revision}-{reading_revision}"
+        part = _read_legislative_snapshot(path.parent / snapshot, law.code, part_revision,
+                                          url, legislative_id, title, reading_revision)
+        part_keys = set(part.articles) | part.deleted
+        if seen_part_articles.intersection(part_keys):
+            raise ValueError(f"{law.code}@{law.revision} 的立法院分編有重複條號")
+        seen_part_articles.update(part_keys)
+        for article in articles:
+            if article not in part_keys:
+                raise ValueError(f"{law.code}@{law.revision} 分編 {title} 缺少第 {article} 條")
+            moj_deleted = article in law.deleted
+            part_deleted = article in part.deleted
+            if moj_deleted != part_deleted:
+                raise ValueError(f"{law.code}@{law.revision} 第 {article} 條刪除狀態與分編不符")
+            if not moj_deleted and law.articles.get(article) != part.articles.get(article):
+                raise ValueError(f"{law.code}@{law.revision} 第 {article} 條本文與分編不符")
+        seen_articles.update(articles)
+
+
 class History:
     """Load cited official editions and recorded source-to-edition mappings."""
 
@@ -232,17 +279,27 @@ class History:
             if key in self.snapshots:
                 raise ValueError(f"重複的歷史快照：{key}")
             title = entry.get("former_title")
-            if legislative_id := entry.get("legislative_id"):
+            reading_revision = entry.get("reading_revision")
+            if "reading_evidence" in entry:
+                if legislative_id := entry.get("legislative_id"):
+                    raise ValueError(f"{key} 的立法院主快照不接受分編交叉證據")
+                if not reading_revision:
+                    raise ValueError(f"{key} 的分編證據缺少議決日期")
+                law = _read_snapshot(path.parent / entry["snapshot"], code, revision, entry["url"])
+                _verify_reading_evidence(path, law, reading_revision, entry["reading_evidence"])
+            elif legislative_id := entry.get("legislative_id"):
                 law = _read_legislative_snapshot(path.parent / entry["snapshot"], code, revision,
                                                 entry["url"], legislative_id, title or entry["legislative_title"],
-                                                entry.get("reading_revision"))
-                if reading_revision := entry.get("reading_revision"):
-                    reading_key = f"{code}@{reading_revision}"
-                    if reading_key in self.reading_dates:
-                        raise ValueError(f"重複的立法院議決日期：{reading_key}")
-                    self.reading_dates[reading_key] = key
+                                                reading_revision)
             else:
                 law = _read_snapshot(path.parent / entry["snapshot"], code, revision, entry["url"])
+            if reading_revision:
+                if "reading_evidence" not in entry and not legislative_id:
+                    raise ValueError(f"{key} 的非立法院快照缺少議決日期證據")
+                reading_key = f"{code}@{reading_revision}"
+                if reading_key in self.reading_dates:
+                    raise ValueError(f"重複的立法院議決日期：{reading_key}")
+                self.reading_dates[reading_key] = key
             if title:
                 if title != law.title:
                     raise ValueError(f"{key} 的官方舊法名稱不符")
