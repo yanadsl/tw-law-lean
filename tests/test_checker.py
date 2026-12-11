@@ -292,6 +292,25 @@ class ReferenceTests(unittest.TestCase):
         self.assertEqual([r.reason for r in refs if r.target is None], ["attachment_reference"])
         self.assertEqual([r.target.article for r in refs if r.target], ["4", "45", *map(str, range(47, 65))])
 
+        code = "N0060015"
+        local = law(code, "特定化學物質危害預防標準", {
+            "17": [Paragraph("第一項。", {}), Paragraph("第二項。", {})],
+            "38": [Paragraph("第一項。", {}), Paragraph("第二項。", {}),
+                   Paragraph("第三項。", {}), Paragraph("第四項。", {})],
+            "38-1": [Paragraph("本文。", {})],
+        })
+        checker = Checker({code: local})
+        refs = checker.scan_text(
+            "第二條附表一第三款第一目之22至24、第三目之13至15、第十七條第二項、"
+            "第三十八條第二項至第四項、第三十八條之一",
+            Target(code, "51", 2),
+        )
+        self.assertEqual([r.reason for r in refs[1:3]], ["attachment_reference"] * 2)
+        self.assertTrue(all(r.target is not None for r in refs[3:]))
+        self.assertEqual([r.target.article for r in refs[3:]], ["17", "38", "38", "38", "38-1"])
+        direct = checker.scan_text("附件所列第十七條第二項", Target(code, "51", 2))
+        self.assertEqual(direct[0].target.article, "17")
+
     def test_parts_of_subitems_are_verified_within_the_correct_subitem(self):
         self.local.articles["3"] = _paragraphs(
             "得申請扣除：\n一、各項支出。\n（一）例外。\n（二）一般：\n1.項目一。\n"

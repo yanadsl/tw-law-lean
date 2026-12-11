@@ -19,6 +19,7 @@ CITATION = re.compile(
 )
 PART_TAIL = re.compile(rf"\s*(?:(?P<range>至|到)\s*(?:之\s*)?|[、及或]\s*之\s*)(?P<part>{N})")
 ATTACHMENT_SCOPE = re.compile(rf"(?P<attachment>附件|附表|附錄|附圖)(?:[一二三四五六七八九十0-9]+)?(?:所列|之)?\s*$")
+ATTACHMENT_PART_RANGE = re.compile(rf"(?:附件|附表|附錄|附圖)[^。；！？]*目之{N}至(?:之)?{N}[、及與或]?$")
 AREA_NOTICE = re.compile(r"公告不宜設立工廠(?:者)?(?:之)?\s*$")
 RANGE = re.compile(r"\s*(?:至|到)\s*")
 LIST_LINK = re.compile(r"\s*(?:但書\s*|本文\s*|前段\s*|後段\s*)?(?:、|及|與|或|暨|以及)\s*")
@@ -720,8 +721,12 @@ class Checker:
                 and bool(LOCAL_PARA.search(match["bare_pr"] or match["ar"] or ""))
             ):
                 reason = "version_dependent"
+            numeric_attachment_range_end = bool(
+                re.fullmatch(rf"至\s*{N}\s*、", prefix.strip())
+                and ATTACHMENT_PART_RANGE.search(text[:start])
+            )
             if (not compact and match["a"] and pending_reason == "attachment_reference"
-                    and prefix.strip() == "、"):
+                    and (prefix.strip() == "、" or numeric_attachment_range_end)):
                 pending_reason = ""
             elif linked and not reason and not scoped:
                 if compact or not LOCAL_PARA.search(match["bare_pr"] or match["only_ir"] or ""):

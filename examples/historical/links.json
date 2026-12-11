@@ -6180,5 +6180,32 @@
     "reading_revision": "20231114",
     "snapshot": "B0010001-20231114.html",
     "url": "https://lis.ly.gov.tw/lglawc/lawsingle?002D0A0A60BB000000000000000000A000000002000000%5E04527112111400%5E00000000000"
+  },
+  {
+    "historical_law": "B0010001",
+    "historical_revision": "20030207-20030114",
+    "legislative_id": "04527",
+    "legislative_title": "民事訴訟法",
+    "reading_revision": "20030114",
+    "snapshot": "B0010001-20030114.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?0047558A9807000000000000000000A000000002000000%5E04527092011400%5E00000000000"
+  },
+  {
+    "historical_law": "B0010001",
+    "historical_revision": "20170614-20170526",
+    "legislative_id": "04527",
+    "legislative_title": "民事訴訟法",
+    "reading_revision": "20170526",
+    "snapshot": "B0010001-20170526.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?0047558A9807000000000000000000A000000002000000%5E04527106052600%5E00000000000"
+  },
+  {
+    "historical_law": "B0010001",
+    "historical_revision": "20210616-20210531",
+    "legislative_id": "04527",
+    "legislative_title": "民事訴訟法",
+    "reading_revision": "20210531",
+    "snapshot": "B0010001-20210531.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?0047558A9807000000000000000000A000000002000000%5E04527110053100%5E00000000000"
   }
 ]
