@@ -1,0 +1,132 @@
+{
+  "published_release": "v0.1.16",
+  "published_source_commit": "c4d9a2db74ef4cfd8621a6152d336b2b972d0275",
+  "published_artifact_commit": "dbe4a80d3f8379da0db458afdeaa52636b8c4b6b",
+  "published_artifact_url": "https://raw.githubusercontent.com/yanadsl/tw-law-lean/dbe4a80d3f8379da0db458afdeaa52636b8c4b6b/tw-law-lean-latest.zip",
+  "published_artifact_sha256": "5d9734614776682ae9c1fa859d27c51388d5764022acb073b9480d38b25a60a6",
+  "published_review_summary": {
+    "totals": {
+      "exists": 247821,
+      "missing": 3043,
+      "unresolved": 2292
+    },
+    "remaining": 5309,
+    "historical_verified": 2649,
+    "confirmed_issues": 26,
+    "manual_review_notes": 16,
+    "rows_with_manual_notes": 3,
+    "review_categories": {
+      "subdivision_or_scope": 1500,
+      "historical_version": 1381,
+      "repealed_source_version": 1332,
+      "law_scope_or_title": 330,
+      "explicit_article_candidate": 311,
+      "relative_or_range": 248,
+      "target_marked_deleted": 136,
+      "external_document": 38,
+      "context_needed": 33
+    },
+    "reasons": {
+      "missing_item": 1558,
+      "version_dependent": 1156,
+      "missing_article": 584,
+      "missing_paragraph": 531,
+      "missing_relative_context": 525,
+      "unknown_law": 280,
+      "deleted_article": 259,
+      "former_law_title": 118,
+      "missing_subitem": 78,
+      "historical_address_varies": 67,
+      "attachment_reference": 35,
+      "dated_version_not_loaded": 30,
+      "missing_law_antecedent": 28,
+      "unbound_alias": 22,
+      "unsupported_range": 15,
+      "missing_subitem_part": 10,
+      "historical_address_unavailable": 6,
+      "historical_range_varies": 4,
+      "notice_reference": 3
+    }
+  },
+  "bulk_inputs": {
+    "ChLaw.zip": {
+      "path": "data/ChLaw.zip",
+      "sha256": "85b9ee0f4d1056ba7961d09282c29a1a197749721b88707c6924c57c0d81c38a"
+    },
+    "ChOrder.zip": {
+      "path": "data/ChOrder.zip",
+      "sha256": "5a75289c14fae2af8078636b61cf643172cc8fb84c96f4d40146e91365c41b3d"
+    }
+  },
+  "working_structure_manifest": "../examples/structure/sources.json",
+  "trial_structure_manifest": "trial-structure.json",
+  "trial_comparison": "trial-comparison.json",
+  "trial_reports": "trial-reports.zip",
+  "trial_source_codes": [
+    "A0030041",
+    "A0030060",
+    "A0030061",
+    "A0030191",
+    "D0010048",
+    "D0020038",
+    "D0050020",
+    "D0050042",
+    "D0070084",
+    "D0080152",
+    "F0090012",
+    "G0370016",
+    "G0390004",
+    "G0400012",
+    "G0400018",
+    "G0400047",
+    "H0000063",
+    "H0030021",
+    "H0030031",
+    "H0150013",
+    "I0030018",
+    "J0010024",
+    "J0030046",
+    "J0030064",
+    "J0040016",
+    "J0040020",
+    "J0040044",
+    "J0090022",
+    "K0000062",
+    "K0010042",
+    "L0020043",
+    "L0020086",
+    "L0020102",
+    "L0020103",
+    "L0050008",
+    "O0020049",
+    "O0110008",
+    "P0040004",
+    "R0030077",
+    "R0040033",
+    "R0040038",
+    "R0040046",
+    "R0040057",
+    "R0040059",
+    "R0040061",
+    "S0020051",
+    "S0020053",
+    "U0010009"
+  ],
+  "review_required": [
+    {
+      "law": "H0030031",
+      "article": "7",
+      "note": "「第二款」的指涉須核對第一項的款目。"
+    },
+    {
+      "law": "J0030046",
+      "article": "3",
+      "note": "分號後的續句及「前項第三款」的段落位置須核對。"
+    },
+    {
+      "law": "L0020103",
+      "article": "8",
+      "note": "冒號獨立排成一行，須核對條文項次與「前二項」的指涉。"
+    }
+  ]
+}

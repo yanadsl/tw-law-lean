@@ -2,3 +2,4 @@
 examples/historical/*.html -text -diff
 results/review.csv -text whitespace=cr-at-eol
 examples/structure/*.html -text -diff
+handoff/official/*.html -text -diff

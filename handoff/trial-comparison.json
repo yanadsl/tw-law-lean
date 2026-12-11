@@ -1,0 +1,1366 @@
+{
+  "A0030041": {
+    "name": "行政院所屬各機關中長程計畫編審辦法",
+    "base": {
+      "exists": 10,
+      "missing": 0,
+      "unresolved": 1
+    },
+    "new": {
+      "exists": 11,
+      "missing": 0,
+      "unresolved": 0
+    },
+    "gone": [
+      [
+        "3",
+        "前項",
+        "missing_relative_context",
+        1
+      ]
+    ],
+    "added": []
+  },
+  "A0030060": {
+    "name": "擴大公共建設振興經濟暫行條例",
+    "base": {
+      "exists": 11,
+      "missing": 1,
+      "unresolved": 3
+    },
+    "new": {
+      "exists": 14,
+      "missing": 1,
+      "unresolved": 0
+    },
+    "gone": [
+      [
+        "5",
+        "前項",
+        "missing_relative_context",
+        1
+      ],
+      [
+        "6",
+        "前項",
+        "missing_relative_context",
+        1
+      ],
+      [
+        "12",
+        "前項",
+        "missing_relative_context",
+        1
+      ]
+    ],
+    "added": []
+  },
+  "A0030061": {
+    "name": "受嚴重急性呼吸道症候群影響發生營運困難產業及醫療（事）機構紓困辦法",
+    "base": {
+      "exists": 15,
+      "missing": 3,
+      "unresolved": 4
+    },
+    "new": {
+      "exists": 19,
+      "missing": 3,
+      "unresolved": 0
+    },
+    "gone": [
+      [
+        "6",
+        "前項",
+        "missing_relative_context",
+        1
+      ],
+      [
+        "14",
+        "前項",
+        "missing_relative_context",
+        1
+      ],
+      [
+        "16",
+        "前項",
+        "missing_relative_context",
+        1
+      ],
+      [
+        "17",
+        "前項",
+        "missing_relative_context",
+        1
+      ]
+    ],
+    "added": []
+  },
+  "A0030191": {
+    "name": "法官試署服務成績考查作業辦法",
+    "base": {
+      "exists": 1,
+      "missing": 0,
+      "unresolved": 2
+    },
+    "new": {
+      "exists": 4,
+      "missing": 0,
+      "unresolved": 0
+    },
+    "gone": [
+      [
+        "3",
+        "前項",
+        "missing_relative_context",
+        1
+      ],
+      [
+        "3",
+        "前二項",
+        "missing_relative_context",
+        1
+      ]
+    ],
+    "added": []
+  },
+  "D0010048": {
+    "name": "行政院原住民委員會會議規則",
+    "base": {
+      "exists": 2,
+      "missing": 0,
+      "unresolved": 1
+    },
+    "new": {
+      "exists": 3,
+      "missing": 0,
+      "unresolved": 0
+    },
+    "gone": [
+      [
+        "3-1",
+        "前項",
+        "missing_relative_context",
+        1
+      ]
+    ],
+    "added": []
+  },
+  "D0020038": {
+    "name": "臺灣省各級民意代表及村里長福利互助暫行辦法",
+    "base": {
+      "exists": 6,
+      "missing": 0,
+      "unresolved": 1
+    },
+    "new": {
+      "exists": 7,
+      "missing": 0,
+      "unresolved": 0
+    },
+    "gone": [
+      [
+        "16",
+        "前項",
+        "missing_relative_context",
+        1
+      ]
+    ],
+    "added": []
+  },
+  "D0050020": {
+    "name": "身心障礙者生活托育養護費用補助辦法",
+    "base": {
+      "exists": 18,
+      "missing": 0,
+      "unresolved": 2
+    },
+    "new": {
+      "exists": 20,
+      "missing": 0,
+      "unresolved": 0
+    },
+    "gone": [
+      [
+        "6",
+        "前項第二款",
+        "missing_relative_context",
+        1
+      ],
+      [
+        "6",
+        "前項",
+        "missing_relative_context",
+        1
+      ]
+    ],
+    "added": []
+  },
+  "D0050042": {
+    "name": "敬老福利生活津貼暫行條例",
+    "base": {
+      "exists": 3,
+      "missing": 0,
+      "unresolved": 1
+    },
+    "new": {
+      "exists": 4,
+      "missing": 0,
+      "unresolved": 0
+    },
+    "gone": [
+      [
+        "3",
+        "前項第五款",
+        "missing_relative_context",
+        1
+      ]
+    ],
+    "added": []
+  },
+  "D0070084": {
+    "name": "國民住宅出售出租及商業服務設施暨其他建築物標售標租辦法",
+    "base": {
+      "exists": 24,
+      "missing": 0,
+      "unresolved": 4
+    },
+    "new": {
+      "exists": 28,
+      "missing": 0,
+      "unresolved": 0
+    },
+    "gone": [
+      [
+        "11",
+        "前項",
+        "missing_relative_context",
+        1
+      ],
+      [
+        "15",
+        "前項",
+        "missing_relative_context",
+        2
+      ],
+      [
+        "18",
+        "前項",
+        "missing_relative_context",
+        1
+      ]
+    ],
+    "added": []
+  },
+  "D0080152": {
+    "name": "臺灣省零售市場管理規則（新 88.06.30 訂定）",
+    "base": {
+      "exists": 40,
+      "missing": 0,
+      "unresolved": 1
+    },
+    "new": {
+      "exists": 41,
+      "missing": 0,
+      "unresolved": 0
+    },
+    "gone": [
+      [
+        "18",
+        "前項",
+        "missing_relative_context",
+        1
+      ]
+    ],
+    "added": []
+  },
+  "F0090012": {
+    "name": "軍事機關軍品採購辦法",
+    "base": {
+      "exists": 3,
+      "missing": 0,
+      "unresolved": 6
+    },
+    "new": {
+      "exists": 9,
+      "missing": 0,
+      "unresolved": 0
+    },
+    "gone": [
+      [
+        "6",
+        "前項",
+        "missing_relative_context",
+        1
+      ],
+      [
+        "7",
+        "前項",
+        "missing_relative_context",
+        1
+      ],
+      [
+        "12",
+        "前項",
+        "missing_relative_context",
+        1
+      ],
+      [
+        "13",
+        "前項",
+        "missing_relative_context",
+        1
+      ],
+      [
+        "27",
+        "前項",
+        "missing_relative_context",
+        1
+      ],
+      [
+        "35",
+        "前項",
+        "missing_relative_context",
+        1
+      ]
+    ],
+    "added": []
+  },
+  "G0370016": {
+    "name": "國有非公用財產委託經營辦法",
+    "base": {
+      "exists": 37,
+      "missing": 7,
+      "unresolved": 2
+    },
+    "new": {
+      "exists": 42,
+      "missing": 4,
+      "unresolved": 0
+    },
+    "gone": [
+      [
+        "13",
+        "前項第一款",
+        "missing_relative_context",
+        1
+      ],
+      [
+        "13",
+        "前項",
+        "missing_relative_context",
+        1
+      ],
+      [
+        "16",
+        "第十三條第四項",
+        "missing_paragraph",
+        1
+      ],
+      [
+        "19",
+        "第十三條第四項",
+        "missing_paragraph",
+        1
+      ],
+      [
+        "22",
+        "第十三條第四項",
+        "missing_paragraph",
+        1
+      ]
+    ],
+    "added": []
+  },
+  "G0390004": {
+    "name": "保險業管理辦法",
+    "base": {
+      "exists": 24,
+      "missing": 1,
+      "unresolved": 2
+    },
+    "new": {
+      "exists": 25,
+      "missing": 1,
+      "unresolved": 1
+    },
+    "gone": [
+      [
+        "15",
+        "前項",
+        "missing_relative_context",
+        1
+      ]
+    ],
+    "added": []
+  },
+  "G0400012": {
+    "name": "證券投資信託事業管理規則（72.05.26 訂定）",
+    "base": {
+      "exists": 143,
+      "missing": 1,
+      "unresolved": 10
+    },
+    "new": {
+      "exists": 145,
+      "missing": 1,
+      "unresolved": 8
+    },
+    "gone": [
+      [
+        "8",
+        "前項",
+        "missing_relative_context",
+        1
+      ],
+      [
+        "13",
+        "前項",
+        "missing_relative_context",
+        1
+      ]
+    ],
+    "added": []
+  },
+  "G0400018": {
+    "name": "財政部證券暨期貨管理委員會議事規則",
+    "base": {
+      "exists": 2,
+      "missing": 0,
+      "unresolved": 1
+    },
+    "new": {
+      "exists": 3,
+      "missing": 0,
+      "unresolved": 0
+    },
+    "gone": [
+      [
+        "15",
+        "前項",
+        "missing_relative_context",
+        1
+      ]
+    ],
+    "added": []
+  },
+  "G0400047": {
+    "name": "受託機構公開招募受益證券特殊目的公司公開招募資產基礎證券處理準則",
+    "base": {
+      "exists": 28,
+      "missing": 6,
+      "unresolved": 1
+    },
+    "new": {
+      "exists": 32,
+      "missing": 3,
+      "unresolved": 0
+    },
+    "gone": [
+      [
+        "5",
+        "前項",
+        "missing_relative_context",
+        1
+      ],
+      [
+        "5",
+        "第二項",
+        "missing_paragraph",
+        2
+      ],
+      [
+        "7",
+        "第五條第二項",
+        "missing_paragraph",
+        1
+      ]
+    ],
+    "added": []
+  },
+  "H0000063": {
+    "name": "教育部臺灣省中等學校教師研習會暫行組織規程",
+    "base": {
+      "exists": 2,
+      "missing": 0,
+      "unresolved": 1
+    },
+    "new": {
+      "exists": 3,
+      "missing": 0,
+      "unresolved": 0
+    },
+    "gone": [
+      [
+        "4",
+        "前項",
+        "missing_relative_context",
+        1
+      ]
+    ],
+    "added": []
+  },
+  "H0030021": {
+    "name": "空中大學設置條例施行細則",
+    "base": {
+      "exists": 5,
+      "missing": 0,
+      "unresolved": 1
+    },
+    "new": {
+      "exists": 6,
+      "missing": 0,
+      "unresolved": 0
+    },
+    "gone": [
+      [
+        "3",
+        "前項",
+        "missing_relative_context",
+        1
+      ]
+    ],
+    "added": []
+  },
+  "H0030031": {
+    "name": "國立大學校院校務基金收支保管及運用辦法",
+    "base": {
+      "exists": 3,
+      "missing": 0,
+      "unresolved": 1
+    },
+    "new": {
+      "exists": 3,
+      "missing": 1,
+      "unresolved": 0
+    },
+    "gone": [
+      [
+        "7",
+        "前項第一款",
+        "missing_relative_context",
+        1
+      ]
+    ],
+    "added": [
+      [
+        "7",
+        "第二款",
+        "missing_item",
+        1
+      ]
+    ]
+  },
+  "H0150013": {
+    "name": "私立學校教職員保險條例",
+    "base": {
+      "exists": 10,
+      "missing": 0,
+      "unresolved": 2
+    },
+    "new": {
+      "exists": 11,
+      "missing": 0,
+      "unresolved": 1
+    },
+    "gone": [
+      [
+        "3",
+        "前項",
+        "missing_relative_context",
+        1
+      ]
+    ],
+    "added": []
+  },
+  "I0030018": {
+    "name": "候補檢察官輪辦事務及服務成績考查辦法",
+    "base": {
+      "exists": 17,
+      "missing": 1,
+      "unresolved": 0
+    },
+    "new": {
+      "exists": 18,
+      "missing": 0,
+      "unresolved": 0
+    },
+    "gone": [
+      [
+        "1",
+        "第七條第四項",
+        "missing_paragraph",
+        1
+      ]
+    ],
+    "added": []
+  },
+  "J0010024": {
+    "name": "經濟部推動研究機構開發產業技術辦法",
+    "base": {
+      "exists": 30,
+      "missing": 1,
+      "unresolved": 1
+    },
+    "new": {
+      "exists": 31,
+      "missing": 1,
+      "unresolved": 0
+    },
+    "gone": [
+      [
+        "19",
+        "前項",
+        "missing_relative_context",
+        1
+      ]
+    ],
+    "added": []
+  },
+  "J0030046": {
+    "name": "工業區用地變更規劃辦法",
+    "base": {
+      "exists": 27,
+      "missing": 1,
+      "unresolved": 3
+    },
+    "new": {
+      "exists": 30,
+      "missing": 1,
+      "unresolved": 0
+    },
+    "gone": [
+      [
+        "3",
+        "前項第二款",
+        "missing_relative_context",
+        1
+      ],
+      [
+        "6",
+        "前項",
+        "missing_relative_context",
+        1
+      ],
+      [
+        "7",
+        "前條第二項",
+        "missing_paragraph",
+        1
+      ],
+      [
+        "35-2",
+        "前項",
+        "missing_relative_context",
+        1
+      ]
+    ],
+    "added": [
+      [
+        "3",
+        "前項第三款",
+        "missing_item",
+        1
+      ]
+    ]
+  },
+  "J0030064": {
+    "name": "工業區用地申請變更規劃審查收費標準",
+    "base": {
+      "exists": 5,
+      "missing": 1,
+      "unresolved": 0
+    },
+    "new": {
+      "exists": 6,
+      "missing": 0,
+      "unresolved": 0
+    },
+    "gone": [
+      [
+        "4",
+        "本條例第五十五條第二項",
+        "missing_paragraph",
+        1
+      ]
+    ],
+    "added": []
+  },
+  "J0040016": {
+    "name": "促進產業升級條例",
+    "base": {
+      "exists": 189,
+      "missing": 2,
+      "unresolved": 8
+    },
+    "new": {
+      "exists": 190,
+      "missing": 2,
+      "unresolved": 7
+    },
+    "gone": [
+      [
+        "55",
+        "前項",
+        "missing_relative_context",
+        1
+      ]
+    ],
+    "added": []
+  },
+  "J0040020": {
+    "name": "重要投資事業屬於大型購物中心事業部分適用範圍標準",
+    "base": {
+      "exists": 15,
+      "missing": 1,
+      "unresolved": 1
+    },
+    "new": {
+      "exists": 16,
+      "missing": 1,
+      "unresolved": 0
+    },
+    "gone": [
+      [
+        "5",
+        "前項",
+        "missing_relative_context",
+        1
+      ]
+    ],
+    "added": []
+  },
+  "J0040044": {
+    "name": "製造業及其相關技術服務業新增投資五年免徵營利事業所得稅獎勵辦法",
+    "base": {
+      "exists": 24,
+      "missing": 0,
+      "unresolved": 5
+    },
+    "new": {
+      "exists": 29,
+      "missing": 0,
+      "unresolved": 0
+    },
+    "gone": [
+      [
+        "3",
+        "前項",
+        "missing_relative_context",
+        2
+      ],
+      [
+        "5",
+        "前項",
+        "missing_relative_context",
+        1
+      ],
+      [
+        "6",
+        "前項",
+        "missing_relative_context",
+        1
+      ],
+      [
+        "7",
+        "前項",
+        "missing_relative_context",
+        1
+      ]
+    ],
+    "added": []
+  },
+  "J0090022": {
+    "name": "紡織品進口救濟案件處理辦法",
+    "base": {
+      "exists": 42,
+      "missing": 1,
+      "unresolved": 1
+    },
+    "new": {
+      "exists": 43,
+      "missing": 1,
+      "unresolved": 0
+    },
+    "gone": [
+      [
+        "10",
+        "前項第二款",
+        "missing_relative_context",
+        1
+      ]
+    ],
+    "added": []
+  },
+  "K0000062": {
+    "name": "交通部公路總局西部濱海公路各區臨時工程處組織準則",
+    "base": {
+      "exists": 2,
+      "missing": 0,
+      "unresolved": 2
+    },
+    "new": {
+      "exists": 4,
+      "missing": 0,
+      "unresolved": 0
+    },
+    "gone": [
+      [
+        "4",
+        "前項",
+        "missing_relative_context",
+        1
+      ],
+      [
+        "5",
+        "前項",
+        "missing_relative_context",
+        1
+      ]
+    ],
+    "added": []
+  },
+  "K0010042": {
+    "name": "交通部公路總局各區監理所辦事細則（92.04.15 訂定）",
+    "base": {
+      "exists": 7,
+      "missing": 0,
+      "unresolved": 2
+    },
+    "new": {
+      "exists": 9,
+      "missing": 0,
+      "unresolved": 0
+    },
+    "gone": [
+      [
+        "19",
+        "前項",
+        "missing_relative_context",
+        1
+      ],
+      [
+        "23",
+        "前項",
+        "missing_relative_context",
+        1
+      ]
+    ],
+    "added": []
+  },
+  "L0020043": {
+    "name": "人工協助生殖技術管理辦法",
+    "base": {
+      "exists": 13,
+      "missing": 0,
+      "unresolved": 3
+    },
+    "new": {
+      "exists": 16,
+      "missing": 0,
+      "unresolved": 0
+    },
+    "gone": [
+      [
+        "13",
+        "前項",
+        "missing_relative_context",
+        1
+      ],
+      [
+        "15",
+        "前項第三款",
+        "missing_relative_context",
+        1
+      ],
+      [
+        "16",
+        "前項",
+        "missing_relative_context",
+        1
+      ]
+    ],
+    "added": []
+  },
+  "L0020086": {
+    "name": "醫院附設殮殯奠祭設施管理辦法",
+    "base": {
+      "exists": 3,
+      "missing": 0,
+      "unresolved": 2
+    },
+    "new": {
+      "exists": 5,
+      "missing": 0,
+      "unresolved": 0
+    },
+    "gone": [
+      [
+        "5",
+        "前項",
+        "missing_relative_context",
+        1
+      ],
+      [
+        "8",
+        "前項",
+        "missing_relative_context",
+        1
+      ]
+    ],
+    "added": []
+  },
+  "L0020102": {
+    "name": "心理師執業登記及繼續教育辦法",
+    "base": {
+      "exists": 8,
+      "missing": 1,
+      "unresolved": 5
+    },
+    "new": {
+      "exists": 14,
+      "missing": 0,
+      "unresolved": 1
+    },
+    "gone": [
+      [
+        "4",
+        "前項第二款",
+        "missing_relative_context",
+        1
+      ],
+      [
+        "5",
+        "第四條第二項",
+        "missing_paragraph",
+        1
+      ],
+      [
+        "5",
+        "前項第四款",
+        "missing_relative_context",
+        1
+      ],
+      [
+        "9",
+        "前項第二款",
+        "missing_relative_context",
+        1
+      ],
+      [
+        "9",
+        "前二項",
+        "missing_relative_context",
+        1
+      ]
+    ],
+    "added": []
+  },
+  "L0020103": {
+    "name": "呼吸治療師執業登記及繼續教育辦法",
+    "base": {
+      "exists": 9,
+      "missing": 3,
+      "unresolved": 3
+    },
+    "new": {
+      "exists": 22,
+      "missing": 0,
+      "unresolved": 0
+    },
+    "gone": [
+      [
+        "3",
+        "前項第二款",
+        "missing_relative_context",
+        1
+      ],
+      [
+        "4",
+        "第三條第二項",
+        "missing_paragraph",
+        1
+      ],
+      [
+        "8",
+        "前項第二款",
+        "missing_item",
+        1
+      ],
+      [
+        "8",
+        "第三款",
+        "missing_item",
+        1
+      ],
+      [
+        "9",
+        "前項第一款至第七款",
+        "unsupported_range",
+        1
+      ],
+      [
+        "9",
+        "前二項",
+        "missing_relative_context",
+        1
+      ]
+    ],
+    "added": []
+  },
+  "L0050008": {
+    "name": "受嚴重急性呼吸道症候群影響而停診之醫療機構補償辦法",
+    "base": {
+      "exists": 2,
+      "missing": 2,
+      "unresolved": 1
+    },
+    "new": {
+      "exists": 3,
+      "missing": 2,
+      "unresolved": 0
+    },
+    "gone": [
+      [
+        "3",
+        "前項",
+        "missing_relative_context",
+        1
+      ]
+    ],
+    "added": []
+  },
+  "O0020049": {
+    "name": "高污染老舊機器腳踏車汰舊換新購買低污染機器腳踏車補助辦法",
+    "base": {
+      "exists": 1,
+      "missing": 0,
+      "unresolved": 1
+    },
+    "new": {
+      "exists": 2,
+      "missing": 0,
+      "unresolved": 0
+    },
+    "gone": [
+      [
+        "11",
+        "前項",
+        "missing_relative_context",
+        1
+      ]
+    ],
+    "added": []
+  },
+  "O0110008": {
+    "name": "整治場址污染範圍調查影響環境評估及處理等級評定辦法",
+    "base": {
+      "exists": 11,
+      "missing": 0,
+      "unresolved": 1
+    },
+    "new": {
+      "exists": 12,
+      "missing": 0,
+      "unresolved": 0
+    },
+    "gone": [
+      [
+        "12",
+        "前項",
+        "missing_relative_context",
+        1
+      ]
+    ],
+    "added": []
+  },
+  "P0040004": {
+    "name": "電影片輸入輸出許可辦法",
+    "base": {
+      "exists": 7,
+      "missing": 3,
+      "unresolved": 1
+    },
+    "new": {
+      "exists": 8,
+      "missing": 3,
+      "unresolved": 0
+    },
+    "gone": [
+      [
+        "5",
+        "前項",
+        "missing_relative_context",
+        1
+      ]
+    ],
+    "added": []
+  },
+  "R0030077": {
+    "name": "特種考試臺灣省山地行政及經濟建設人員考試規則",
+    "base": {
+      "exists": 0,
+      "missing": 0,
+      "unresolved": 1
+    },
+    "new": {
+      "exists": 1,
+      "missing": 0,
+      "unresolved": 0
+    },
+    "gone": [
+      [
+        "7",
+        "前項",
+        "missing_relative_context",
+        1
+      ]
+    ],
+    "added": []
+  },
+  "R0040033": {
+    "name": "專門職業及技術人員特種考試醫事檢驗生考試規則",
+    "base": {
+      "exists": 5,
+      "missing": 0,
+      "unresolved": 1
+    },
+    "new": {
+      "exists": 6,
+      "missing": 0,
+      "unresolved": 0
+    },
+    "gone": [
+      [
+        "5",
+        "前項",
+        "missing_relative_context",
+        1
+      ]
+    ],
+    "added": []
+  },
+  "R0040038": {
+    "name": "專門職業及技術人員特種考試心理師考試規則",
+    "base": {
+      "exists": 7,
+      "missing": 0,
+      "unresolved": 2
+    },
+    "new": {
+      "exists": 9,
+      "missing": 0,
+      "unresolved": 0
+    },
+    "gone": [
+      [
+        "11",
+        "前項",
+        "missing_relative_context",
+        1
+      ],
+      [
+        "12",
+        "前項",
+        "missing_relative_context",
+        1
+      ]
+    ],
+    "added": []
+  },
+  "R0040046": {
+    "name": "專門職業及技術人員特種考試漁船船員考試規則",
+    "base": {
+      "exists": 10,
+      "missing": 0,
+      "unresolved": 3
+    },
+    "new": {
+      "exists": 13,
+      "missing": 0,
+      "unresolved": 0
+    },
+    "gone": [
+      [
+        "14",
+        "前項",
+        "missing_relative_context",
+        2
+      ],
+      [
+        "16",
+        "前項",
+        "missing_relative_context",
+        1
+      ]
+    ],
+    "added": []
+  },
+  "R0040057": {
+    "name": "專門職業及技術人員特種考試社會工作師考試規則",
+    "base": {
+      "exists": 4,
+      "missing": 1,
+      "unresolved": 3
+    },
+    "new": {
+      "exists": 7,
+      "missing": 1,
+      "unresolved": 0
+    },
+    "gone": [
+      [
+        "7",
+        "前項",
+        "missing_relative_context",
+        1
+      ],
+      [
+        "9",
+        "前項",
+        "missing_relative_context",
+        1
+      ],
+      [
+        "10",
+        "前項",
+        "missing_relative_context",
+        1
+      ]
+    ],
+    "added": []
+  },
+  "R0040059": {
+    "name": "專門職業及技術人員特種考試不動產經紀人考試規則",
+    "base": {
+      "exists": 5,
+      "missing": 0,
+      "unresolved": 3
+    },
+    "new": {
+      "exists": 8,
+      "missing": 0,
+      "unresolved": 0
+    },
+    "gone": [
+      [
+        "7",
+        "前項",
+        "missing_relative_context",
+        1
+      ],
+      [
+        "9",
+        "前項",
+        "missing_relative_context",
+        1
+      ],
+      [
+        "10",
+        "前項",
+        "missing_relative_context",
+        1
+      ]
+    ],
+    "added": []
+  },
+  "R0040061": {
+    "name": "專門職業及技術人員特種考試不動產估價師考試規則",
+    "base": {
+      "exists": 6,
+      "missing": 0,
+      "unresolved": 2
+    },
+    "new": {
+      "exists": 8,
+      "missing": 0,
+      "unresolved": 0
+    },
+    "gone": [
+      [
+        "9",
+        "前項",
+        "missing_relative_context",
+        1
+      ],
+      [
+        "10",
+        "前項",
+        "missing_relative_context",
+        1
+      ]
+    ],
+    "added": []
+  },
+  "S0020051": {
+    "name": "司法官候補規則",
+    "base": {
+      "exists": 3,
+      "missing": 0,
+      "unresolved": 3
+    },
+    "new": {
+      "exists": 6,
+      "missing": 0,
+      "unresolved": 0
+    },
+    "gone": [
+      [
+        "2",
+        "前項",
+        "missing_relative_context",
+        2
+      ],
+      [
+        "7",
+        "前項",
+        "missing_relative_context",
+        1
+      ]
+    ],
+    "added": []
+  },
+  "S0020053": {
+    "name": "候補法官輪辦事務及服務成績考查辦法",
+    "base": {
+      "exists": 12,
+      "missing": 0,
+      "unresolved": 1
+    },
+    "new": {
+      "exists": 13,
+      "missing": 0,
+      "unresolved": 0
+    },
+    "gone": [
+      [
+        "2",
+        "前項",
+        "missing_relative_context",
+        1
+      ]
+    ],
+    "added": []
+  },
+  "U0010009": {
+    "name": "支出憑證證明規則",
+    "base": {
+      "exists": 4,
+      "missing": 2,
+      "unresolved": 1
+    },
+    "new": {
+      "exists": 5,
+      "missing": 2,
+      "unresolved": 0
+    },
+    "gone": [
+      [
+        "3",
+        "前項",
+        "missing_relative_context",
+        1
+      ]
+    ],
+    "added": []
+  }
+}
