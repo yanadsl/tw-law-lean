@@ -6061,6 +6061,15 @@
           "8"
         ]
       }
+    ],
+    "fixed_sources": [
+      {
+        "law": "C0010026",
+        "revision": "20070704",
+        "article": "3",
+        "paragraph": 1,
+        "item": 2
+      }
     ]
   },
   {
@@ -6091,5 +6100,22 @@
         ]
       }
     ]
+  },
+  {
+    "historical_law": "C0000001",
+    "historical_revision": "19990421",
+    "legislative_id": "04536",
+    "legislative_title": "中華民國刑法",
+    "snapshot": "C0000001-19990421-ly.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?003311669410000000000000000000A000000002000000%5E04536088033000%5E00000000000"
+  },
+  {
+    "historical_law": "A0030243",
+    "historical_revision": "20190717",
+    "legislative_id": "04565",
+    "legislative_title": "法官法",
+    "reading_revision": "20190628",
+    "snapshot": "A0030243-20190628.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?004A6AA179FD000000000000000000A000000002000000%5E04565108062800%5E00000000000"
   }
 ]

@@ -223,6 +223,7 @@ class History:
         self.pre_promulgation: dict[tuple[str, str], str] = {}
         self.coexisting_versions: dict[tuple[str, str, str, str], list[str]] = {}
         self.effective_articles: dict[tuple[str, str, str], tuple[str, str]] = {}
+        self.source_editions: dict[tuple[Target, str, str], str] = {}
         if path is None:
             return
         for entry in json.loads(path.read_text(encoding="utf-8")):
@@ -256,6 +257,13 @@ class History:
                     raise ValueError(f"{key} 的修正公布日對應不符")
                 self.pre_promulgation[marker] = key
             self.snapshots[key] = law
+            for source in entry.get("fixed_sources", []):
+                location = Target(source["law"], source["article"], source["paragraph"], source.get("item"))
+                scope = (location, source["revision"], code)
+                if (scope in self.source_editions or not re.fullmatch(r"[0-9]{8}", source["revision"])
+                        or revision[:8] > source["revision"]):
+                    raise ValueError(f"法規來源引用版本不符：{scope}")
+                self.source_editions[scope] = key
             if effective := entry.get("pending_deletion"):
                 revised = effective["promulgated_revision"]
                 note = "".join(effective["effective_note"].split())

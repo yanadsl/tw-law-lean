@@ -11,7 +11,7 @@ ARTICLE = (rf"第\s*(?P<a>{N})(?:\s*[-－–]\s*(?P<dash>{N}))?\s*條"
 PARAGRAPH = rf"第\s*(?P<p>{N})\s*項|(?P<pr>前(?:{N})?項|次項|(?<!不)同項(?!目)|(?<!各)該項(?=規定|所[定稱列]|之規定|第)|本項)"
 SUBITEM = rf"第\s*(?P<s>{N})\s*目(?:\s*之\s*(?P<part>{N}))?|(?P<sr>前目|次目|(?<!不)同目(?!錄|的)|本目)"
 ITEM = rf"第\s*(?P<i>{N})\s*款|(?P<ir>前(?:{N})?款|次款|(?<![不共])同款|(?<!各)該款(?=規定|所[定稱列]|之規定|第)|本款)"
-DESCRIPTOR = r"\s*(?:(?:但書|本文|前段|後段)\s*)?"
+DESCRIPTOR = r"\s*(?:(?:本文[或及]但書|但書|本文|前段|後段)\s*)?"
 CITATION = re.compile(
     rf"(?:(?:(?:{ARTICLE})(?:{DESCRIPTOR}(?:{PARAGRAPH}))?(?:{DESCRIPTOR}(?:{ITEM}))?"
     rf"|(?:{PARAGRAPH.replace('?P<', '?P<bare_')})(?:{DESCRIPTOR}(?:{ITEM.replace('?P<', '?P<bare_')}))?"
@@ -28,7 +28,7 @@ BARE_ITEM_LINK = re.compile(r"[^。；！？「」『』]{0,100}。\s*(?:依)?\s
 ITEM_CONTINUATION = re.compile(r"(?:^|；)[^。；！？]{0,30}亦同。\s*$")
 EXCLUDED_SUBDIVISION = re.compile(r"\s*外之規定")
 SUBDIVISION_LINK = re.compile(r"\s*(?:所定|之|規定|應|所列|事項|加計)[^。；！？「」『』]{0,45}[、，；或及]\s*$")
-LOCAL_ITEM_LIST = re.compile(r"\s*，?[^。；！？、，「」『』]{0,40}[、，；]\s*(?:但|惟)?\s*$")
+LOCAL_ITEM_LIST = re.compile(r"\s*，?[^。；！？、，「」『』]{0,40}[、，；]\s*(?:但|惟)?除?\s*$")
 ENUMERATED_ITEM_LINK = re.compile(r"\s*[^。；？！、，應須得免依]{0,30}(?:、|，|及|或)\s*$")
 COMBINED_DISPOSITION = re.compile(rf"(?:[、及或]\s*第\s*{N}\s*款)*以外之其餘各款併為處分")
 PROVISION_LIST = re.compile(r"(?:準用|適用)[^。；：]{1,65}之下列規定[：:]\s*$")
@@ -41,7 +41,10 @@ PROVISION_EXCEPTION_HEAD = re.compile(r"\s*規定。\s*但\s*$")
 PROVISION_EXCEPTION_TAIL = re.compile(r"[^。；！？]{1,160}不予準用")
 ITEMS_ANCHOR = re.compile(rf"^\s*(?P<paragraph>前項|第\s*{N}\s*項)(?:各款|所列)")
 ANCHORED_ITEM_LINK = re.compile(r"(?:其中|[，、；]|[及與或])\s*$")
-RELATED_ITEM_LINK = re.compile(r"\s*(?:有關[^。；！？]{1,75}(?:及|與|或)|應與|申請[^。；！？]{1,32}時，已發生)\s*$")
+RELATED_ITEM_LINK = re.compile(
+    r"\s*(?:有關[^。；！？]{1,75}(?:及|與|或)|應與|申請[^。；！？]{1,32}時，已發生"
+    r"|[^。；！？]{1,40}業務之行銷及)\s*$"
+)
 CALCULATED_ITEM_LINK = re.compile(r"[^。；！？]{0,75}個別加計項目[^。；！？]{0,30}(?:分別對應減除當年度|減除後之)\s*$")
 SCOPED_LIST_LINK = re.compile(r"[^。；！？「」『』]{0,45}(?:、|及|與|或|暨|以及)\s*$")
 # A disposition can separate two article references governed by the same named law.
@@ -52,7 +55,9 @@ DISPOSITION_LINK = re.compile(
 LOCAL_PARA = re.compile(r"^前|^次|^本")
 VERSION_TEXT = re.compile(r"原$|(?:修正|增訂|公布)(?:公布)?之$")
 ROC_DATE = rf"(?:中華民國|民國)?\s*(?P<year>{N})\s*年\s*(?P<month>{N})\s*月\s*(?P<day>{N})\s*日"
-DATED_AMENDMENT = re.compile(ROC_DATE + r"\s*(?:修正|增訂|制定)(?P<published>公布|發布)?之\s*$")
+AMENDMENT_DAY = ROC_DATE + r"\s*(?:修正|增訂|制定)(?P<published>公布|發布)?之\s*"
+DATED_AMENDMENT = re.compile(AMENDMENT_DAY + r"$")
+DATED_NAMED_AMENDMENT = re.compile(AMENDMENT_DAY + r"(?P<title>[^、。；，！？]{1,60}?)\s*$")
 BEFORE_PROMULGATION = re.compile(ROC_DATE + r"\s*修正公布前之\s*(?P<title>[^、。；，！？]{1,60})\s*$")
 COMPACT = re.compile(
     rf"(?P<lead>前項|本項)?第\s*(?P<numbers>{N}(?:[、與及或]\s*(?:第\s*)?{N})+)"
@@ -64,7 +69,10 @@ TRANSITION_SUBJECT = re.compile(r"(?:修正|公布|施行|增訂|修訂|修法)�
 OPERATIVE_TRANSITION = re.compile(
     r"本(?:法|條例|規則|辦法)施行前(?:已[^。；！？]{1,100}[，,]\s*(?:得)?不適用"
     r"|[^。；！？]{1,100}於本(?:法|條例|規則|辦法)施行後裁處者[，,]\s*除)\s*$"
+    r"|施行前[^。；！？]{1,130}[，,]\s*得(?:占用|採計為擔任)\s*$"
+    r"|本(?:法|條例)公布施行前[，,]\s*非因\s*$"
 )
+RECURRING_PUBLICATION = re.compile(rf"每月\s*{N}\s*日(?:以)?前[，,]?\s*公布前一月(?:本法|本條例)?\s*$")
 UNKNOWN_LAW = re.compile(
     r"(?:^|依據|依照|依|按|準用|適用|違反|所定|規定|及|與|並|、|，|。|；|[「『（(])"
     r"(?P<name>[\u3400-\u9fff]{2,30}?(?:施行細則|施行法|條例|辦法|規則|準則|通則|規程|法律|法))"
@@ -176,7 +184,8 @@ class Checker:
                  former_versions: dict[str, Law | list[Law]] | None = None,
                  historical_snapshots: dict[str, Law] | None = None,
                  reading_dates: dict[str, str] | None = None,
-                 pre_promulgation: dict[tuple[str, str], str] | None = None):
+                 pre_promulgation: dict[tuple[str, str], str] | None = None,
+                 source_editions: dict[tuple[Target, str, str], str] | None = None):
         former = {}
         snapshots = {}
         self.version_families: dict[str, tuple[str, ...]] = {}
@@ -195,6 +204,7 @@ class Checker:
         self.corpus = corpus | snapshots | (historical_snapshots or {})
         self.reading_dates = reading_dates or {}
         self.pre_promulgation = pre_promulgation or {}
+        self.source_editions = source_editions or {}
         self.article_keys = {
             code: sorted(law.articles, key=article_order) for code, law in self.corpus.items()
         }
@@ -555,7 +565,7 @@ class Checker:
             return True
         if not HISTORICAL.search(prefix):
             return False
-        if OPERATIVE_TRANSITION.search(prefix):
+        if OPERATIVE_TRANSITION.search(prefix) or RECURRING_PUBLICATION.search(prefix):
             return False
         # In a transitional clause, "before enactment" can qualify the subject
         # while a standalone "preceding paragraph" belongs to the operative rule.
@@ -568,10 +578,16 @@ class Checker:
         if self.pre_promulgation and "修正公布前" in prefix and (before := BEFORE_PROMULGATION.search(prefix)):
             if key := self.pre_promulgation.get((before["title"].strip(), _iso_date(before))):
                 return key, "", before.start()
-        if not (date := DATED_AMENDMENT.search(prefix)):
+        if date := DATED_AMENDMENT.search(prefix):
+            code, reason, position = self._scope(prefix[:date.start()], source, None)
+        elif date := DATED_NAMED_AMENDMENT.search(prefix):
+            name = date["title"].strip("「」『』")
+            code, reason, position = self._scope(name, source, None)
+            if not code or position != 0:
+                return None
+            position = date.start()
+        else:
             return None
-        before = prefix[:date.start()]
-        code, reason, position = self._scope(before, source, None)
         if reason:
             return None, reason, position if position is not None else date.start()
         revision = _iso_date(date)
@@ -700,6 +716,10 @@ class Checker:
             elif linked and not reason and not scoped:
                 if compact or not LOCAL_PARA.search(match["bare_pr"] or match["only_ir"] or ""):
                     reason = pending_reason
+            if scoped and not exact_version and self.source_editions:
+                key = (source, self.corpus[source.law].revision, scoped)
+                if assigned := self.source_editions.get(key):
+                    scoped, exact_version = assigned, True
             if reason:
                 targets = []
             elif compact:

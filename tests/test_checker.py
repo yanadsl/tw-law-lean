@@ -366,6 +366,11 @@ class HistoricalTests(unittest.TestCase):
         refs = checker.scan_text("民國一百零四年九月十一日修正之第一條及第二條，自發布日施行。",
                                  Target(current.code, "5", 1))
         self.assertEqual([r.reason for r in refs], [f"dated_version_not_loaded:{current.code}@20150911"] * 2)
+        other = law("A0031112", "附屬範例規則", {"1": [Paragraph("甲", {})]})
+        checker = Checker({x.code: x for x in (current, other)}, historical_snapshots={archive: old})
+        refs = checker.scan_text(f"依民國一百零三年九月十一日修正公布之{current.title}第一條及第二條。",
+                                 Target(other.code, "1", 1))
+        self.assertEqual([r.target.snapshot_key for r in refs], [archive, archive])
 
     def test_relative_references_use_the_stated_amendment_edition(self):
         current = law("A0031111", "範例規則", {"5": [Paragraph("甲", {}), Paragraph("乙", {})]})

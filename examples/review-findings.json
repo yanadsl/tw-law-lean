@@ -114,5 +114,49 @@
     "target_article": "46",
     "confirmed_issue": true,
     "note": "水利法施行細則第46條於2016-09-13刪除。水利法第54條之3規範一般用水計畫，嚴重地層下陷地區的審查及合法水源證明須依各該辦法目的修整引據。"
+  },
+  {
+    "source_law": "C0010043",
+    "source_revision": "20220325",
+    "source_article": "26",
+    "source_paragraph": 3,
+    "target_law": "C0010043",
+    "target_article": "26",
+    "citation": "第一項第二款至第八款",
+    "confirmed_issue": true,
+    "note": "官方條文的「本法第十六第一項」缺「條」字，母法第16條第1項第2款至第8款均為得拒絕參與審判的事由。"
+  },
+  {
+    "source_law": "A0030161",
+    "source_revision": "20180613",
+    "source_article": "2",
+    "source_paragraph": 1,
+    "target_law": "D0020010",
+    "target_article": "89",
+    "citation": "第二項",
+    "confirmed_issue": true,
+    "note": "民國95年版所引項次的文字與現行公職人員選舉罷免法第97條第2項相同。"
+  },
+  {
+    "source_law": "A0030161",
+    "source_revision": "20180613",
+    "source_article": "2",
+    "source_paragraph": 1,
+    "target_law": "D0020010",
+    "target_article": "90-1",
+    "citation": "第九十條之一第一項",
+    "confirmed_issue": true,
+    "note": "民國95年版所引項次的文字與現行公職人員選舉罷免法第99條第1項相同。"
+  },
+  {
+    "source_law": "J0170001",
+    "source_revision": "20150617",
+    "source_article": "64",
+    "source_paragraph": 1,
+    "target_law": null,
+    "target_article": null,
+    "reason": "dated_version_not_loaded:J0170001@20150602",
+    "confirmed_issue": true,
+    "note": "2015-06-02為立法院議決日期，2015-06-17為公布日期。保留「修正公布」用語時，應改引2015-06-17。"
   }
 ]

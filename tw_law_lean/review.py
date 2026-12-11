@@ -81,7 +81,10 @@ def audit(directory: Path, baseline: Path | None = None,
                 key = (source["law"], source["article"], target.get("law"), target.get("article"))
                 finding = notes.get(key, {})
                 note = ""
-                if finding and finding.get("source_revision", report["revision"]) == report["revision"]:
+                if (finding and finding.get("source_revision", report["revision"]) == report["revision"]
+                        and finding.get("source_paragraph", source["paragraph"]) == source["paragraph"]
+                        and finding.get("citation", reference["text"]) == reference["text"]
+                        and finding.get("reason", reference["reason"]) == reference["reason"]):
                     matched_notes.add(key)
                     if finding.get("confirmed_issue"):
                         confirmed_issues += 1
