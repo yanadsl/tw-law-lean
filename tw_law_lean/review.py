@@ -72,7 +72,9 @@ def audit(directory: Path, baseline: Path | None = None,
             report = json.loads((directory / f"{row['code']}.json").read_text(encoding="utf-8"))
             for reference in report["references"]:
                 if reference["status"] == "exists":
-                    historical_verified += reference["reason"] in {"historical_verified", "historical_deletion_verified"}
+                    historical_verified += reference["reason"] in {
+                        "historical_verified", "historical_deletion_verified", "effective_edition_verified",
+                    }
                     continue
                 source = reference["source"]
                 target = reference["target"] or {}

@@ -401,6 +401,19 @@ class HistoricalTests(unittest.TestCase):
         source.abandon_note = ""
         self.assertEqual(self.history.apply(source, reference), reference)
 
+    def test_a_pending_deletion_uses_the_edition_in_force(self):
+        source = law("N0080048", "私立職業訓練機構個人資料檔案安全維護計畫及處理辦法", {})
+        current = law("I0050021", "個人資料保護法", {})
+        current.revision = "20251111"
+        current.effective_note = self.history.effective_articles[(current.code, current.revision, "27")][1]
+        target = Target(current.code, "27", 3)
+        reference = Reference(Target(source.code, "1", 1), "第二十七條第三項", 0, 8, target,
+                              "missing", "deleted_article")
+        corpus = {current.code: current}
+        self.assertEqual(self.history.apply(source, reference, corpus).reason, "effective_edition_verified")
+        current.effective_note = ""
+        self.assertEqual(self.history.apply(source, reference, corpus), reference)
+
     def test_official_old_version_preserves_paragraph_indices(self):
         old = self.history.snapshots["J0080037@20011114"]
         self.assertTrue(old.articles["4"][2].text.startswith("前二項規定"))

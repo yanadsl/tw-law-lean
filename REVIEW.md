@@ -36,9 +36,10 @@
 - 《家事非訟事件處理辦法》所引《非訟事件法》的 25 筆條項，在辦法存續期間的民國 94 年和民國 99 年版本中均存在。《非訟事件法》於民國 102 年修法刪除相關規定。[辦法沿革](https://law.moj.gov.tw/LawClass/LawHistory.aspx?pcode=B0010043) · [非訟事件法沿革](https://law.moj.gov.tw/LawClass/LawHistory.aspx?pcode=B0010008)
 - 《各級行政法院法官甄試審查辦法》所引《行政法院組織法》第 17 條及第 18 條的 12 筆條項，在辦法施行期間涵蓋的三份公布版本中均存在。第 18 條第 3 項在民國 100 年修正後仍列在同一項。[辦法沿革](https://law.moj.gov.tw/LawClass/LawHistory.aspx?pcode=A0020104) · [行政法院組織法沿革](https://law.moj.gov.tw/LawClass/LawHistory.aspx?pcode=A0010055)
 - 《違反道路交通管理事件統一裁罰基準及處理細則》第 2 條所列違規點數，依各款開頭的「本條例」核對《道路交通管理處罰條例》，例如第 33 條第 1 項第 3 款至第 16 款間所列的各款。[處理細則第 2 條](https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0080029&flno=2) · [處罰條例第 33 條](https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=K0040012&flno=33)
+- 《個人資料保護法》第 27 條的刪除於民國 114 年 11 月 11 日公布，施行日由行政院定之。資料快照的生效備註顯示該刪除尚未生效，相關辦法對第 27 條的引用按仍有效的版本核對。[生效備註及條文](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=I0050021) · [民國 112 年版本](https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=I0050021&lnndate=20230531&lser=001) · [私立職業訓練機構辦法第 1 條](https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0080048&flno=1)
 
 ## 待查清單
 
-[逐筆複核清單](results/review.csv)涵蓋 6,236 筆待查結果，含引用片段、上下文、來源版本、條文網址與分類。其中 5 筆附有個案複核紀錄。已確認的引文問題列在建議修正表。
+[逐筆複核清單](results/review.csv)涵蓋 6,022 筆待查結果，含引用片段、上下文、來源版本、條文網址與分類。其中 4 筆附有個案複核紀錄。已確認的引文問題列在建議修正表。
 
-清單中 1,619 筆涉及歷史版本，49 筆涉及公告、附件或表格。這些項目各自保留來源條文與上下文。
+清單中 1,468 筆涉及歷史版本，49 筆涉及公告、附件或表格。這些項目各自保留來源條文與上下文。

@@ -222,6 +222,7 @@ class History:
         self.reading_dates: dict[str, str] = {}
         self.pre_promulgation: dict[tuple[str, str], str] = {}
         self.coexisting_versions: dict[tuple[str, str, str, str], list[str]] = {}
+        self.effective_articles: dict[tuple[str, str, str], tuple[str, str]] = {}
         if path is None:
             return
         for entry in json.loads(path.read_text(encoding="utf-8")):
@@ -255,6 +256,16 @@ class History:
                     raise ValueError(f"{key} 的修正公布日對應不符")
                 self.pre_promulgation[marker] = key
             self.snapshots[key] = law
+            if effective := entry.get("pending_deletion"):
+                revised = effective["promulgated_revision"]
+                note = "".join(effective["effective_note"].split())
+                if not re.fullmatch(r"[0-9]{8}", revised) or revised <= revision or not note:
+                    raise ValueError(f"{key} 的未生效刪除對應不符")
+                for article in effective["articles"]:
+                    scope = (code, revised, article)
+                    if article not in law.articles or scope in self.effective_articles:
+                        raise ValueError(f"{key} 第 {article} 條的未生效刪除對應不符")
+                    self.effective_articles[scope] = (revision, note)
             for source in entry.get("coexisting_sources", []):
                 for article in source["target_articles"]:
                     scope = (source["law"], source["revision"], code, article)
@@ -267,7 +278,7 @@ class History:
                     raise ValueError(f"歷史引用對應重複：{citation}")
                 self.citations[citation] = target
 
-    def apply(self, law: Law, reference: Reference) -> Reference:
+    def apply(self, law: Law, reference: Reference, corpus: dict[str, Law] | None = None) -> Reference:
         target = reference.target
         if law.abandon_note and reference.status == "missing" and target and not target.version:
             scope = (law.code, law.revision, target.law, target.article)
@@ -280,6 +291,14 @@ class History:
                                    versions=versions)
                 reason = "historical_address_varies" if present else "historical_address_unavailable"
                 return replace(reference, target=None, status="unresolved", reason=reason, versions=versions)
+        if corpus and target and not target.version and not law.abandon_note and reference.reason == "deleted_article":
+            current = corpus[target.law]
+            if evidence := self.effective_articles.get((target.law, current.revision, target.article)):
+                revision, note = evidence
+                if "".join(current.effective_note.split()) == note:
+                    effective = replace(target, version=revision)
+                    if target_status(effective, self.snapshots)[0] == "exists":
+                        return replace(reference, target=effective, status="exists", reason="effective_edition_verified")
         if reference.reason != "version_dependent":
             return reference
         source = reference.source

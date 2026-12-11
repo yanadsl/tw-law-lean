@@ -215,7 +215,7 @@ def main(argv=None):
             results = []
             for code in batch:
                 law = corpus[code]
-                references = [history.apply(law, ref) for ref in checker.scan(law)]
+                references = [history.apply(law, ref, corpus) for ref in checker.scan(law)]
                 results.append((law, references))
                 report = _report(law, references, proof_corpus)
                 json_file(args.out / f"{code}.json", report)

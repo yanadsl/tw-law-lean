@@ -4527,5 +4527,756 @@
         ]
       }
     ]
+  },
+  {
+    "historical_law": "I0050021",
+    "historical_revision": "20230531",
+    "snapshot": "I0050021-20230531.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=I0050021&lnndate=20230531&lser=001",
+    "pending_deletion": {
+      "promulgated_revision": "20251111",
+      "effective_note": "1.一百十二年五月三十一日增訂之第1-1條條文，施行日期，由行政院定之。2.一百十四年十一月十一日修正第1-1、12、18、21、22～26、41、47～49、52、53、55條條文；增訂第1-2、20-1、21-1～21-5、51-1、53-1條條文及第三章之一章名、第一節節名、第二節節名；刪除第27條條文，施行日期，由行政院定之。",
+      "articles": [
+        "27"
+      ]
+    }
+  },
+  {
+    "historical_law": "A0010051",
+    "historical_revision": "20191231",
+    "legislative_id": "04501",
+    "legislative_title": "司法院組織法",
+    "reading_revision": "20191210",
+    "snapshot": "A0010051-20191210.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?00A60965E347000000000000000000A000000002000000%5E04501108121000%5E00000000000"
+  },
+  {
+    "historical_law": "A0010053",
+    "historical_revision": "20161207",
+    "legislative_id": "04502",
+    "legislative_title": "法院組織法",
+    "reading_revision": "20161118",
+    "snapshot": "A0010053-20161118.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?003E3839E77D000000000000000000A000000002000000%5E04502105111800%5E00000000000"
+  },
+  {
+    "historical_law": "A0020051",
+    "historical_revision": "20190116",
+    "legislative_id": "08108",
+    "legislative_title": "自由貿易港區設置管理條例",
+    "reading_revision": "20181228",
+    "snapshot": "A0020051-20181228.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?00816501C519000000000000000000A000000002000000%5E08108107122800%5E00000000000"
+  },
+  {
+    "historical_law": "A0030210",
+    "historical_revision": "20111123",
+    "legislative_id": "01854",
+    "legislative_title": "行政罰法",
+    "reading_revision": "20111108",
+    "snapshot": "A0030210-20111108.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?007F56629E8F000000000000000000A000000002000000%5E01854100110800%5E00000000000"
+  },
+  {
+    "historical_law": "B0000008",
+    "historical_revision": "20230609",
+    "legislative_id": "07149",
+    "legislative_title": "司法院釋字第七四八號解釋施行法",
+    "reading_revision": "20230523",
+    "snapshot": "B0000008-20230523.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?00A87E27C9AE000000000000000000A000000002000000%5E07149112052300%5E00000000000"
+  },
+  {
+    "historical_law": "B0010010",
+    "historical_revision": "20091230",
+    "legislative_id": "04525",
+    "legislative_title": "公證法",
+    "reading_revision": "20091215",
+    "snapshot": "B0010010-20091215.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?00AA5167887D000000000000000000A000000002000000%5E04525098121500%5E00000000000"
+  },
+  {
+    "historical_law": "B0010048",
+    "historical_revision": "20230621",
+    "legislative_id": "04583",
+    "legislative_title": "家事事件法",
+    "reading_revision": "20230530",
+    "snapshot": "B0010048-20230530.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?00A9580DCBFC000000000000000000A000000002000000%5E04583112053000%5E00000000000"
+  },
+  {
+    "historical_law": "C0000006",
+    "historical_revision": "20120613",
+    "legislative_id": "04542",
+    "legislative_title": "懲治走私條例",
+    "reading_revision": "20120529",
+    "snapshot": "C0000006-20120529.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?00AC2CCBD503000000000000000000A000000002000000%5E04542101052900%5E00000000000"
+  },
+  {
+    "historical_law": "C0000008",
+    "historical_revision": "20101124",
+    "legislative_id": "04547",
+    "legislative_title": "毒品危害防制條例",
+    "reading_revision": "20101105",
+    "snapshot": "C0000008-20101105.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?00AB07497EE1000000000000000000A000000002000000%5E04547099110500%5E00000000000"
+  },
+  {
+    "historical_law": "C0000008",
+    "historical_revision": "20200115",
+    "legislative_id": "04547",
+    "legislative_title": "毒品危害防制條例",
+    "reading_revision": "20191217",
+    "snapshot": "C0000008-20191217.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?00AB07497EE1000000000000000000A000000002000000%5E04547108121700%5E00000000000"
+  },
+  {
+    "historical_law": "C0010009",
+    "historical_revision": "20231215",
+    "legislative_id": "01812",
+    "legislative_title": "刑事補償法",
+    "reading_revision": "20231205",
+    "snapshot": "C0010009-20231205.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?00AD4BFE6984000000000000000000A000000002000000%5E01812112120500%5E00000000000"
+  },
+  {
+    "historical_law": "C0010011",
+    "historical_revision": "20190619-20190531",
+    "legislative_id": "04550",
+    "legislative_title": "少年事件處理法",
+    "reading_revision": "20190531",
+    "snapshot": "C0010011-20190531.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?00AE5FDDD8C5000000000000000000A000000002000000%5E04550108053100%5E00000000000"
+  },
+  {
+    "historical_law": "C0010011",
+    "historical_revision": "20230621",
+    "legislative_id": "04550",
+    "legislative_title": "少年事件處理法",
+    "reading_revision": "20230530",
+    "snapshot": "C0010011-20230530.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?00AE5FDDD8C5000000000000000000A000000002000000%5E04550112053000%5E00000000000"
+  },
+  {
+    "historical_law": "D0050023",
+    "historical_revision": "20230215",
+    "legislative_id": "01234",
+    "legislative_title": "兒童及少年性剝削防制條例",
+    "reading_revision": "20230110",
+    "snapshot": "D0050023-20230110.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?00AF243CF559000000000000000000A000000002000000%5E01234112011000%5E00000000000"
+  },
+  {
+    "historical_law": "D0050046",
+    "historical_revision": "20070711",
+    "legislative_id": "01127",
+    "legislative_title": "身心障礙者權益保障法",
+    "reading_revision": "20070605",
+    "snapshot": "D0050046-20070605.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?00B03D617C8E000000000000000000A000000002000000%5E01127096060500%5E00000000000"
+  },
+  {
+    "historical_law": "D0050152",
+    "historical_revision": "20110629",
+    "legislative_id": "01230",
+    "legislative_title": "國民年金法",
+    "reading_revision": "20110613",
+    "snapshot": "D0050152-20110613.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?00B33F4EF35C000000000000000000A000000002000000%5E01230100061300%5E00000000000"
+  },
+  {
+    "historical_law": "D0060058",
+    "historical_revision": "20120104",
+    "legislative_id": "01229",
+    "legislative_title": "土地徵收條例",
+    "reading_revision": "20111213",
+    "snapshot": "D0060058-20111213.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?00B165D98B68000000000000000000A000000002000000%5E01229100121300%5E00000000000"
+  },
+  {
+    "historical_law": "D0080047",
+    "historical_revision": "20240103",
+    "legislative_id": "01175",
+    "legislative_title": "槍砲彈藥刀械管制條例",
+    "reading_revision": "20231218",
+    "snapshot": "D0080047-20231218.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?00B623CBB613000000000000000000A000000002000000%5E01175112121800%5E00000000000"
+  },
+  {
+    "historical_law": "D0130004",
+    "historical_revision": "20031217",
+    "legislative_id": "05121",
+    "legislative_title": "原住民敬老福利生活津貼暫行條例",
+    "reading_revision": "20031204",
+    "snapshot": "D0130004-20031204.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?00B568C38B39000000000000000000A000000002000000%5E05121092120400%5E00000000000"
+  },
+  {
+    "historical_law": "F0030002",
+    "historical_revision": "20191204",
+    "legislative_id": "01406",
+    "legislative_title": "陸海空軍軍官士官任官條例",
+    "reading_revision": "20191119",
+    "snapshot": "F0030002-20191119.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?004D72C783B3000000000000000000A000000002000000%5E01406108111900%5E00000000000"
+  },
+  {
+    "historical_law": "F0040020",
+    "historical_revision": "20220119",
+    "legislative_id": "01448",
+    "legislative_title": "陸海空軍軍官士官服役條例",
+    "reading_revision": "20211228",
+    "snapshot": "F0040020-20211228.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?00B77AB20398000000000000000000A000000002000000%5E01448110122800%5E00000000000"
+  },
+  {
+    "historical_law": "F0150001",
+    "historical_revision": "20151230",
+    "legislative_id": "02601",
+    "legislative_title": "國軍退除役官兵輔導條例",
+    "reading_revision": "20151216",
+    "snapshot": "F0150001-20151216.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?00BA55E4796C000000000000000000A000000002000000%5E02601104121600%5E00000000000"
+  },
+  {
+    "historical_law": "F0150001",
+    "historical_revision": "20210120",
+    "legislative_id": "02601",
+    "legislative_title": "國軍退除役官兵輔導條例",
+    "reading_revision": "20201230",
+    "snapshot": "F0150001-20201230.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?00BA55E4796C000000000000000000A000000002000000%5E02601109123000%5E00000000000"
+  },
+  {
+    "historical_law": "G0320015",
+    "historical_revision": "19990125",
+    "legislative_id": "01508",
+    "legislative_title": "財政收支劃分法",
+    "reading_revision": "19990113",
+    "snapshot": "G0320015-19990113.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?00BC7B4635AC000000000000000000A000000002000000%5E01508088011300%5E00000000000"
+  },
+  {
+    "historical_law": "G0320015",
+    "historical_revision": "20251203",
+    "legislative_id": "01508",
+    "legislative_title": "財政收支劃分法",
+    "reading_revision": "20251121",
+    "snapshot": "G0320015-20251121.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?00BC7B4635AC000000000000000000A000000002000000%5E01508114112100%5E00000000000"
+  },
+  {
+    "historical_law": "G0330011",
+    "historical_revision": "20171227",
+    "legislative_id": "01623",
+    "legislative_title": "菸酒管理法",
+    "reading_revision": "20171208",
+    "snapshot": "G0330011-20171208.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?00BD1392277A000000000000000000A000000002000000%5E01623106120800%5E00000000000"
+  },
+  {
+    "historical_law": "G0340001",
+    "historical_revision": "20211217",
+    "legislative_id": "01512",
+    "legislative_title": "稅捐稽徵法",
+    "reading_revision": "20211130",
+    "snapshot": "G0340001-20211130.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?00BB77BF391F000000000000000000A000000002000000%5E01512110113000%5E00000000000"
+  },
+  {
+    "historical_law": "G0340078",
+    "historical_revision": "20230510",
+    "legislative_id": "01518",
+    "legislative_title": "證券交易稅條例",
+    "reading_revision": "20230421",
+    "snapshot": "G0340078-20230421.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?00C10DBA3499000000000000000000A000000002000000%5E01518112042100%5E00000000000"
+  },
+  {
+    "historical_law": "G0340095",
+    "historical_revision": "20140618",
+    "legislative_id": "01522",
+    "legislative_title": "使用牌照稅法",
+    "reading_revision": "20140530",
+    "snapshot": "G0340095-20140530.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?00FF28261510000000000000000000A000000002000000%5E01522103053000%5E00000000000"
+  },
+  {
+    "historical_law": "G0340095",
+    "historical_revision": "20171206",
+    "legislative_id": "01522",
+    "legislative_title": "使用牌照稅法",
+    "reading_revision": "20171114",
+    "snapshot": "G0340095-20171114.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?00FF28261510000000000000000000A000000002000000%5E01522106111400%5E00000000000"
+  },
+  {
+    "historical_law": "G0340102",
+    "historical_revision": "20240103",
+    "legislative_id": "01524",
+    "legislative_title": "房屋稅條例",
+    "reading_revision": "20231219",
+    "snapshot": "G0340102-20231219.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?00C04A98CFAD000000000000000000A000000002000000%5E01524112121900%5E00000000000"
+  },
+  {
+    "historical_law": "G0390002",
+    "historical_revision": "20110629",
+    "legislative_id": "04520",
+    "legislative_title": "保險法",
+    "reading_revision": "20110614",
+    "snapshot": "G0390002-20110614.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?01001ACFA695000000000000000000A000000002000000%5E04520100061400%5E00000000000"
+  },
+  {
+    "historical_law": "G0390002",
+    "historical_revision": "20150204",
+    "legislative_id": "04520",
+    "legislative_title": "保險法",
+    "reading_revision": "20150122",
+    "snapshot": "G0390002-20150122.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?01001ACFA695000000000000000000A000000002000000%5E04520104012200%5E00000000000"
+  },
+  {
+    "historical_law": "G0400001",
+    "historical_revision": "20230510",
+    "legislative_id": "01542",
+    "legislative_title": "證券交易法",
+    "reading_revision": "20230421",
+    "snapshot": "G0400001-20230421.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?01013FACF601000000000000000000A000000002000000%5E01542112042100%5E00000000000"
+  },
+  {
+    "historical_law": "H0030001",
+    "historical_revision": "20100901",
+    "legislative_id": "01711",
+    "legislative_title": "大學法",
+    "reading_revision": "20100819",
+    "snapshot": "H0030001-20100819.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?01024E527748000000000000000000A000000002000000%5E01711099081900%5E00000000000"
+  },
+  {
+    "historical_law": "H0030010",
+    "historical_revision": "20181128",
+    "legislative_id": "01713",
+    "legislative_title": "學位授予法",
+    "reading_revision": "20181109",
+    "snapshot": "H0030010-20181109.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?010350360896000000000000000000A000000002000000%5E01713107110900%5E00000000000"
+  },
+  {
+    "historical_law": "H0060043",
+    "historical_revision": "20160601",
+    "legislative_id": "01786",
+    "legislative_title": "高級中等教育法",
+    "reading_revision": "20160517",
+    "snapshot": "H0060043-20160517.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?008260D80159000000000000000000A000000002000000%5E01786105051700%5E00000000000"
+  },
+  {
+    "historical_law": "H0060043",
+    "historical_revision": "20210526",
+    "legislative_id": "01786",
+    "legislative_title": "高級中等教育法",
+    "reading_revision": "20210511",
+    "snapshot": "H0060043-20210511.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?008260D80159000000000000000000A000000002000000%5E01786110051100%5E00000000000"
+  },
+  {
+    "historical_law": "H0070007",
+    "historical_revision": "20110413",
+    "legislative_id": "01719",
+    "legislative_title": "幼稚教育法",
+    "reading_revision": "20110329",
+    "snapshot": "H0070007-20110329.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?01044119C7DD000000000000000000A000000002000000%5E01719100032900%5E00000000000"
+  },
+  {
+    "historical_law": "H0120050",
+    "historical_revision": "20220615",
+    "legislative_id": "01661",
+    "legislative_title": "運動彩券發行條例",
+    "reading_revision": "20220530",
+    "snapshot": "H0120050-20220530.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?0105526CE4F5000000000000000000A000000002000000%5E01661111053000%5E00000000000"
+  },
+  {
+    "historical_law": "H0120056",
+    "historical_revision": "20250723",
+    "legislative_id": "01781",
+    "legislative_title": "運動產業發展條例",
+    "reading_revision": "20250708",
+    "snapshot": "H0120056-20250708.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?01066C7352B1000000000000000000A000000002000000%5E01781114070800%5E00000000000"
+  },
+  {
+    "historical_law": "H0150049",
+    "historical_revision": "20220119",
+    "legislative_id": "04692",
+    "legislative_title": "公立學校教職員退休資遣撫卹條例",
+    "reading_revision": "20211228",
+    "snapshot": "H0150049-20211228.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?0107401C56D4000000000000000000A000000002000000%5E04692110122800%5E00000000000"
+  },
+  {
+    "historical_law": "H0150049",
+    "historical_revision": "20230111",
+    "legislative_id": "04692",
+    "legislative_title": "公立學校教職員退休資遣撫卹條例",
+    "reading_revision": "20221216",
+    "snapshot": "H0150049-20221216.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?0107401C56D4000000000000000000A000000002000000%5E04692111121600%5E00000000000"
+  },
+  {
+    "historical_law": "I0020006",
+    "historical_revision": "20200115",
+    "legislative_id": "01806",
+    "legislative_title": "律師法",
+    "reading_revision": "20191213",
+    "snapshot": "I0020006-20191213.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?010846FD5124000000000000000000A000000002000000%5E01806108121300%5E00000000000"
+  },
+  {
+    "historical_law": "I0040003",
+    "historical_revision": "20060614",
+    "legislative_id": "01810",
+    "legislative_title": "行刑累進處遇條例",
+    "reading_revision": "20060519",
+    "snapshot": "I0040003-20060519.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?010A2B1FB54A000000000000000000A000000002000000%5E01810095051900%5E00000000000"
+  },
+  {
+    "historical_law": "I0040013",
+    "historical_revision": "20230816",
+    "legislative_id": "01816",
+    "legislative_title": "外役監條例",
+    "reading_revision": "20230731",
+    "snapshot": "I0040013-20230731.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?010B62214915000000000000000000A000000002000000%5E01816112073100%5E00000000000"
+  },
+  {
+    "historical_law": "I0050021",
+    "historical_revision": "20230531-20230516",
+    "legislative_id": "01829",
+    "legislative_title": "個人資料保護法",
+    "reading_revision": "20230516",
+    "snapshot": "I0050021-20230516.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?010967E38933000000000000000000A000000002000000%5E01829112051600%5E00000000000"
+  },
+  {
+    "historical_law": "J0040046",
+    "historical_revision": "20211230",
+    "legislative_id": "02814",
+    "legislative_title": "生技醫藥產業發展條例",
+    "reading_revision": "20211221",
+    "snapshot": "J0040046-20211221.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?010C5CB43F7E000000000000000000A000000002000000%5E02814110122100%5E00000000000"
+  },
+  {
+    "historical_law": "J0040051",
+    "historical_revision": "20260930",
+    "legislative_id": "08128",
+    "legislative_title": "產業創新條例",
+    "reading_revision": "20260827",
+    "snapshot": "J0040051-20260827.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?00BE6754E36F000000000000000000A000000002000000%5E08128115082700%5E00000000000"
+  },
+  {
+    "historical_law": "J0070007",
+    "historical_revision": "20170118",
+    "legislative_id": "01924",
+    "legislative_title": "專利法",
+    "reading_revision": "20161230",
+    "snapshot": "J0070007-20161230.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?010E2857051B000000000000000000A000000002000000%5E01924105123000%5E00000000000"
+  },
+  {
+    "historical_law": "J0130032",
+    "historical_revision": "20230621",
+    "legislative_id": "08101",
+    "legislative_title": "再生能源發展條例",
+    "reading_revision": "20230529",
+    "snapshot": "J0130032-20230529.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?010D167F5DD2000000000000000000A000000002000000%5E08101112052900%5E00000000000"
+  },
+  {
+    "historical_law": "J0140001",
+    "historical_revision": "20240807",
+    "legislative_id": "01949",
+    "legislative_title": "中小企業發展條例",
+    "reading_revision": "20240712",
+    "snapshot": "J0140001-20240712.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?010F1ED84370000000000000000000A000000002000000%5E01949113071200%5E00000000000"
+  },
+  {
+    "historical_law": "J0150002",
+    "historical_revision": "20150204",
+    "legislative_id": "01945",
+    "legislative_title": "公平交易法",
+    "reading_revision": "20150122",
+    "snapshot": "J0150002-20150122.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?01107CF190B0000000000000000000A000000002000000%5E01945104012200%5E00000000000"
+  },
+  {
+    "historical_law": "J0170001",
+    "historical_revision": "20150617",
+    "legislative_id": "01180",
+    "legislative_title": "消費者保護法",
+    "reading_revision": "20150602",
+    "snapshot": "J0170001-20150602.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?0111703AB645000000000000000000A000000002000000%5E01180104060200%5E00000000000"
+  },
+  {
+    "historical_law": "K0040001",
+    "historical_revision": "20220615",
+    "legislative_id": "02016",
+    "legislative_title": "公路法",
+    "reading_revision": "20220524",
+    "snapshot": "K0040001-20220524.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?01123C5B40E6000000000000000000A000000002000000%5E02016111052400%5E00000000000"
+  },
+  {
+    "historical_law": "K0040001",
+    "historical_revision": "20231206",
+    "legislative_id": "02016",
+    "legislative_title": "公路法",
+    "reading_revision": "20231121",
+    "snapshot": "K0040001-20231121.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?01123C5B40E6000000000000000000A000000002000000%5E02016112112100%5E00000000000"
+  },
+  {
+    "historical_law": "K0050001",
+    "historical_revision": "20110427",
+    "legislative_id": "02019",
+    "legislative_title": "郵政法",
+    "reading_revision": "20110408",
+    "snapshot": "K0050001-20110408.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?01135A64267F000000000000000000A000000002000000%5E02019100040800%5E00000000000"
+  },
+  {
+    "historical_law": "K0060111",
+    "historical_revision": "20260805",
+    "legislative_id": "07118",
+    "legislative_title": "電信管理法",
+    "reading_revision": "20260721",
+    "snapshot": "K0060111-20260721.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?011420214820000000000000000000A000000002000000%5E07118115072100%5E00000000000"
+  },
+  {
+    "historical_law": "K0090001",
+    "historical_revision": "20180425",
+    "legislative_id": "02031",
+    "legislative_title": "民用航空法",
+    "reading_revision": "20180403",
+    "snapshot": "K0090001-20180403.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?01174D668C42000000000000000000A000000002000000%5E02031107040300%5E00000000000"
+  },
+  {
+    "historical_law": "K0090067",
+    "historical_revision": "20190116",
+    "legislative_id": "01070",
+    "legislative_title": "國際機場園區發展條例",
+    "reading_revision": "20181228",
+    "snapshot": "K0090067-20181228.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?011676C5BEF6000000000000000000A000000002000000%5E01070107122800%5E00000000000"
+  },
+  {
+    "historical_law": "L0030001",
+    "historical_revision": "20260304",
+    "legislative_id": "02510",
+    "legislative_title": "藥事法",
+    "reading_revision": "20260130",
+    "snapshot": "L0030001-20260130.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?0115677E5574000000000000000000A000000002000000%5E02510115013000%5E00000000000"
+  },
+  {
+    "historical_law": "L0030023",
+    "historical_revision": "20260304",
+    "legislative_id": "02564",
+    "legislative_title": "藥害救濟法",
+    "reading_revision": "20260130",
+    "snapshot": "L0030023-20260130.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?01180F529E30000000000000000000A000000002000000%5E02564115013000%5E00000000000"
+  },
+  {
+    "historical_law": "L0030066",
+    "historical_revision": "20110126",
+    "legislative_id": "02509",
+    "legislative_title": "藥師法",
+    "reading_revision": "20110110",
+    "snapshot": "L0030066-20110110.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?011A2A945E54000000000000000000A000000002000000%5E02509100011000%5E00000000000"
+  },
+  {
+    "historical_law": "M0090015",
+    "historical_revision": "20031217",
+    "legislative_id": "01233",
+    "legislative_title": "老年農民福利津貼暫行條例",
+    "reading_revision": "20031204",
+    "snapshot": "M0090015-20031204.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?0119486F4534000000000000000000A000000002000000%5E01233092120400%5E00000000000"
+  },
+  {
+    "historical_law": "M0090015",
+    "historical_revision": "20051228",
+    "legislative_id": "01233",
+    "legislative_title": "老年農民福利津貼暫行條例",
+    "reading_revision": "20051213",
+    "snapshot": "M0090015-20051213.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?0119486F4534000000000000000000A000000002000000%5E01233094121300%5E00000000000"
+  },
+  {
+    "historical_law": "M0140001",
+    "historical_revision": "20180620",
+    "legislative_id": "03130",
+    "legislative_title": "植物防疫檢疫法",
+    "reading_revision": "20180529",
+    "snapshot": "M0140001-20180529.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?011C5CB13A82000000000000000000A000000002000000%5E03130107052900%5E00000000000"
+  },
+  {
+    "historical_law": "N0030001",
+    "historical_revision": "20161221-20161206",
+    "legislative_id": "01139",
+    "legislative_title": "勞動基準法",
+    "reading_revision": "20161206",
+    "snapshot": "N0030001-20161206.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?011B1277C609000000000000000000A000000002000000%5E01139105120600%5E00000000000"
+  },
+  {
+    "historical_law": "N0050001",
+    "historical_revision": "20110427",
+    "legislative_id": "01148",
+    "legislative_title": "勞工保險條例",
+    "reading_revision": "20110408",
+    "snapshot": "N0050001-20110408.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?011D6CB28916000000000000000000A000000002000000%5E01148100040800%5E00000000000"
+  },
+  {
+    "historical_law": "N0050021",
+    "historical_revision": "20090513",
+    "legislative_id": "03631",
+    "legislative_title": "就業保險法",
+    "reading_revision": "20090421",
+    "snapshot": "N0050021-20090421.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?011F68FF3884000000000000000000A000000002000000%5E03631098042100%5E00000000000"
+  },
+  {
+    "historical_law": "N0080001",
+    "historical_revision": "20111109",
+    "legislative_id": "03614",
+    "legislative_title": "職業訓練法",
+    "reading_revision": "20111025",
+    "snapshot": "N0080001-20111025.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?011E57889661000000000000000000A000000002000000%5E03614100102500%5E00000000000"
+  },
+  {
+    "historical_law": "O0020001",
+    "historical_revision": "20180801",
+    "legislative_id": "02519",
+    "legislative_title": "空氣污染防制法",
+    "reading_revision": "20180625",
+    "snapshot": "O0020001-20180625.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?01206D366BBF000000000000000000A000000002000000%5E02519107062500%5E00000000000"
+  },
+  {
+    "historical_law": "O0050001",
+    "historical_revision": "20260715",
+    "legislative_id": "02518",
+    "legislative_title": "廢棄物清理法",
+    "reading_revision": "20260616",
+    "snapshot": "O0050001-20260616.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?0121758F183A000000000000000000A000000002000000%5E02518115061600%5E00000000000"
+  },
+  {
+    "historical_law": "P0000008",
+    "historical_revision": "20240731",
+    "legislative_id": "01063",
+    "legislative_title": "國家通訊傳播委員會組織法",
+    "reading_revision": "20240716",
+    "snapshot": "P0000008-20240716.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?012237E6F822000000000000000000A000000002000000%5E01063113071600%5E00000000000"
+  },
+  {
+    "historical_law": "P0000008",
+    "historical_revision": "20241127",
+    "legislative_id": "01063",
+    "legislative_title": "國家通訊傳播委員會組織法",
+    "reading_revision": "20241115",
+    "snapshot": "P0000008-20241115.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?012237E6F822000000000000000000A000000002000000%5E01063113111500%5E00000000000"
+  },
+  {
+    "historical_law": "S0020001",
+    "historical_revision": "20100728",
+    "legislative_id": "04617",
+    "legislative_title": "公務人員任用法",
+    "reading_revision": "20100713",
+    "snapshot": "S0020001-20100713.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?01241E673E3C000000000000000000A000000002000000%5E04617099071300%5E00000000000"
+  },
+  {
+    "historical_law": "S0020038",
+    "historical_revision": "20220622",
+    "legislative_id": "04654",
+    "legislative_title": "公務員服務法",
+    "reading_revision": "20220530",
+    "snapshot": "S0020038-20220530.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?01232276DF77000000000000000000A000000002000000%5E04654111053000%5E00000000000"
+  },
+  {
+    "historical_law": "S0080006",
+    "historical_revision": "20220119",
+    "legislative_id": "04667",
+    "legislative_title": "公務人員退休撫卹基金管理條例",
+    "reading_revision": "20211228",
+    "snapshot": "S0080006-20211228.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?012506645E5C000000000000000000A000000002000000%5E04667110122800%5E00000000000"
+  },
+  {
+    "historical_law": "S0080016",
+    "historical_revision": "20220119",
+    "legislative_id": "04685",
+    "legislative_title": "政務人員退職撫卹條例",
+    "reading_revision": "20211228",
+    "snapshot": "S0080016-20211228.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?012673FC6D1E000000000000000000A000000002000000%5E04685110122800%5E00000000000"
+  },
+  {
+    "historical_law": "S0080034",
+    "historical_revision": "20220119",
+    "legislative_id": "04687",
+    "legislative_title": "公務人員退休資遣撫卹法",
+    "reading_revision": "20211228",
+    "snapshot": "S0080034-20211228.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?012731628FD0000000000000000000A000000002000000%5E04687110122800%5E00000000000"
+  },
+  {
+    "historical_law": "S0080034",
+    "historical_revision": "20230111",
+    "legislative_id": "04687",
+    "legislative_title": "公務人員退休資遣撫卹法",
+    "reading_revision": "20221216",
+    "snapshot": "S0080034-20221216.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?012731628FD0000000000000000000A000000002000000%5E04687111121600%5E00000000000"
+  },
+  {
+    "historical_law": "S0120001",
+    "historical_revision": "20220622",
+    "legislative_id": "04664",
+    "legislative_title": "公務人員保障法",
+    "reading_revision": "20220530",
+    "snapshot": "S0120001-20220530.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?012803D2BB7A000000000000000000A000000002000000%5E04664111053000%5E00000000000"
+  },
+  {
+    "historical_law": "S0120001",
+    "historical_revision": "20250709",
+    "legislative_id": "04664",
+    "legislative_title": "公務人員保障法",
+    "reading_revision": "20250624",
+    "snapshot": "S0120001-20250624.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?012803D2BB7A000000000000000000A000000002000000%5E04664114062400%5E00000000000"
   }
 ]
