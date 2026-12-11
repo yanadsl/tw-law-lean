@@ -42,6 +42,9 @@ QUALIFIED_ITEM_LIST = re.compile(
 PROVISION_EXCEPTION_HEAD = re.compile(r"\s*規定。\s*但\s*$")
 PROVISION_EXCEPTION_TAIL = re.compile(r"[^。；！？]{1,160}不予準用")
 ITEMS_ANCHOR = re.compile(rf"^\s*(?P<paragraph>前項|第\s*{N}\s*項)(?:各款|所列)")
+PREVIOUS_ITEM_INTRO = re.compile(r"(?:如左|如下|下列|左列)")
+TASK_ASSIGNMENT_END = re.compile(r"(?:承辦|兼辦)\s*$")
+ITEM_ENUMERATION_CONTINUATION = re.compile(r"\s*(?:(?:及|與|或|暨|、)\s*)*$")
 ANCHORED_ITEM_LINK = re.compile(r"(?:其中|[，、；]|[及與或])\s*$")
 RELATED_ITEM_LINK = re.compile(
     r"\s*(?:有關[^。；！？]{1,75}(?:及|與|或)|應與|申請[^。；！？]{1,32}時，已發生"
@@ -60,6 +63,7 @@ ROC_DATE = rf"(?:中華民國|民國)?\s*(?P<year>{N})\s*年\s*(?P<month>{N})\s*
 AMENDMENT_DAY = ROC_DATE + r"\s*(?:修正|增訂|制定)(?P<published>公布|發布)?之\s*"
 DATED_AMENDMENT = re.compile(AMENDMENT_DAY + r"$")
 DATED_NAMED_AMENDMENT = re.compile(AMENDMENT_DAY + r"(?P<title>[^、。；，！？]{1,60}?)\s*$")
+FIXED_POST_AMENDMENT_REFERENCE = re.compile(r"中華民國七十四年民法親屬編修正後之\s*$")
 BEFORE_PROMULGATION = re.compile(ROC_DATE + r"\s*修正公布前之\s*(?P<title>[^、。；，！？]{1,60})\s*$")
 COMPACT = re.compile(
     rf"(?P<lead>前項|本項)?第\s*(?P<numbers>{N}(?:[、與及或]\s*(?:第\s*)?{N})+)"
@@ -75,6 +79,34 @@ OPERATIVE_TRANSITION = re.compile(
     r"|本(?:法|條例)公布施行前[，,]\s*非因\s*$"
 )
 RECURRING_PUBLICATION = re.compile(rf"每月\s*{N}\s*日(?:以)?前[，,]?\s*公布前一月(?:本法|本條例)?\s*$")
+# Reviewed citations in transitional clauses that apply the operative provision.
+VERIFIED_TRANSITION_REFERENCES = frozenset({
+    ("D0020034", "20020717", "30", 1, 50, "第二十六條"),
+    ("D0020034", "20020717", "30", 1, 56, "第二十七條"),
+    ("D0020063", "20071212", "50", 2, 37, "前項"),
+    ("D0050043", "20240726", "5", 2, 52, "前項"),
+    ("D0060083", "20261116", "7", 2, 55, "前項"),
+    ("G0380210", "20230425", "4", 5, 49, "前項"),
+    ("G0380210", "20230425", "5-2", 2, 61, "前項"),
+    ("G0390005", "20260930", "16", 2, 52, "前項"),
+    ("G0390005", "20260930", "16", 4, 82, "前項"),
+    ("G0390005", "20260930", "17", 2, 53, "前項"),
+    ("G0390068", "20260930", "16", 2, 52, "前項"),
+    ("G0390068", "20260930", "16", 4, 83, "前項"),
+    ("G0390068", "20260930", "17", 2, 53, "前項"),
+    ("G0390068", "20260930", "36", 3, 55, "第一項第一款"),
+    ("G0390068", "20260930", "36", 3, 62, "第三款"),
+    ("G0400010", "20151231", "11", 2, 54, "前項"),
+    ("G0400010", "20151231", "16", 3, 54, "前項"),
+    ("G0400013", "20240202", "4", 2, 51, "前項第一款"),
+    ("H0060069", "20190227", "12", 1, 69, "第六條"),
+    ("H0060069", "20190227", "12", 1, 73, "第七條"),
+    ("H0060069", "20190227", "12", 1, 77, "第九條"),
+    ("H0170101", "20150701", "5", 3, 18, "前項"),
+    ("M0140049", "20221202", "13", 4, 55, "前項"),
+    ("O0100008", "20240412", "3", 2, 58, "前項"),
+    ("S0030020", "20221221", "5", 2, 25, "前項"),
+})
 UNKNOWN_LAW = re.compile(
     r"(?:^|依據|依照|依|按|準用|適用|違反|所定|規定|及|與|並|、|，|。|；|[「『（(])"
     r"(?P<name>[\u3400-\u9fff]{2,30}?(?:施行細則|施行法|條例|辦法|規則|準則|通則|規程|法律|法))"
@@ -588,6 +620,11 @@ class Checker:
         subject = TRANSITION_SUBJECT.search(prefix) if current_relative else None
         return not subject or HISTORICAL.search(subject["result"]) is not None
 
+    def _verified_transition(self, source: Target, offset: int, citation: str) -> bool:
+        revision = self.corpus[source.law].revision
+        key = (source.law, revision, source.article, source.paragraph, offset, citation)
+        return source.item is None and key in VERIFIED_TRANSITION_REFERENCES
+
     def _dated_scope(self, prefix: str, source: Target) -> tuple[str | None, str, int] | None:
         if "年" not in prefix:
             return None
@@ -618,6 +655,17 @@ class Checker:
             return key, "", position if position is not None else date.start()
         return None, f"dated_version_not_loaded:{date_key}", date.start()
 
+    def _fixed_post_amendment_scope(self, prefix: str, source: Target) -> str | None:
+        """Resolve this year-only citation only when its exact source is manifest-pinned."""
+        if not FIXED_POST_AMENDMENT_REFERENCE.search(prefix) or not self.source_editions:
+            return None
+        source_revision = self.corpus[source.law].revision
+        editions = {
+            edition for (location, revision, _target_law), edition in self.source_editions.items()
+            if location == source and revision == source_revision
+        }
+        return next(iter(editions)) if len(editions) == 1 else None
+
     def scan_text(self, text: str, source: Target, list_law: str | None = None,
                   item_parent: Target | None = None, *, source_cell: int | None = None) -> list[Reference]:
         if source.law not in self.aliases:
@@ -625,6 +673,10 @@ class Checker:
         references = []
         last = None
         item_scope = None
+        task_item_scope = None
+        task_assignment_active = False
+        previous_list_context = text.startswith("前項通知") and "各款" in text
+        last_is_explicit_previous_para = False
         if source.item is None and source.paragraph and (anchor := ITEMS_ANCHOR.match(text)):
             paragraph = self.corpus[source.law].articles[source.article][source.paragraph - 1]
             if not paragraph.items:
@@ -633,6 +685,15 @@ class Checker:
                 if (targets and target_status(targets[0], self.corpus)[0] == "exists"
                         and self.corpus[source.law].articles[source.article][targets[0].paragraph - 1].items):
                     item_scope = targets[0]
+        paragraphs = self.corpus[source.law].articles.get(source.article, ())
+        if source.item is None and source.paragraph and 1 < source.paragraph <= len(paragraphs):
+            previous, current = paragraphs[source.paragraph - 2], paragraphs[source.paragraph - 1]
+            item_numbers = sorted(previous.items)
+            complete_classification = (bool(item_numbers)
+                                       and item_numbers == list(range(1, item_numbers[-1] + 1))
+                                       and bool(PREVIOUS_ITEM_INTRO.search(previous.text)))
+            if complete_classification and not current.items:
+                task_item_scope = Target(source.law, source.article, source.paragraph - 1)
         pending_reason = ""
         previous_end = 0
         cursor = 0
@@ -711,6 +772,19 @@ class Checker:
                                 and compact["unit"] in {"項", "款"}
                                 and last is not None and not prefix.strip())
             linked = subdivision or attached_compact or exception or LIST_LINK.fullmatch(prefix) is not None
+            # Item 15 of the 2007 sentence-reduction law is one Penal Code offense list.
+            # Keep the explicit Penal Code scope across its Article 176 object phrase
+            # ("故意炸燬第173條之物") and the remaining coordinated citations.
+            crime_list_continuation = (
+                source.law == "C0010026" and source.article == "3"
+                and source.paragraph == 1 and source.item == 15
+                and last is not None and last.law == "C0000001"
+                and self.source_editions.get(
+                    (source, self.corpus[source.law].revision, "C0000001")
+                ) == last.snapshot_key
+                and target_status(last, self.corpus)[0] == "exists"
+            )
+            linked = linked or crime_list_continuation
             if not linked and ((last and last.snapshot_key != source.law) or pending_reason):
                 linked = SCOPED_LIST_LINK.search(prefix) is not None
                 if last is not None and last.snapshot_key != source.law:
@@ -736,10 +810,13 @@ class Checker:
             elif dated := self._dated_scope(prefix, source):
                 scoped, reason, name_position = dated
                 exact_version = bool(scoped)
+            elif fixed_edition := self._fixed_post_amendment_scope(prefix, source):
+                scoped, exact_version = fixed_edition, True
+                name_position = FIXED_POST_AMENDMENT_REFERENCE.search(prefix).start()
             elif self._historical_scope(
                 prefix, not compact and not scoped and not match["a"]
                 and bool(LOCAL_PARA.search(match["bare_pr"] or match["ar"] or ""))
-            ):
+            ) and not self._verified_transition(source, start, match.group().strip()):
                 reason = "version_dependent"
             numeric_attachment_range_end = bool(
                 re.fullmatch(rf"至\s*{N}\s*、", prefix.strip())
@@ -751,6 +828,22 @@ class Checker:
             elif linked and not reason and not scoped:
                 if compact or not LOCAL_PARA.search(match["bare_pr"] or match["only_ir"] or ""):
                     reason = pending_reason
+            task_parent_is_last = bool(
+                task_item_scope and last
+                and last.snapshot_key == task_item_scope.snapshot_key
+                and last.article == task_item_scope.article
+                and last.paragraph == task_item_scope.paragraph
+            )
+            task_assignment_direct = bool(
+                task_item_scope and not compact and match["only_i"] and not scoped
+                and TASK_ASSIGNMENT_END.search(prefix)
+                and (last is None or task_parent_is_last)
+            )
+            if task_assignment_direct:
+                task_assignment_active = True
+            elif not (task_assignment_active and task_parent_is_last
+                      and ITEM_ENUMERATION_CONTINUATION.fullmatch(prefix)):
+                task_assignment_active = False
             if scoped and not exact_version and self.source_editions:
                 key = (source, self.corpus[source.law].revision, scoped)
                 if assigned := self.source_editions.get(key):
@@ -762,6 +855,24 @@ class Checker:
             else:
                 anchor = last
                 inherit = linked and not scoped
+                previous_item_number = number(match["only_i"]) if not compact and match["only_i"] else None
+                previous_item_exists = bool(
+                    task_item_scope and previous_item_number in
+                    self.corpus[task_item_scope.snapshot_key].articles[task_item_scope.article][
+                        task_item_scope.paragraph - 1].items
+                )
+                task_assignment_link = bool(
+                    task_assignment_active and task_item_scope and not compact and match["only_i"]
+                    and previous_item_exists and not scoped
+                    and (last is None or task_parent_is_last)
+                )
+                explicit_previous_item_link = bool(
+                    previous_list_context and last_is_explicit_previous_para
+                    and task_parent_is_last and task_item_scope and not compact and match["only_i"]
+                    and previous_item_exists and not scoped
+                )
+                if task_assignment_link or explicit_previous_item_link:
+                    anchor, inherit = task_item_scope, True
                 if (item_scope and not scoped and match["only_i"] and ANCHORED_ITEM_LINK.search(prefix)
                         and (not inherit or last is None or last == item_scope)):
                     anchor, inherit = item_scope, True
@@ -839,6 +950,12 @@ class Checker:
                                                                "unbound_alias:", "former_law_title:",
                                                                "historical_range_varies", "attachment_reference",
                                                                "notice_reference")) else ""
+            last_is_explicit_previous_para = bool(
+                not compact and match["bare_pr"] == "前項" and targets
+                and targets[-1].snapshot_key == source.law
+                and targets[-1].article == source.article
+                and targets[-1].paragraph == source.paragraph - 1
+            )
             previous_end = cursor = end
         return references
 

@@ -6278,5 +6278,136 @@
         ]
       }
     ]
+  },
+  {
+    "historical_law": "B0000001",
+    "historical_revision": "19850603",
+    "snapshot": "B0000001-19850603.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=B0000001&lnndate=19850603&lser=001",
+    "reading_revision": "19850524",
+    "reading_evidence": [
+      {
+        "legislative_id": "04513",
+        "legislative_title": "民法第四編親屬",
+        "snapshot": "B0000001-19850524-04513.html",
+        "url": "https://lis.ly.gov.tw/lglawc/lawsingle?001837D17643000000000000000000A000000002000000%5E04513074052400%5E00000000000",
+        "articles": [
+          "1017"
+        ]
+      }
+    ],
+    "fixed_sources": [
+      {
+        "law": "B0000005",
+        "revision": "20210113",
+        "article": "6-1",
+        "paragraph": 1
+      }
+    ]
+  },
+  {
+    "historical_law": "B0000001",
+    "historical_revision": "20070523",
+    "snapshot": "B0000001-20070523.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=B0000001&lnndate=20070523&lser=001",
+    "reading_revision": "20070504",
+    "reading_evidence": [
+      {
+        "legislative_id": "04513",
+        "legislative_title": "民法第四編親屬",
+        "snapshot": "B0000001-20070504-04513.html",
+        "url": "https://lis.ly.gov.tw/lglawc/lawsingle?004F15FFB707000000000000000000A000000002000000%5E04513096050400%5E00000000000",
+        "articles": [
+          "982"
+        ]
+      }
+    ]
+  },
+  {
+    "historical_law": "B0000001",
+    "historical_revision": "20080523",
+    "snapshot": "B0000001-20080523.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=B0000001&lnndate=20080523&lser=001",
+    "reading_revision": "20080502",
+    "reading_evidence": [
+      {
+        "legislative_id": "04507",
+        "legislative_title": "民法第一編總則",
+        "snapshot": "B0000001-20080502-04507.html",
+        "url": "https://lis.ly.gov.tw/lglawc/lawsingle?004E5350E0CD000000000000000000A000000002000000%5E04507097050200%5E00000000000",
+        "articles": [
+          "14",
+          "15",
+          "15-1",
+          "15-2"
+        ]
+      }
+    ]
+  },
+  {
+    "historical_law": "B0000001",
+    "historical_revision": "20091230",
+    "snapshot": "B0000001-20091230.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=B0000001&lnndate=20091230&lser=001",
+    "reading_revision": "20091215",
+    "reading_evidence": [
+      {
+        "legislative_id": "04513",
+        "legislative_title": "民法第四編親屬",
+        "snapshot": "B0000001-20091215-04513.html",
+        "url": "https://lis.ly.gov.tw/lglawc/lawsingle?004F15FFB707000000000000000000A000000002000000%5E04513098121500%5E00000000000",
+        "articles": [
+          "1131",
+          "1133"
+        ]
+      }
+    ]
+  },
+  {
+    "historical_law": "C0000001",
+    "historical_revision": "20030625",
+    "snapshot": "C0000001-20030625.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=C0000001&lnndate=20030625&lser=001",
+    "source_law": "C0010026",
+    "source_revision": "20070704",
+    "source_article": "3",
+    "source_paragraph": 1,
+    "targets": {
+      "第三百二十二條": [
+        "322",
+        null
+      ],
+      "第三百二十七條": [
+        "327",
+        null
+      ],
+      "第三百三十一條": [
+        "331",
+        null
+      ],
+      "第三百四十條": [
+        "340",
+        null
+      ],
+      "第三百四十五條": [
+        "345",
+        null
+      ]
+    }
+  },
+  {
+    "historical_law": "C0000001",
+    "historical_revision": "20070124",
+    "snapshot": "C0000001-20070124.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=C0000001&lnndate=20070124&lser=001",
+    "fixed_sources": [
+      {
+        "law": "C0010026",
+        "revision": "20070704",
+        "article": "3",
+        "paragraph": 1,
+        "item": 15
+      }
+    ]
   }
 ]

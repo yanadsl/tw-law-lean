@@ -110,6 +110,28 @@ class ReferenceTests(unittest.TestCase):
         local = self.checker.scan_text("本款規定。", Target(self.local.code, "1-1", 1, 3))
         self.assertEqual(local[0].target, Target(self.local.code, "1-1", 1, 3))
 
+    def test_pinned_penal_code_list_keeps_scope_inside_offense_description(self):
+        source = law("C0010026", "中華民國九十六年罪犯減刑條例", {})
+        source.revision = "20070704"
+        article_text = [Paragraph("條文。", {})]
+        penal = law("C0000001", "中華民國刑法", {
+            article: article_text for article in ("173", "176", "185-1")
+        })
+        edition = "C0000001@20070124"
+        location = Target(source.code, "3", 1, 15)
+        checker = Checker(
+            {source.code: source, penal.code: penal},
+            historical_snapshots={edition: penal},
+            source_editions={(location, source.revision, penal.code): edition},
+        )
+        refs = checker.scan_text(
+            "刑法第一百七十六條故意炸燬第一百七十三條之物、第一百八十五條之一。", location
+        )
+        self.assertEqual([ref.target for ref in refs], [
+            Target(penal.code, article, version="20070124") for article in ("176", "173", "185-1")
+        ])
+        self.assertTrue(all(ref.status == "exists" for ref in refs))
+
     def test_branched_and_relative_ranges(self):
         refs = self.scan("第一條至第二條、前條第三款；前項。")
         self.assertEqual([ref.target.article for ref in refs], ["1", "1-1", "2", "1-1", "2"])

@@ -1,4 +1,3 @@
-import csv
 import json
 import shutil
 import tempfile
@@ -6,10 +5,9 @@ import unittest
 from collections import Counter
 from pathlib import Path
 
-from tw_law_lean.bulk import read_corpus
 from tw_law_lean.history import History
-from tw_law_lean.references import Checker, Target
-from tw_law_lean.source import number
+from tw_law_lean.references import Checker
+from tw_law_lean.source import Law, Paragraph, number
 
 ROOT = Path(__file__).resolve().parents[1]
 HISTORICAL = ROOT / "examples" / "historical"
@@ -34,10 +32,6 @@ class CivilReadingDateTest(unittest.TestCase):
         cls.manifest = cls.staging / "links.json"
         cls.manifest.write_text(json.dumps([cls.entry], ensure_ascii=False), encoding="utf-8")
         cls.history = History(cls.manifest)
-        cls.corpus = read_corpus(ROOT / "data" / "ChLaw.zip")
-        aliases = json.loads((ROOT / "examples" / "aliases.json").read_text(encoding="utf-8"))
-        cls.checker = Checker(cls.corpus, aliases, historical_snapshots=cls.history.snapshots,
-                              reading_dates=cls.history.reading_dates)
 
     @classmethod
     def tearDownClass(cls):
@@ -51,20 +45,33 @@ class CivilReadingDateTest(unittest.TestCase):
         self.assertEqual(edition.amendment_deletions, frozenset({"981", "990"}))
 
     def test_all_sixteen_review_citations_resolve_against_the_full_edition(self):
-        with (ROOT / "results" / "review.csv").open(encoding="utf-8-sig", newline="") as file:
-            rows = [row for row in csv.DictReader(file)
-                    if row["原因"] == "dated_version_not_loaded:B0000001@20201225"]
-        self.assertEqual(len(rows), 16)
+        general = Law("B0000002", "民法總則施行法", MOJ_REVISION, "", {
+            "3-1": [Paragraph(
+                "中華民國一百零九年十二月二十五日修正之民法第十二條及第十三條，自一百十二年一月一日施行。", {}
+            )],
+        }, set(), "test")
+        family = Law("B0000005", "民法親屬編施行法", MOJ_REVISION, "", {
+            "4-2": [
+                Paragraph("中華民國一百零九年十二月二十五日修正之民法第九百七十三條、第九百八十條、"
+                          "第九百八十一條、第九百九十條、第一千零四十九條、第一千零七十七條、第一千零九十一條、"
+                          "第一千一百二十七條及第一千一百二十八條，自一百十二年一月一日施行。", {}),
+                Paragraph("中華民國一百零九年十二月二十五日修正之民法第九百九十條、第一千零七十七條、"
+                          "第一千零九十一條、第一千一百二十七條及第一千一百二十八條施行前結婚，"
+                          "修正施行後未滿十八歲者，於滿十八歲前仍適用修正施行前之規定。", {}),
+            ],
+        }, set(), "test")
+        civil = Law("B0000001", "民法", MOJ_REVISION, "", {}, set(), "test")
+        corpus = {law.code: law for law in (civil, general, family)}
+        checker = Checker(corpus, historical_snapshots=self.history.snapshots,
+                          reading_dates=self.history.reading_dates)
         statuses = Counter()
         targets = Counter()
-        for row in rows:
-            source = Target("B0000002", row["來源條"], int(row["來源項"]))
-            found = [reference for reference in self.checker.scan_text(row["上下文"], source)
-                     if reference.text == row["引用片段"]]
-            self.assertEqual(len(found), 1, row["引用片段"])
-            reference = self.history.apply(self.corpus["B0000002"], found[0], self.corpus)
-            statuses[(reference.status, reference.reason)] += 1
-            targets[reference.target.article] += 1
+        for source in (general, family):
+            for ref in checker.scan(source):
+                reference = self.history.apply(source, ref, corpus)
+                statuses[(reference.status, reference.reason)] += 1
+                self.assertIsNotNone(reference.target, reference.text)
+                targets[reference.target.article] += 1
         self.assertEqual(statuses, Counter({
             ("exists", "historical_verified"): 13,
             ("exists", "historical_deletion_verified"): 3,
