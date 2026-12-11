@@ -197,5 +197,219 @@
         ]
       }
     }
+  },
+  {
+    "law": "K0070059",
+    "snapshot": "K0070059.html",
+    "articles": [
+      "16"
+    ]
+  },
+  {
+    "law": "B0010051",
+    "snapshot": "B0010051.html",
+    "articles": [
+      "10"
+    ]
+  },
+  {
+    "law": "J0020060",
+    "snapshot": "J0020060.html",
+    "articles": [
+      "19"
+    ]
+  },
+  {
+    "law": "K0040001",
+    "snapshot": "K0040001.html",
+    "articles": [
+      "30-1"
+    ]
+  },
+  {
+    "law": "L0070008",
+    "snapshot": "L0070008.html",
+    "articles": [
+      "7",
+      "11"
+    ]
+  },
+  {
+    "law": "O0050049",
+    "snapshot": "O0050049.html",
+    "articles": [
+      "21"
+    ]
+  },
+  {
+    "law": "F0030003",
+    "snapshot": "F0030003.html",
+    "articles": [
+      "28"
+    ]
+  },
+  {
+    "law": "F0050001",
+    "snapshot": "F0050001.html",
+    "articles": [
+      "15"
+    ]
+  },
+  {
+    "law": "J0160002",
+    "snapshot": "J0160002.html",
+    "articles": [
+      "14",
+      "36"
+    ]
+  },
+  {
+    "law": "J0160008",
+    "snapshot": "J0160008.html",
+    "articles": [
+      "20",
+      "22"
+    ]
+  },
+  {
+    "law": "K0040002",
+    "snapshot": "K0040002.html",
+    "articles": [
+      "10"
+    ]
+  },
+  {
+    "law": "L0070009",
+    "snapshot": "L0070009.html",
+    "articles": [
+      "11"
+    ]
+  },
+  {
+    "law": "M0130012",
+    "snapshot": "M0130012.html",
+    "articles": [
+      "2",
+      "7"
+    ]
+  },
+  {
+    "law": "O0030019",
+    "snapshot": "O0030019.html",
+    "articles": [
+      "3"
+    ]
+  },
+  {
+    "law": "S0020009",
+    "snapshot": "S0020009.html",
+    "articles": [
+      "5"
+    ]
+  },
+  {
+    "law": "A0000010",
+    "snapshot": "A0000010.html",
+    "articles": [
+      "9"
+    ]
+  },
+  {
+    "law": "D0060010",
+    "snapshot": "D0060010.html",
+    "articles": [
+      "27"
+    ]
+  },
+  {
+    "law": "D0060013",
+    "snapshot": "D0060013.html",
+    "articles": [
+      "6-1"
+    ]
+  },
+  {
+    "law": "G0370013",
+    "snapshot": "G0370013.html",
+    "articles": [
+      "3"
+    ]
+  },
+  {
+    "law": "J0120032",
+    "snapshot": "J0120032.html",
+    "articles": [
+      "16"
+    ]
+  },
+  {
+    "law": "J0120057",
+    "snapshot": "J0120057.html",
+    "articles": [
+      "13"
+    ]
+  },
+  {
+    "law": "K0040016",
+    "snapshot": "K0040016.html",
+    "articles": [
+      "10"
+    ]
+  },
+  {
+    "law": "K0070012",
+    "snapshot": "K0070012.html",
+    "articles": [
+      "51"
+    ]
+  },
+  {
+    "law": "K0100001",
+    "snapshot": "K0100001.html",
+    "articles": [
+      "7"
+    ]
+  },
+  {
+    "law": "K0110007",
+    "snapshot": "K0110007.html",
+    "articles": [
+      "14"
+    ]
+  },
+  {
+    "law": "K0110021",
+    "snapshot": "K0110021.html",
+    "articles": [
+      "16"
+    ]
+  },
+  {
+    "law": "N0030027",
+    "snapshot": "N0030027.html",
+    "articles": [
+      "6"
+    ]
+  },
+  {
+    "law": "N0060014",
+    "snapshot": "N0060014.html",
+    "articles": [
+      "60-1"
+    ]
+  },
+  {
+    "law": "O0020057",
+    "snapshot": "O0020057.html",
+    "articles": [
+      "5"
+    ]
+  },
+  {
+    "law": "O0040066",
+    "snapshot": "O0040066.html",
+    "articles": [
+      "8"
+    ]
   }
 ]

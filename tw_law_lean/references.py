@@ -3,7 +3,7 @@ from bisect import bisect_left, bisect_right
 from dataclasses import dataclass, replace
 import re
 
-from .source import Law, NUMBER, article_url, number, subitem_parts
+from .source import ITEM as ITEM_HEADING, Law, NUMBER, article_url, number, subitem_parts
 
 N = rf"[{NUMBER}]+"
 ARTICLE = (rf"第\s*(?P<a>{N})(?:\s*[-－–]\s*(?P<dash>{N}))?\s*條"
@@ -33,6 +33,10 @@ ENUMERATED_ITEM_LINK = re.compile(r"\s*[^。；？！、，應須得免依]{0,30
 COMBINED_DISPOSITION = re.compile(rf"(?:[、及或]\s*第\s*{N}\s*款)*以外之其餘各款併為處分")
 PROVISION_LIST = re.compile(r"(?:準用|適用)[^。；：]{1,65}之下列規定[：:]\s*$")
 NESTED_PROVISION_LIST = re.compile(r"有(?P<law>[^。；：，、]{1,60})下列情形之一者[，,][^。；：]{1,45}[：:]\s*$")
+QUALIFIED_ITEM_LIST = re.compile(
+    r"\s*(?:(?:之)?各款[^。；：]{0,90}(?:如下|接受下列[^。；：]{1,35})"
+    r"|所定[^。；：]{1,60}(?:認定方式|分類標準)如下)[：:]\s*"
+)
 PROVISION_EXCEPTION_HEAD = re.compile(r"\s*規定。\s*但\s*$")
 PROVISION_EXCEPTION_TAIL = re.compile(r"[^。；！？]{1,160}不予準用")
 ITEMS_ANCHOR = re.compile(rf"^\s*(?P<paragraph>前項|第\s*{N}\s*項)(?:各款|所列)")
@@ -582,7 +586,8 @@ class Checker:
             return key, "", position if position is not None else date.start()
         return None, f"dated_version_not_loaded:{date_key}", date.start()
 
-    def scan_text(self, text: str, source: Target, list_law: str | None = None) -> list[Reference]:
+    def scan_text(self, text: str, source: Target, list_law: str | None = None,
+                  item_parent: Target | None = None) -> list[Reference]:
         if source.law not in self.aliases:
             self.aliases[source.law] = self._aliases(self.corpus[source.law])
         references = []
@@ -669,6 +674,9 @@ class Checker:
                               or APPLICATION_LINK.fullmatch(prefix) is not None)
             scoped, reason, name_position = self._scope(prefix, source, last)
             exact_version = False
+            if (not scoped and not reason and cursor == 0 and item_parent and ITEM_HEADING.fullmatch(prefix.strip())
+                    and (compact["unit"] == "款" and not compact["lead"] if compact else match["only_i"])):
+                last, linked = item_parent, True
             if not scoped and not reason and (compact or match["a"]):
                 if heading and nested_law and cursor <= headings[heading - 1][0]:
                     scoped = nested_law
@@ -784,13 +792,20 @@ class Checker:
         for article, paragraphs in law.articles.items():
             for index, paragraph in enumerate(paragraphs, 1):
                 source = Target(law.code, article, index)
-                found.extend(self.scan_text(paragraph.text, source))
+                intro = self.scan_text(paragraph.text, source)
+                found.extend(intro)
                 list_law = None
+                item_parent = None
                 if paragraph.items and (heading := PROVISION_LIST.search(paragraph.text)):
                     name_end = paragraph.text.rfind("之下列規定", heading.start())
                     list_law, _, _ = self._scope(paragraph.text[:name_end], source, None)
+                if paragraph.items and intro and intro[-1].status == "exists" and (parent := intro[-1].target):
+                    if (parent.paragraph is not None and parent.item is None and parent != source
+                            and QUALIFIED_ITEM_LIST.fullmatch(paragraph.text[intro[-1].end:])
+                            and self.corpus[parent.snapshot_key].articles[parent.article][parent.paragraph - 1].items):
+                        item_parent = parent
                 for item, text in paragraph.items.items():
-                    found.extend(self.scan_text(text, replace(source, item=item), list_law))
+                    found.extend(self.scan_text(text, replace(source, item=item), list_law, item_parent))
         return found
 
 

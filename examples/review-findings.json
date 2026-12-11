@@ -78,5 +78,41 @@
     "target_article": "27-1",
     "confirmed_issue": true,
     "note": "性別平等教育法原第27條之1第1項、第3項及第7項的相應規定在現行第29條第1項、第3項及第30條第4項。修法須同時確認禁聘範圍。"
+  },
+  {
+    "source_law": "J0030099",
+    "source_revision": "20240409",
+    "source_article": "5",
+    "target_law": "J0110002",
+    "target_article": "46",
+    "confirmed_issue": true,
+    "note": "水利法施行細則第46條於2016-09-13刪除。水利法第54條之3規範一般用水計畫，嚴重地層下陷地區的審查及合法水源證明須依各該辦法目的修整引據。"
+  },
+  {
+    "source_law": "J0030099",
+    "source_revision": "20240409",
+    "source_article": "6",
+    "target_law": "J0110002",
+    "target_article": "46",
+    "confirmed_issue": true,
+    "note": "水利法施行細則第46條於2016-09-13刪除。水利法第54條之3規範一般用水計畫，嚴重地層下陷地區的審查及合法水源證明須依各該辦法目的修整引據。"
+  },
+  {
+    "source_law": "J0030099",
+    "source_revision": "20240409",
+    "source_article": "10",
+    "target_law": "J0110002",
+    "target_article": "46",
+    "confirmed_issue": true,
+    "note": "水利法施行細則第46條於2016-09-13刪除。水利法第54條之3規範一般用水計畫，嚴重地層下陷地區的審查及合法水源證明須依各該辦法目的修整引據。"
+  },
+  {
+    "source_law": "M0110013",
+    "source_revision": "20221101",
+    "source_article": "7",
+    "target_law": "J0110002",
+    "target_article": "46",
+    "confirmed_issue": true,
+    "note": "水利法施行細則第46條於2016-09-13刪除。水利法第54條之3規範一般用水計畫，嚴重地層下陷地區的審查及合法水源證明須依各該辦法目的修整引據。"
   }
 ]

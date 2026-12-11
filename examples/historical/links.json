@@ -4493,6 +4493,14 @@
           "17",
           "18"
         ]
+      },
+      {
+        "law": "A0030177",
+        "revision": "20121003",
+        "target_articles": [
+          "17",
+          "18"
+        ]
       }
     ]
   },
@@ -4509,6 +4517,14 @@
           "17",
           "18"
         ]
+      },
+      {
+        "law": "A0030177",
+        "revision": "20121003",
+        "target_articles": [
+          "17",
+          "18"
+        ]
       }
     ]
   },
@@ -4521,6 +4537,14 @@
       {
         "law": "A0020104",
         "revision": "20120904",
+        "target_articles": [
+          "17",
+          "18"
+        ]
+      },
+      {
+        "law": "A0030177",
+        "revision": "20121003",
         "target_articles": [
           "17",
           "18"
@@ -5278,5 +5302,794 @@
     "reading_revision": "20250624",
     "snapshot": "S0120001-20250624.html",
     "url": "https://lis.ly.gov.tw/lglawc/lawsingle?012803D2BB7A000000000000000000A000000002000000%5E04664114062400%5E00000000000"
+  },
+  {
+    "historical_law": "J0070034",
+    "historical_revision": "20070711",
+    "snapshot": "J0070034-20070711.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=J0070034&lnndate=20070711&lser=001",
+    "coexisting_sources": [
+      {
+        "law": "J0070035",
+        "revision": "20110110",
+        "target_articles": [
+          "35"
+        ]
+      }
+    ]
+  },
+  {
+    "historical_law": "J0070034",
+    "historical_revision": "20090527",
+    "snapshot": "J0070034-20090527.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=J0070034&lnndate=20090527&lser=001",
+    "coexisting_sources": [
+      {
+        "law": "J0070035",
+        "revision": "20110110",
+        "target_articles": [
+          "35"
+        ]
+      }
+    ]
+  },
+  {
+    "historical_law": "I0040013",
+    "historical_revision": "19740627",
+    "snapshot": "I0040013-19740627.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=I0040013&lnndate=19740627&lser=001",
+    "coexisting_sources": [
+      {
+        "law": "I0040031",
+        "revision": "20200831",
+        "target_articles": [
+          "23"
+        ]
+      }
+    ]
+  },
+  {
+    "historical_law": "I0040013",
+    "historical_revision": "19780526",
+    "snapshot": "I0040013-19780526.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=I0040013&lnndate=19780526&lser=001",
+    "coexisting_sources": [
+      {
+        "law": "I0040031",
+        "revision": "20200831",
+        "target_articles": [
+          "23"
+        ]
+      }
+    ]
+  },
+  {
+    "historical_law": "I0040013",
+    "historical_revision": "19801201",
+    "snapshot": "I0040013-19801201.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=I0040013&lnndate=19801201&lser=001",
+    "coexisting_sources": [
+      {
+        "law": "I0040031",
+        "revision": "20200831",
+        "target_articles": [
+          "23"
+        ]
+      }
+    ]
+  },
+  {
+    "historical_law": "I0040013",
+    "historical_revision": "19940131",
+    "snapshot": "I0040013-19940131.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=I0040013&lnndate=19940131&lser=001",
+    "coexisting_sources": [
+      {
+        "law": "I0040031",
+        "revision": "20200831",
+        "target_articles": [
+          "23"
+        ]
+      }
+    ]
+  },
+  {
+    "historical_law": "I0040013",
+    "historical_revision": "19970423",
+    "snapshot": "I0040013-19970423.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=I0040013&lnndate=19970423&lser=001",
+    "coexisting_sources": [
+      {
+        "law": "I0040031",
+        "revision": "20200831",
+        "target_articles": [
+          "23"
+        ]
+      }
+    ]
+  },
+  {
+    "historical_law": "I0040013",
+    "historical_revision": "20140618",
+    "snapshot": "I0040013-20140618.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=I0040013&lnndate=20140618&lser=001",
+    "coexisting_sources": [
+      {
+        "law": "I0040031",
+        "revision": "20200831",
+        "target_articles": [
+          "23"
+        ]
+      }
+    ]
+  },
+  {
+    "historical_law": "I0040013",
+    "historical_revision": "20200610",
+    "snapshot": "I0040013-20200610.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=I0040013&lnndate=20200610&lser=001",
+    "coexisting_sources": [
+      {
+        "law": "I0040031",
+        "revision": "20200831",
+        "target_articles": [
+          "23"
+        ]
+      }
+    ]
+  },
+  {
+    "historical_law": "J0110001",
+    "historical_revision": "19831228",
+    "snapshot": "J0110001-19831228.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=J0110001&lnndate=19831228&lser=001",
+    "coexisting_sources": [
+      {
+        "law": "J0110015",
+        "revision": "19991027",
+        "target_articles": [
+          "10",
+          "96"
+        ]
+      }
+    ]
+  },
+  {
+    "historical_law": "J0110001",
+    "historical_revision": "19990715",
+    "snapshot": "J0110001-19990715.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=J0110001&lnndate=19990715&lser=001",
+    "coexisting_sources": [
+      {
+        "law": "J0110015",
+        "revision": "19991027",
+        "target_articles": [
+          "10",
+          "96"
+        ]
+      }
+    ]
+  },
+  {
+    "historical_law": "J0130002",
+    "historical_revision": "19800808",
+    "snapshot": "J0130002-19800808.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=J0130002&lnndate=19800808&lser=001",
+    "coexisting_sources": [
+      {
+        "law": "J0130004",
+        "revision": "20020821",
+        "target_articles": [
+          "18"
+        ]
+      }
+    ]
+  },
+  {
+    "historical_law": "J0130002",
+    "historical_revision": "19920131",
+    "snapshot": "J0130002-19920131.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=J0130002&lnndate=19920131&lser=001",
+    "coexisting_sources": [
+      {
+        "law": "J0130004",
+        "revision": "20020821",
+        "target_articles": [
+          "18"
+        ]
+      }
+    ]
+  },
+  {
+    "historical_law": "J0130002",
+    "historical_revision": "20000426",
+    "snapshot": "J0130002-20000426.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=J0130002&lnndate=20000426&lser=001",
+    "coexisting_sources": [
+      {
+        "law": "J0130004",
+        "revision": "20020821",
+        "target_articles": [
+          "18"
+        ]
+      }
+    ]
+  },
+  {
+    "historical_law": "J0130002",
+    "historical_revision": "20020130",
+    "snapshot": "J0130002-20020130.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=J0130002&lnndate=20020130&lser=001",
+    "coexisting_sources": [
+      {
+        "law": "J0130004",
+        "revision": "20020821",
+        "target_articles": [
+          "18"
+        ]
+      }
+    ]
+  },
+  {
+    "historical_law": "I0050021",
+    "historical_revision": "20100526",
+    "snapshot": "I0050021-20100526.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=I0050021&lnndate=20100526&lser=001",
+    "coexisting_sources": [
+      {
+        "law": "D0060119",
+        "revision": "20220125",
+        "target_articles": [
+          "27"
+        ]
+      }
+    ]
+  },
+  {
+    "historical_law": "I0050021",
+    "historical_revision": "20151230",
+    "snapshot": "I0050021-20151230.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=I0050021&lnndate=20151230&lser=001",
+    "coexisting_sources": [
+      {
+        "law": "D0060119",
+        "revision": "20220125",
+        "target_articles": [
+          "27"
+        ]
+      }
+    ]
+  },
+  {
+    "historical_law": "J0070017",
+    "historical_revision": "19920610",
+    "snapshot": "J0070017-19920610.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=J0070017&lnndate=19920610&lser=001",
+    "coexisting_sources": [
+      {
+        "law": "J0070022",
+        "revision": "19980121",
+        "target_articles": [
+          "67",
+          "72",
+          "73"
+        ]
+      }
+    ]
+  },
+  {
+    "historical_law": "J0070017",
+    "historical_revision": "19920706",
+    "snapshot": "J0070017-19920706.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=J0070017&lnndate=19920706&lser=001",
+    "coexisting_sources": [
+      {
+        "law": "J0070022",
+        "revision": "19980121",
+        "target_articles": [
+          "67",
+          "72",
+          "73"
+        ]
+      }
+    ]
+  },
+  {
+    "historical_law": "J0070017",
+    "historical_revision": "19930424",
+    "snapshot": "J0070017-19930424.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=J0070017&lnndate=19930424&lser=001",
+    "coexisting_sources": [
+      {
+        "law": "J0070022",
+        "revision": "19980121",
+        "target_articles": [
+          "67",
+          "72",
+          "73"
+        ]
+      }
+    ]
+  },
+  {
+    "historical_law": "B0010001",
+    "historical_revision": "19990203",
+    "snapshot": "B0010001-19990203.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=B0010001&lnndate=19990203&lser=001",
+    "coexisting_sources": [
+      {
+        "law": "B0010016",
+        "revision": "20090619",
+        "target_articles": [
+          "572",
+          "572-1",
+          "578",
+          "583",
+          "588"
+        ]
+      }
+    ]
+  },
+  {
+    "historical_law": "B0010001",
+    "historical_revision": "20000209",
+    "snapshot": "B0010001-20000209.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=B0010001&lnndate=20000209&lser=001",
+    "coexisting_sources": [
+      {
+        "law": "B0010016",
+        "revision": "20090619",
+        "target_articles": [
+          "572",
+          "572-1",
+          "578",
+          "583",
+          "588"
+        ]
+      }
+    ]
+  },
+  {
+    "historical_law": "B0010001",
+    "historical_revision": "20030207",
+    "snapshot": "B0010001-20030207.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=B0010001&lnndate=20030207&lser=001",
+    "coexisting_sources": [
+      {
+        "law": "B0010016",
+        "revision": "20090619",
+        "target_articles": [
+          "572",
+          "572-1",
+          "578",
+          "583",
+          "588"
+        ]
+      }
+    ]
+  },
+  {
+    "historical_law": "B0010001",
+    "historical_revision": "20030625",
+    "snapshot": "B0010001-20030625.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=B0010001&lnndate=20030625&lser=001",
+    "coexisting_sources": [
+      {
+        "law": "B0010016",
+        "revision": "20090619",
+        "target_articles": [
+          "572",
+          "572-1",
+          "578",
+          "583",
+          "588"
+        ]
+      }
+    ]
+  },
+  {
+    "historical_law": "B0010001",
+    "historical_revision": "20070321",
+    "snapshot": "B0010001-20070321.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=B0010001&lnndate=20070321&lser=001",
+    "coexisting_sources": [
+      {
+        "law": "B0010016",
+        "revision": "20090619",
+        "target_articles": [
+          "572",
+          "572-1",
+          "578",
+          "583",
+          "588"
+        ]
+      }
+    ]
+  },
+  {
+    "historical_law": "B0010001",
+    "historical_revision": "20071226",
+    "snapshot": "B0010001-20071226.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=B0010001&lnndate=20071226&lser=001",
+    "coexisting_sources": [
+      {
+        "law": "B0010016",
+        "revision": "20090619",
+        "target_articles": [
+          "572",
+          "572-1",
+          "578",
+          "583",
+          "588"
+        ]
+      }
+    ]
+  },
+  {
+    "historical_law": "B0010001",
+    "historical_revision": "20090121",
+    "snapshot": "B0010001-20090121.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=B0010001&lnndate=20090121&lser=001",
+    "coexisting_sources": [
+      {
+        "law": "B0010016",
+        "revision": "20090619",
+        "target_articles": [
+          "572",
+          "572-1",
+          "578",
+          "583",
+          "588"
+        ]
+      }
+    ]
+  },
+  {
+    "historical_law": "D0020010",
+    "historical_revision": "19970618",
+    "snapshot": "D0020010-19970618.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=D0020010&lnndate=19970618&lser=001",
+    "coexisting_sources": [
+      {
+        "law": "D0000049",
+        "revision": "20080303",
+        "target_articles": [
+          "8"
+        ]
+      },
+      {
+        "law": "D0000052",
+        "revision": "20071228",
+        "target_articles": [
+          "8"
+        ]
+      },
+      {
+        "law": "D0000133",
+        "revision": "20080303",
+        "target_articles": [
+          "8"
+        ]
+      }
+    ]
+  },
+  {
+    "historical_law": "D0020010",
+    "historical_revision": "20000719",
+    "snapshot": "D0020010-20000719.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=D0020010&lnndate=20000719&lser=001",
+    "coexisting_sources": [
+      {
+        "law": "D0000049",
+        "revision": "20080303",
+        "target_articles": [
+          "8"
+        ]
+      },
+      {
+        "law": "D0000052",
+        "revision": "20071228",
+        "target_articles": [
+          "8"
+        ]
+      },
+      {
+        "law": "D0000133",
+        "revision": "20080303",
+        "target_articles": [
+          "8"
+        ]
+      }
+    ]
+  },
+  {
+    "historical_law": "D0020010",
+    "historical_revision": "20001101",
+    "snapshot": "D0020010-20001101.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=D0020010&lnndate=20001101&lser=001",
+    "coexisting_sources": [
+      {
+        "law": "D0000049",
+        "revision": "20080303",
+        "target_articles": [
+          "8"
+        ]
+      },
+      {
+        "law": "D0000052",
+        "revision": "20071228",
+        "target_articles": [
+          "8"
+        ]
+      },
+      {
+        "law": "D0000133",
+        "revision": "20080303",
+        "target_articles": [
+          "8"
+        ]
+      }
+    ]
+  },
+  {
+    "historical_law": "D0020010",
+    "historical_revision": "20020125",
+    "snapshot": "D0020010-20020125.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=D0020010&lnndate=20020125&lser=001",
+    "coexisting_sources": [
+      {
+        "law": "D0000049",
+        "revision": "20080303",
+        "target_articles": [
+          "8"
+        ]
+      },
+      {
+        "law": "D0000052",
+        "revision": "20071228",
+        "target_articles": [
+          "8"
+        ]
+      },
+      {
+        "law": "D0000133",
+        "revision": "20080303",
+        "target_articles": [
+          "8"
+        ]
+      }
+    ]
+  },
+  {
+    "historical_law": "D0020010",
+    "historical_revision": "20030709",
+    "snapshot": "D0020010-20030709.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=D0020010&lnndate=20030709&lser=001",
+    "coexisting_sources": [
+      {
+        "law": "D0000049",
+        "revision": "20080303",
+        "target_articles": [
+          "8"
+        ]
+      },
+      {
+        "law": "D0000052",
+        "revision": "20071228",
+        "target_articles": [
+          "8"
+        ]
+      },
+      {
+        "law": "D0000133",
+        "revision": "20080303",
+        "target_articles": [
+          "8"
+        ]
+      }
+    ]
+  },
+  {
+    "historical_law": "D0020010",
+    "historical_revision": "20040407",
+    "snapshot": "D0020010-20040407.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=D0020010&lnndate=20040407&lser=001",
+    "coexisting_sources": [
+      {
+        "law": "D0000049",
+        "revision": "20080303",
+        "target_articles": [
+          "8"
+        ]
+      },
+      {
+        "law": "D0000052",
+        "revision": "20071228",
+        "target_articles": [
+          "8"
+        ]
+      },
+      {
+        "law": "D0000133",
+        "revision": "20080303",
+        "target_articles": [
+          "8"
+        ]
+      }
+    ]
+  },
+  {
+    "historical_law": "D0020010",
+    "historical_revision": "20050205",
+    "snapshot": "D0020010-20050205.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=D0020010&lnndate=20050205&lser=001",
+    "coexisting_sources": [
+      {
+        "law": "D0000049",
+        "revision": "20080303",
+        "target_articles": [
+          "8"
+        ]
+      },
+      {
+        "law": "D0000052",
+        "revision": "20071228",
+        "target_articles": [
+          "8"
+        ]
+      },
+      {
+        "law": "D0000133",
+        "revision": "20080303",
+        "target_articles": [
+          "8"
+        ]
+      }
+    ]
+  },
+  {
+    "historical_law": "D0020010",
+    "historical_revision": "20050622",
+    "snapshot": "D0020010-20050622.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=D0020010&lnndate=20050622&lser=001",
+    "coexisting_sources": [
+      {
+        "law": "D0000049",
+        "revision": "20080303",
+        "target_articles": [
+          "8"
+        ]
+      },
+      {
+        "law": "D0000052",
+        "revision": "20071228",
+        "target_articles": [
+          "8"
+        ]
+      },
+      {
+        "law": "D0000133",
+        "revision": "20080303",
+        "target_articles": [
+          "8"
+        ]
+      }
+    ]
+  },
+  {
+    "historical_law": "D0020010",
+    "historical_revision": "20051130",
+    "snapshot": "D0020010-20051130.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=D0020010&lnndate=20051130&lser=001",
+    "coexisting_sources": [
+      {
+        "law": "D0000049",
+        "revision": "20080303",
+        "target_articles": [
+          "8"
+        ]
+      },
+      {
+        "law": "D0000052",
+        "revision": "20071228",
+        "target_articles": [
+          "8"
+        ]
+      },
+      {
+        "law": "D0000133",
+        "revision": "20080303",
+        "target_articles": [
+          "8"
+        ]
+      }
+    ]
+  },
+  {
+    "historical_law": "D0020010",
+    "historical_revision": "20060203",
+    "snapshot": "D0020010-20060203.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=D0020010&lnndate=20060203&lser=001",
+    "coexisting_sources": [
+      {
+        "law": "D0000049",
+        "revision": "20080303",
+        "target_articles": [
+          "8"
+        ]
+      },
+      {
+        "law": "D0000052",
+        "revision": "20071228",
+        "target_articles": [
+          "8"
+        ]
+      },
+      {
+        "law": "D0000133",
+        "revision": "20080303",
+        "target_articles": [
+          "8"
+        ]
+      }
+    ]
+  },
+  {
+    "historical_law": "D0020010",
+    "historical_revision": "20060530",
+    "snapshot": "D0020010-20060530.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=D0020010&lnndate=20060530&lser=001",
+    "coexisting_sources": [
+      {
+        "law": "D0000049",
+        "revision": "20080303",
+        "target_articles": [
+          "8"
+        ]
+      },
+      {
+        "law": "D0000052",
+        "revision": "20071228",
+        "target_articles": [
+          "8"
+        ]
+      },
+      {
+        "law": "D0000133",
+        "revision": "20080303",
+        "target_articles": [
+          "8"
+        ]
+      }
+    ]
+  },
+  {
+    "historical_law": "D0020010",
+    "historical_revision": "20071107",
+    "snapshot": "D0020010-20071107.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=D0020010&lnndate=20071107&lser=001",
+    "coexisting_sources": [
+      {
+        "law": "D0000049",
+        "revision": "20080303",
+        "target_articles": [
+          "8"
+        ]
+      },
+      {
+        "law": "D0000052",
+        "revision": "20071228",
+        "target_articles": [
+          "8"
+        ]
+      },
+      {
+        "law": "D0000133",
+        "revision": "20080303",
+        "target_articles": [
+          "8"
+        ]
+      }
+    ]
   }
 ]

@@ -332,6 +332,15 @@ class ReferenceTests(unittest.TestCase):
         refs = checker.scan_text(text, Target(self.local.code, "2", 1))
         self.assertEqual([r.target for r in refs], [Target(external.code, "1", 1, i) for i in (1, 2)])
 
+    def test_child_list_can_enumerate_the_items_identified_by_its_heading(self):
+        self.local.articles["1"] = [Paragraph("申請資格如下：", {1: "一、甲", 2: "二、乙"})]
+        self.local.articles["2"] = [Paragraph("第一條第一項各款補助原則如下：", {
+            1: "一、第一款：每年補助一次。", 2: "二、第二款：每年補助兩次。",
+        })]
+        checker = Checker({self.local.code: self.local})
+        refs = [r for r in checker.scan(self.local) if r.source.article == "2" and r.source.item]
+        self.assertEqual([r.target for r in refs], [Target(self.local.code, "1", 1, i) for i in (1, 2)])
+
     def test_numerals(self):
         self.assertEqual(number("一百零八"), 108)
         self.assertEqual(number("參佰伍拾"), 350)

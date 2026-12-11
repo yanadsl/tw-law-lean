@@ -14,6 +14,7 @@
 | 《民法》第 1053 條 | 將「前條第一款、第二款」改為「第一千零五十二條第一項第一款、第二款」。 | 2009 年增訂第 1052 條之 1 後，按條序緊鄰的前條無款。依條文語意，所指應為第 1052 條第 1 項的重婚及與配偶以外之人合意性交。[來源條文](https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=B0000001&flno=1053) · [第 1052 條](https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=B0000001&flno=1052) · [第 1052 條之 1](https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=B0000001&flno=1052-1) |
 | 《原住民族教育法施行細則》第 13 條第 3 項 | 將「學校型態實驗教育條例」寫為完整法規名稱「學校型態實驗教育實施條例」。 | 全國法規資料庫的相關法條指向該條例第 5 條。第 3 項及第 5 項至第 7 項均存在。[來源條文](https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=H0020047&flno=13) · [相關法條](https://law.moj.gov.tw/LawClass/LawSingleRela.aspx?PCODE=H0020047&FLNO=13&ty=L) |
 | 《幼兒教育及照顧法》第 25 條第 1 項第 8、9 款及第 2 項 | 第 1 項改引《性別平等教育法》第 29 條第 1 項相應款次及第 3 項，第 2 項改引第 30 條第 4 項。修法時應一併確認禁聘範圍。 | 民國 112 年修正後，第 27 條之 1 的禁聘規定移至第 29 條，通報辦法的授權移至第 30 條第 4 項。現行第 29 條第 3 項已調整禁聘事由與期間。[來源條文](https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=H0070031&flno=25) · [歷史版本](https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=H0080067&lnndate=20220119&lser=001) · [第 29 條](https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=H0080067&flno=29) · [第 30 條](https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=H0080067&flno=30) |
+| 《興辦工業人使用毗連非都市土地擴展計畫申請審查辦法》第 5、6、10 條及《農業用地興建農舍辦法》第 7 條 | 修正援引已刪除條文的文字，並明定嚴重地層下陷地區的用水計畫審查及合法水源證明要求。 | 《水利法施行細則》第 46 條於民國 105 年 9 月 13 日刪除。《水利法》第 54 條之 3 提供一般用水計畫框架，所引辦法的特殊區位要求仍須一併處理。[工業擴展辦法](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=J0030099) · [農舍辦法第 7 條](https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=M0110013&flno=7) · [施行細則沿革](https://law.moj.gov.tw/LawClass/LawHistory.aspx?pcode=J0110002) · [用水計畫法源](https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=J0110001&flno=54-3) |
 
 ## 引用確認案例
 
@@ -37,9 +38,10 @@
 - 《各級行政法院法官甄試審查辦法》所引《行政法院組織法》第 17 條及第 18 條的 12 筆條項，在辦法施行期間涵蓋的三份公布版本中均存在。第 18 條第 3 項在民國 100 年修正後仍列在同一項。[辦法沿革](https://law.moj.gov.tw/LawClass/LawHistory.aspx?pcode=A0020104) · [行政法院組織法沿革](https://law.moj.gov.tw/LawClass/LawHistory.aspx?pcode=A0010055)
 - 《違反道路交通管理事件統一裁罰基準及處理細則》第 2 條所列違規點數，依各款開頭的「本條例」核對《道路交通管理處罰條例》，例如第 33 條第 1 項第 3 款至第 16 款間所列的各款。[處理細則第 2 條](https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0080029&flno=2) · [處罰條例第 33 條](https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=K0040012&flno=33)
 - 《個人資料保護法》第 27 條的刪除於民國 114 年 11 月 11 日公布，施行日由行政院定之。資料快照的生效備註顯示該刪除尚未生效，相關辦法對第 27 條的引用按仍有效的版本核對。[生效備註及條文](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=I0050021) · [民國 112 年版本](https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=I0050021&lnndate=20230531&lser=001) · [私立職業訓練機構辦法第 1 條](https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0080048&flno=1)
+- 《翻譯權強制授權申請許可辦法》所引《著作權法》第 67、72、73 條，依該辦法存續期間的版本核對。《家事事件處理辦法》所引《民事訴訟法》第 572、572 條之 1、578、583、588 條，依該辦法全文修正日至廢止間的法規版本核對。[翻譯辦法沿革](https://law.moj.gov.tw/LawClass/LawHistory.aspx?pcode=J0070022) · [著作權法沿革](https://law.moj.gov.tw/LawClass/LawHistory.aspx?pcode=J0070017) · [家事辦法沿革](https://law.moj.gov.tw/LawClass/LawHistory.aspx?pcode=B0010016) · [民事訴訟法沿革](https://law.moj.gov.tw/LawClass/LawHistory.aspx?pcode=B0010001)
 
 ## 待查清單
 
-[逐筆複核清單](results/review.csv)涵蓋 6,022 筆待查結果，含引用片段、上下文、來源版本、條文網址與分類。其中 4 筆附有個案複核紀錄。已確認的引文問題列在建議修正表。
+[逐筆複核清單](results/review.csv)涵蓋 5,815 筆待查結果，含引用片段、上下文、來源版本、條文網址與分類。其中 3 筆附有個案複核紀錄。已確認的引文問題列在建議修正表。
 
 清單中 1,468 筆涉及歷史版本，49 筆涉及公告、附件或表格。這些項目各自保留來源條文與上下文。
