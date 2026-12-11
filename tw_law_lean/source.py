@@ -85,6 +85,8 @@ class Law:
     complete_article_urls: dict[str, str] = field(default_factory=dict)
     tables: dict[str, ArticleTable] = field(default_factory=dict)
     amendment_deletions: frozenset[str] = frozenset()
+    inline_tables: dict[str, tuple[str, ...]] = field(default_factory=dict)
+    source_cells: dict[str, tuple[str, ...]] = field(default_factory=dict)
 
 
 def law_url(code: str) -> str:
@@ -115,6 +117,7 @@ class LawPage(HTMLParser):
         self.articles = {}
         self.deleted = set()
         self.complete_article_urls = {}
+        self.inline_tables: dict[str, list[str]] = {}
         self.stack: list[tuple[str, str, list[str]]] = []
 
     def handle_starttag(self, tag, attributes):
@@ -152,7 +155,8 @@ class LawPage(HTMLParser):
             role = "article"
             self.lines = []
         elif tag == "div" and any(frame[1] == "article" for frame in self.stack):
-            role = next((value for value in classes if re.fullmatch(r"line-\d{4}", value)), "")
+            role = ("table" if "text-pre" in classes else
+                    next((value for value in classes if re.fullmatch(r"line-\d{4}", value)), ""))
         self.stack.append((tag, role, []))
 
     def handle_startendtag(self, tag, attrs):
@@ -187,6 +191,10 @@ class LawPage(HTMLParser):
                     self.article = match[1]
             elif role.startswith("line-"):
                 self.lines.append((int(role[5:]), value))
+            elif role == "table":
+                table = "".join(buffer).strip()
+                if table.startswith("┌") and table.endswith("┘"):
+                    self.inline_tables.setdefault(self.article, []).append(table)
             elif role == "article":
                 self.finish_article()
 
@@ -241,7 +249,8 @@ def read_law(path: Path, code: str) -> Law:
         raise ValueError(f"{path} 缺少法規名稱或條文")
     return Law(code, parser.title, parser.revision, parser.effective_note,
                parser.articles, parser.deleted, sha256(data).hexdigest(), url,
-               complete_article_urls=parser.complete_article_urls)
+               complete_article_urls=parser.complete_article_urls,
+               inline_tables={key: tuple(tables) for key, tables in parser.inline_tables.items()})
 
 
 def download_law(directory: Path, code: str) -> Path:

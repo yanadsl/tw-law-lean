@@ -26,6 +26,7 @@ SUBDIVISION_INTRO = re.compile(r"\s*(?:所列|所定|所稱|[（(]\s*(?:不含|�
 APPLICATION_LINK = re.compile(r"\s*(?:準用|所稱|所定)\s*")
 BARE_ITEM_LINK = re.compile(r"[^。；！？「」『』]{0,100}。\s*(?:依)?\s*")
 ITEM_CONTINUATION = re.compile(r"(?:^|；)[^。；！？]{0,30}亦同。\s*$")
+TABLE_ROW5_CONTINUATION = re.compile(r"\s*使用之二樓有\s*$")
 EXCLUDED_SUBDIVISION = re.compile(r"\s*外之規定")
 SUBDIVISION_LINK = re.compile(r"\s*(?:所定|之|規定|應|所列|事項|加計)[^。；！？「」『』]{0,45}[、，；或及]\s*$")
 LOCAL_ITEM_LIST = re.compile(r"\s*，?[^。；！？、，「」『』]{0,40}[、，；]\s*(?:但|惟)?除?\s*$")
@@ -123,6 +124,7 @@ class Reference:
     status: str
     reason: str = ""
     versions: tuple[Target, ...] = ()
+    source_cell: int | None = None
 
 
 def article_order(key: str) -> tuple[int, ...]:
@@ -603,7 +605,7 @@ class Checker:
         return None, f"dated_version_not_loaded:{date_key}", date.start()
 
     def scan_text(self, text: str, source: Target, list_law: str | None = None,
-                  item_parent: Target | None = None) -> list[Reference]:
+                  item_parent: Target | None = None, *, source_cell: int | None = None) -> list[Reference]:
         if source.law not in self.aliases:
             self.aliases[source.law] = self._aliases(self.corpus[source.law])
         references = []
@@ -659,6 +661,11 @@ class Checker:
                 if (match["only_i"] and last.item is not None
                         and (last.snapshot_key, last.article) != (source.law, source.article)):
                     subdivision = subdivision or ENUMERATED_ITEM_LINK.fullmatch(prefix) is not None
+                if (match["only_i"] and source.snapshot_key == "D0120029" and source.article == "157"
+                        and source_cell is not None and last.snapshot_key == source.law
+                        and last.article == "12" and last.subitem == 1 and last.item == 5
+                        and TABLE_ROW5_CONTINUATION.fullmatch(prefix)):
+                    subdivision = True
                 if (match["only_i"] and last.item is not None and last.paragraph is not None
                         and prefix.strip() == "得與" and COMBINED_DISPOSITION.match(text, end)):
                     subdivision = True
@@ -713,6 +720,9 @@ class Checker:
                 and bool(LOCAL_PARA.search(match["bare_pr"] or match["ar"] or ""))
             ):
                 reason = "version_dependent"
+            if (not compact and match["a"] and pending_reason == "attachment_reference"
+                    and prefix.strip() == "、"):
+                pending_reason = ""
             elif linked and not reason and not scoped:
                 if compact or not LOCAL_PARA.search(match["bare_pr"] or match["only_ir"] or ""):
                     reason = pending_reason
@@ -775,7 +785,7 @@ class Checker:
                 start = previous_end + name_position
             evidence = text[start:end]
             if targets and targets[0].table and targets[0].article not in self.corpus[targets[0].snapshot_key].tables:
-                references.append(Reference(source, evidence, start, end, None, "unresolved", "table_not_loaded"))
+                references.append(Reference(source, evidence, start, end, None, "unresolved", "table_not_loaded", source_cell=source_cell))
                 last, pending_reason = targets[-1], ""
             elif targets:
                 for target in targets:
@@ -789,14 +799,14 @@ class Checker:
                     if found < len(versions):
                         detail = "historical_address_varies" if found else "historical_address_unavailable"
                         references.append(Reference(source, evidence, start, end, None, "unresolved",
-                                                    detail, versions))
+                                                    detail, versions, source_cell))
                     else:
-                        references.append(Reference(source, evidence, start, end, target, status, detail, versions))
+                        references.append(Reference(source, evidence, start, end, target, status, detail, versions, source_cell))
                 last = targets[-1]
                 pending_reason = ""
             else:
                 detail = reason or "missing_relative_context"
-                references.append(Reference(source, evidence, start, end, None, "unresolved", detail, range_versions))
+                references.append(Reference(source, evidence, start, end, None, "unresolved", detail, range_versions, source_cell))
                 last = None
                 pending_reason = detail if detail.startswith(("unknown_law:", "law_not_loaded:",
                                                                "version_dependent", "dated_version_not_loaded:",
@@ -814,6 +824,9 @@ class Checker:
                 source = Target(law.code, article, index)
                 intro = self.scan_text(paragraph.text, source)
                 found.extend(intro)
+                if index == 1:
+                    for cell_index, cell in enumerate(law.source_cells.get(article, ()), start=1):
+                        found.extend(self.scan_text(cell, source, source_cell=cell_index))
                 list_law = None
                 item_parent = None
                 if paragraph.items and (heading := PROVISION_LIST.search(paragraph.text)):

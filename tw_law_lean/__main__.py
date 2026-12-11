@@ -40,12 +40,17 @@ def _reference_row(law, ref, proof_corpus):
     row = asdict(ref) | {"source_url": target_url(ref.source),
                          "target_url": target_url(ref.target, proof_corpus) if ref.target else None}
     row.pop("versions")
+    if ref.source_cell is None:
+        row.pop("source_cell")
     if ref.versions:
         row["versions"] = [{"target": asdict(target), "url": target_url(target, proof_corpus),
                             "status": target_status(target, proof_corpus)[0]} for target in ref.versions]
     if ref.status != "exists":
         p = law.articles[ref.source.article][ref.source.paragraph - 1]
-        passage = p.text if ref.source.item is None else p.items[ref.source.item]
+        if ref.source_cell is not None:
+            passage = law.source_cells[ref.source.article][ref.source_cell - 1]
+        else:
+            passage = p.text if ref.source.item is None else p.items[ref.source.item]
         row["context"] = passage[max(0, ref.start - 90):ref.end + 90]
     return row
 

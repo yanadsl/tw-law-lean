@@ -105,6 +105,30 @@ class ReferenceTests(unittest.TestCase):
         self.assertEqual([ref.status for ref in refs], ["exists"] * 5)
         self.assertEqual(refs[-1].target.paragraph, 1)
 
+    def test_fire_table_row_five_continues_article_twelve_first_item(self):
+        row_five = ("第十二條所列各類場所第三層（供第十二條第一款第一目至第三目所列場所使用，"
+                    "或供同條第五款第一目使用之二樓有第一款第一目至第三目所列場所使用時，應為二樓）以上之樓層。")
+        target_article = Paragraph("戊類場所。", {5: "五、戊類場所", 1: "一、場所"},
+                                   subitems={5: {1}, 1: {1, 2, 3}})
+        source = Law("D0120029", "各類場所消防安全設備設置標準", "20240424", "",
+                     {"12": [target_article], "157": [Paragraph("前言。", {})]}, set(), "test",
+                     source_cells={"157": (row_five,)})
+        refs = Checker({source.code: source}).scan(source)
+        continued = [ref for ref in refs if ref.source.article == "157" and ref.source_cell == 1
+                     and ref.target and ref.target.article == "12"]
+        self.assertEqual([ref.target for ref in continued[-3:]], [
+            Target("D0120029", "12", item=1, subitem=1),
+            Target("D0120029", "12", item=1, subitem=2),
+            Target("D0120029", "12", item=1, subitem=3),
+        ])
+        self.assertTrue(all(ref.status == "exists" for ref in continued[-3:]))
+
+    def test_fire_row_five_continuation_pattern_is_narrow(self):
+        from tw_law_lean.references import TABLE_ROW5_CONTINUATION
+
+        self.assertIsNotNone(TABLE_ROW5_CONTINUATION.fullmatch("使用之二樓有"))
+        self.assertIsNone(TABLE_ROW5_CONTINUATION.fullmatch("一般使用之二樓有"))
+
     def test_legacy_compact_item_list(self):
         refs = self.scan("本條第一項第一款；第三、第四兩款。", article="1-1", paragraph=1)
         self.assertEqual([ref.target.item for ref in refs], [1, 3, 4])
@@ -237,6 +261,36 @@ class ReferenceTests(unittest.TestCase):
         self.assertTrue(all(r.target is None for r in refs))
         refs = self.scan("公告不宜設立工廠者之第一項至第二十七項地區。")
         self.assertEqual([r.reason for r in refs], ["notice_reference"])
+
+        code = "N0060033"
+        local = law(code, "勞工作業環境監測實施辦法", {
+            "6": [Paragraph("第一項。", {})],
+            "10": [Paragraph("第一項。", {}), Paragraph("第二項。", {}), Paragraph("第三項。", {})],
+            "11": [Paragraph("第一項。", {}), Paragraph("第二項。", {})],
+            "13": [Paragraph("本文。", {})], "16": [Paragraph("本文。", {})],
+            "21": [Paragraph("本文。", {})],
+        })
+        refs = Checker({code: local}).scan_text(
+            "附表一第二款第四十二目、附表二第三款第三目、第四目、第九目、"
+            "第十目、第十五目至第十八目、第二十目、第四款第九目至第十一目、"
+            "第十條第一項至第三項、第十一條第二項、第十三條、第十六條及第二十一條",
+            Target(code, "33", 1),
+        )
+        articles = [r for r in refs if r.target and r.target.article in {"10", "11", "13", "16", "21"}]
+        self.assertEqual([r.reason for r in refs if r.target is None], ["attachment_reference"] * 8)
+        self.assertEqual([r.target.article for r in articles], ["10", "10", "10", "11", "13", "16", "21"])
+
+        code = "N0060055"
+        local = law(code, "壓力容器安全檢查構造標準", {
+            "4": [Paragraph("本文。", {})], "45": [Paragraph("本文。", {})],
+            **{str(article): [Paragraph("本文。", {})] for article in range(47, 65)},
+        })
+        refs = Checker({code: local}).scan_text(
+            "第四條之附表一第二款至第四款、第四十五條、第四十七條至第六十四條",
+            Target(code, "75", 1),
+        )
+        self.assertEqual([r.reason for r in refs if r.target is None], ["attachment_reference"])
+        self.assertEqual([r.target.article for r in refs if r.target], ["4", "45", *map(str, range(47, 65))])
 
     def test_parts_of_subitems_are_verified_within_the_correct_subitem(self):
         self.local.articles["3"] = _paragraphs(

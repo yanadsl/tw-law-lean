@@ -9,10 +9,31 @@ from .source import ArticleTable, Law, Paragraph, article_url, read_law
 from .references import article_order
 
 
+def _without_space(text: str) -> str:
+    return re.sub(r"\s+", "", text)
+
+
 def _text(paragraphs: list[Paragraph]) -> str:
-    return re.sub(r"\s+", "", "".join(
+    return _without_space("".join(
         paragraph.text + "".join(paragraph.items.values()) for paragraph in paragraphs
     ))
+
+
+def _grid_cells(table: str) -> tuple[str, ...]:
+    cells = []
+    block = []
+    for line in table.splitlines():
+        if re.fullmatch(r"[┌┬┐├┼┤└┴┘─]+", line):
+            if block:
+                cells.extend("".join(part.strip() for part in column) for column in zip(*block, strict=True))
+                block.clear()
+        elif line.startswith("│") and line.endswith("│"):
+            block.append(line[1:-1].split("│"))
+        else:
+            raise ValueError("表格的列界線無法核對")
+    if block or not cells:
+        raise ValueError("表格的儲存格無法核對")
+    return tuple(cell for cell in cells if cell)
 
 
 def apply_structure(corpus: dict[str, Law], manifest: Path) -> None:
@@ -29,13 +50,25 @@ def apply_structure(corpus: dict[str, Law], manifest: Path) -> None:
         y, m, d = map(int, date.groups())
         if bulk.revision != f"{y + 1911:04}{m:02}{d:02}":
             raise ValueError(f"{code} 切分來源與整批資料版本不同")
-        for article in sorted(entry["articles"], key=article_order):
+        for article in sorted(entry.get("articles", []), key=article_order):
             raw = bulk.articles.get(article)
             parsed = page.articles.get(article)
             if not raw or not parsed or _text(raw) != _text(parsed):
                 raise ValueError(f"{code} 第 {article} 條切分來源與整批資料文字不同")
             if article in bulk.structure_sources:
                 raise ValueError(f"{code} 第 {article} 條有重複切分來源")
+            bulk.articles[article] = parsed
+            bulk.structure_sources[article] = {
+                "url": article_url(code, article), "snapshot_sha256": page.digest,
+            }
+        for article in entry.get("inline_tables", []):
+            raw, parsed = bulk.articles.get(article), page.articles.get(article)
+            grids = page.inline_tables.get(article, ())
+            if (not raw or not parsed or len(parsed) != 1 or parsed[0].items or len(grids) != 1
+                    or article in bulk.structure_sources
+                    or _text(raw) != _text(parsed) + _without_space(grids[0])):
+                raise ValueError(f"{code} 第 {article} 條內嵌表格與整批資料文字不同")
+            bulk.source_cells[article] = _grid_cells(grids[0])
             bulk.articles[article] = parsed
             bulk.structure_sources[article] = {
                 "url": article_url(code, article), "snapshot_sha256": page.digest,

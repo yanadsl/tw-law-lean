@@ -5557,6 +5557,27 @@
         "target_articles": [
           "27"
         ]
+      },
+      {
+        "law": "D0080199",
+        "revision": "20220406",
+        "target_articles": [
+          "27"
+        ]
+      },
+      {
+        "law": "D0080200",
+        "revision": "20220406",
+        "target_articles": [
+          "27"
+        ]
+      },
+      {
+        "law": "D0080202",
+        "revision": "20220406",
+        "target_articles": [
+          "27"
+        ]
       }
     ]
   },
@@ -6117,5 +6138,47 @@
     "reading_revision": "20190628",
     "snapshot": "A0030243-20190628.html",
     "url": "https://lis.ly.gov.tw/lglawc/lawsingle?004A6AA179FD000000000000000000A000000002000000%5E04565108062800%5E00000000000"
+  },
+  {
+    "historical_law": "C0000013",
+    "historical_revision": "19961211",
+    "snapshot": "C0000013-19961211.html",
+    "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=C0000013&lnndate=19961211&lser=001",
+    "coexisting_sources": [
+      {
+        "law": "D0080078",
+        "revision": "19970421",
+        "target_articles": [
+          "18"
+        ]
+      }
+    ]
+  },
+  {
+    "historical_law": "B0010001",
+    "historical_revision": "20090708-20090612",
+    "legislative_id": "04527",
+    "legislative_title": "民事訴訟法",
+    "reading_revision": "20090612",
+    "snapshot": "B0010001-20090612.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?002D0A0A60BB000000000000000000A000000002000000%5E04527098061200%5E00000000000"
+  },
+  {
+    "historical_law": "B0010001",
+    "historical_revision": "20210120-20201230",
+    "legislative_id": "04527",
+    "legislative_title": "民事訴訟法",
+    "reading_revision": "20201230",
+    "snapshot": "B0010001-20201230.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?002D0A0A60BB000000000000000000A000000002000000%5E04527109123000%5E00000000000"
+  },
+  {
+    "historical_law": "B0010001",
+    "historical_revision": "20231129-20231114",
+    "legislative_id": "04527",
+    "legislative_title": "民事訴訟法",
+    "reading_revision": "20231114",
+    "snapshot": "B0010001-20231114.html",
+    "url": "https://lis.ly.gov.tw/lglawc/lawsingle?002D0A0A60BB000000000000000000A000000002000000%5E04527112111400%5E00000000000"
   }
 ]
